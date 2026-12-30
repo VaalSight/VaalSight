@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: "Reportar Vulnerabilidade de Segurança (Privado)"
-    url: "../../security/advisories/new"
-    about: "Nunca abra uma Issue pública para falhas de segurança — use GitHub Security Advisories."
+  - name: "Questions, Setup Help & Feedback (GitHub Discussions)"
+    url: "https://github.com/VaalSight/VaalSight/discussions"
+    about: "Ask setup questions, share monitor/OS feedback, or discuss PoE 2 ideas without opening a bug report."
+  - name: "Report a Security Vulnerability (Private)"
+    url: "https://github.com/VaalSight/VaalSight/security/advisories/new"
+    about: "Never open a public Issue for security vulnerabilities — use GitHub Security Advisories privately."

@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.0" /></a>
-  <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="Multi-OS CI" /></a>
-  <a href="../../releases/latest"><img src="assets/badges/size.svg" alt="Binário abaixo de 950 KB" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml"><img src="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml/badge.svg" alt="Multi-OS CI" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/size.svg" alt="Binário abaixo de 950 KB" /></a>
   <a href="vaalsight-rs/Cargo.toml"><img src="assets/badges/crates.svg" alt="0 Crates Externas" /></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="GPL-3.0-or-later" /></a>
 </p>
@@ -24,14 +24,14 @@ Zero Electron · Zero WebView/Edge · Zero Overwolf · Zero `POESESSID` · Zero 
 
 ## Download & Instalação (`v1.0.0`)
 
-Todos os binários oficiais, hashes `SHA256SUMS.txt` e o SBOM CycloneDX são publicados automaticamente na aba [**Releases**](../../releases/latest):
+Todos os binários oficiais, hashes `SHA256SUMS.txt` e o SBOM CycloneDX são publicados automaticamente na aba [**Releases**](https://github.com/VaalSight/VaalSight/releases/latest):
 
 | Plataforma | Arquivo Oficial | Como usar |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (x64)** | [**`VaalSight.exe`**](../../releases/latest/download/VaalSight.exe) (`< 950 KB`) | Portátil: basta abrir com PoE 2 em *Windowed Fullscreen*. Para instalar no Menu Iniciar/Área de Trabalho com desinstalador: `VaalSight.exe --install` (remove com `--uninstall`). |
-| **macOS 13+ (Apple Silicon)** | [**`VaalSight-macOS-arm64`**](../../releases/latest/download/VaalSight-macOS-arm64) | No Terminal: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (ou `--companion --serve 0.0.0.0:47820`). |
-| **Linux / Steam Deck (x64)** | [**`VaalSight-Linux-x64`**](../../releases/latest/download/VaalSight-Linux-x64) | No Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (ou `--companion --serve 0.0.0.0:47820` no Game Mode). |
-| **Verificação & SBOM** | [**`SHA256SUMS.txt`**](../../releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](../../releases/latest/download/vaalsight-sbom.cdx.json) | Confira o SHA-256 ou rode `gh attestation verify VaalSight.exe --repo VaalSight/VaalSight`. |
+| **Windows 10 / 11 (x64)** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`< 950 KB`) | Portátil: basta abrir com PoE 2 em *Windowed Fullscreen*. Para instalar no Menu Iniciar/Área de Trabalho com desinstalador: `VaalSight.exe --install` (remove com `--uninstall`). |
+| **macOS 13+ (Apple Silicon)** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) | No Terminal: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (ou `--companion --serve 0.0.0.0:47820`). |
+| **Linux / Steam Deck (x64)** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) | No Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (ou `--companion --serve 0.0.0.0:47820` no Game Mode). |
+| **Verificação & SBOM** | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) | Confira o SHA-256 ou rode `gh attestation verify VaalSight.exe --repo VaalSight/VaalSight`. |
 
 ## Preview Visual
 
@@ -77,7 +77,7 @@ Todos os binários oficiais, hashes `SHA256SUMS.txt` e o SBOM CycloneDX são pub
 - **Code Signing Policy**: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.* Consulte a política completa e privacidade em [`SECURITY.md`](SECURITY.md).
 
 ## Bugs & Sugestões (GitHub Issues)
-Encontrou um bug ou quer sugerir uma melhoria? Abra uma issue guiada na aba [**Issues**](../../issues/new/choose) ou participe de **Discussions**. Para questões de segurança, use **Security Advisories** conforme [`SECURITY.md`](SECURITY.md).
+Encontrou um bug ou quer sugerir uma melhoria? Abra uma issue guiada na aba [**Issues**](https://github.com/VaalSight/VaalSight/issues/new/choose) ou participe de [**GitHub Discussions**](https://github.com/VaalSight/VaalSight/discussions). Para questões de segurança, use [**Security Advisories**](https://github.com/VaalSight/VaalSight/security/advisories/new) conforme [`SECURITY.md`](SECURITY.md).
 
 ## Licença
 Distribuído sob **GNU GPL-3.0-or-later** — consulte [`LICENSE`](LICENSE) e [`SECURITY.md`](SECURITY.md).

@@ -1,11 +1,11 @@
-﻿{
+{
   "version": "1.0.0",
   "description": "Native zero-dependency Rust overlay for Path of Exile 2 (0% GPU/VRAM, 100% GGG ToS).",
-  "homepage": "https://github.com/Drescch/VaalSight",
+  "homepage": "https://github.com/VaalSight/VaalSight",
   "license": "GPL-3.0-or-later",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Drescch/VaalSight/releases/download/v1.0.0/VaalSight.exe",
+      "url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe",
       "hash": "b1101daf5644eb90a87aa109d3254a2bccddd72d0a8ed6a3ac3b95e69c8dcd69"
     }
   },
@@ -14,9 +14,9 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/Drescch/VaalSight/releases/download/v$version/VaalSight.exe",
+        "url": "https://github.com/VaalSight/VaalSight/releases/download/v$version/VaalSight.exe",
         "hash": {
-          "url": "https://github.com/Drescch/VaalSight/releases/download/v$version/SHA256SUMS.txt"
+          "url": "https://github.com/VaalSight/VaalSight/releases/download/v$version/SHA256SUMS.txt"
         }
       }
     }

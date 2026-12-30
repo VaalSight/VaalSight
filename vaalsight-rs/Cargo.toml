@@ -4,6 +4,8 @@ version = "1.0.0"
 edition = "2021"
 description = "VaalSight — Native Rust 0% GPU/VRAM Path of Exile 2 (1.0+) Overlay & Standalone ARPG Command Deck"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/VaalSight/VaalSight"
+homepage = "https://github.com/VaalSight/VaalSight"
 
 [[bin]]
 name = "VaalSight"

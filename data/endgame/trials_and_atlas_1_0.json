@@ -1,0 +1,62 @@
+{
+  "poe2_patch": "1.0.1",
+  "ascendancy_progression": [
+    {
+      "points": "1–2",
+      "recommended_level": 22,
+      "sekhemas": "Ato 2 · Balbala's Barya (1 andar · Boss: Rattlecage · dropa Uncut Spirit Gem na 1ª vitória)",
+      "chaos": "Ato 3 · Chimeral Inscribed Ultimatum (4 rodadas)",
+      "retry_free": true
+    },
+    {
+      "points": "3–4",
+      "recommended_level": 38,
+      "sekhemas": "Djinn Barya Nv.45+ (2 andares · Boss: Hadi & Rafiq)",
+      "chaos": "Ato 3 · Chimeral Inscribed Ultimatum (4 rodadas, grátis para repetir) ou Ultimatum Nv.60–74 (7 rodadas)",
+      "retry_free": true
+    },
+    {
+      "points": "5–6",
+      "recommended_level": 60,
+      "sekhemas": "Djinn Barya Nv.60+ com 'Number of Trials: 3' (3 andares · Boss: Ashar)",
+      "chaos": "Inscribed Ultimatum Nv.75+ com 'Number of Trials: 10' (10 rodadas)",
+      "retry_free": false
+    },
+    {
+      "points": "7–8",
+      "recommended_level": 75,
+      "sekhemas": "Djinn Barya Nv.75+ com 'Number of Trials: 4' (4 andares + Zarokh, the Temporal)",
+      "chaos": "Inscribed Ultimatum Nv.75+ (10 rodadas) + 3 fragmentos (Cowardly, Deadly, Victorious Fate) + The Trialmaster",
+      "retry_free": false
+    }
+  ],
+  "sekhemas_deadly_afflictions": [
+    "Deceptive Mirror (sala aleatória)",
+    "Orb of Negation (Relics desativadas)",
+    "Corrosive Concoction (sem Defesas)",
+    "Worn Sandals (-25% Vel. Movimento)",
+    "Weakened Flesh (-25% Honour Máx)",
+    "Fiendish Wings (+25% Vel. Monstros)",
+    "Chiseled Stone (Petrifica ao acertar)"
+  ],
+  "sekhemas_bosses": {
+    "1": "Rattlecage, the Earthbreaker (fraco contra Gelo; dropa Spirit Gem na 1ª vez)",
+    "2": "Hadi of the Flaming River & Rafiq of the Frozen Spring",
+    "3": "Ashar, the Sand Mother",
+    "4": "Zarokh, the Temporal (Pinnacle · Pts 7–8)"
+  },
+  "fail_on_death_maps_1_0": [
+    "The Jade Isles",
+    "Sacred Reservoir",
+    "Derelict Mansion",
+    "Sealed Vault",
+    "The Patriarch Halls",
+    "The Matriarch Halls"
+  ],
+  "atlas_1_0": {
+    "core_tree_points": 75,
+    "league_pinnacle_points": 3,
+    "endgame_res_penalty": -60,
+    "notes": "Árvore Core do Atlas 1.0 tem 75 pts (mapas com Ícone na Fortaleza / quests). Bosses de Liga dão 3 pts."
+  }
+}

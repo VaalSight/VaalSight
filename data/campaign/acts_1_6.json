@@ -1,0 +1,511 @@
+{
+  "schema_version": "2.0",
+  "poe2_patch": "1.0.1",
+  "acts": [
+    {
+      "act": 1,
+      "name": "Ato 1 — Ogham",
+      "resistance_penalty": 0,
+      "zones": [
+        {
+          "area_id": "G1_Clearfell",
+          "names": { "en": "Clearfell", "pt_br": "Clareira" },
+          "next_objective": "Derrote Beira of the Rotten Pack (chefe opcional) antes de seguir para Mud Burrow / Grelwood.",
+          "permanent_rewards": [
+            {
+              "id": "a1_beira_cold_res",
+              "boss": "Beira of the Rotten Pack",
+              "reward": "+10% Cold Resistance",
+              "is_underground": false,
+              "hint": "Fica fora do caminho principal em Clearfell — fácil de passar direto."
+            }
+          ]
+        },
+        {
+          "area_id": "G1_HuntingGrounds",
+          "names": { "en": "The Hunting Grounds", "pt_br": "Campos de Caça" },
+          "next_objective": "Elimine o Crowbell (+2 pontos) e procure as entradas para Freythorn e Ogham Farmlands.",
+          "permanent_rewards": [
+            {
+              "id": "a1_crowbell_points",
+              "boss": "Crowbell",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Ícone de caveira opcional no mapa."
+            }
+          ]
+        },
+        {
+          "area_id": "G1_Freythorn",
+          "names": { "en": "Freythorn", "pt_br": "Freythorn" },
+          "next_objective": "Complete os Rituais e derrote The King in the Mists para ganhar +30 Spirit.",
+          "permanent_rewards": [
+            {
+              "id": "a1_king_mists_spirit",
+              "boss": "The King in the Mists",
+              "reward": "+30 Spirit (+ Uncut Spirit Gem)",
+              "is_underground": false,
+              "hint": "Zona lateral obrigatória para liberar buffs/auras cedo."
+            }
+          ]
+        },
+        {
+          "area_id": "G1_OghamFarmlands",
+          "names": { "en": "Ogham Farmlands", "pt_br": "Terras Agrícolas de Ogham" },
+          "next_objective": "Pegue Una's Lute em uma cabana e entregue para Una no acampamento.",
+          "permanent_rewards": [
+            {
+              "id": "a1_una_lute_points",
+              "boss": "Una's Lute (Quest)",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Item de quest no chão — entregue para Una."
+            }
+          ]
+        },
+        {
+          "area_id": "G1_OghamVillage",
+          "names": { "en": "Ogham Village", "pt_br": "Vila de Ogham" },
+          "next_objective": "Recupere as Smithing Tools para Renly (desbloqueia a Salvaging Bench).",
+          "permanent_rewards": [
+            {
+              "id": "a1_salvage_bench",
+              "boss": "Renly's Smithing Tools",
+              "reward": "Desbloqueia Salvaging Bench",
+              "is_underground": false,
+              "hint": "Essencial para desmontar itens com sockets/qualidade em Artificer's Shards."
+            }
+          ]
+        },
+        {
+          "area_id": "G1_OghamManor",
+          "names": { "en": "Ogham Manor", "pt_br": "Mansão de Ogham" },
+          "next_objective": "Clique no Psalm of Madness para enfrentar Candlemass (+20 Vida) e depois derrote Count Geonor.",
+          "permanent_rewards": [
+            {
+              "id": "a1_candlemass_life",
+              "boss": "Candlemass, the Living Rite",
+              "reward": "+20 Maximum Life",
+              "is_underground": false,
+              "hint": "Ative o altar Psalm of Madness dentro da mansão."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "name": "Ato 2 — Vastiri",
+      "resistance_penalty": -10,
+      "zones": [
+        {
+          "area_id": "G2_TraitorsPassage",
+          "names": { "en": "Traitor's Passage", "pt_br": "Passagem do Traidor" },
+          "next_objective": "Derrote Balbala, the Traitor para pegar o Djinn Barya e abrir o Trial of the Sekhemas (Ascendência 1–2).",
+          "permanent_rewards": [
+            {
+              "id": "a2_balbala_barya",
+              "boss": "Balbala, the Traitor",
+              "reward": "Djinn Barya (Ascendência 1–2)",
+              "is_underground": false,
+              "hint": "Permite destravar sua Ascendência no Trial of the Sekhemas."
+            }
+          ]
+        },
+        {
+          "area_id": "G2_Keth",
+          "names": { "en": "Keth", "pt_br": "Keth" },
+          "next_objective": "Derrote Kabala (+2 pontos) e pegue a Kabala Clan Relic dos monstros da área.",
+          "permanent_rewards": [
+            {
+              "id": "a2_kabala_points",
+              "boss": "Kabala, Constrictor Queen",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Aproveite para dropar a Kabala Clan Relic aqui."
+            }
+          ]
+        },
+        {
+          "area_id": "G2_ValleyOfTheTitans",
+          "names": { "en": "The Valley of the Titans", "pt_br": "Vale dos Titãs" },
+          "next_objective": "Coloque Kabala Clan Relic + Sun Clan Relic no Altar de Relíquias.",
+          "permanent_rewards": [
+            {
+              "id": "a2_charm_slot",
+              "boss": "Relic Altar",
+              "reward": "+1 Charm Slot + Buff de Charm",
+              "is_underground": false,
+              "hint": "Escolha reversível — você pode voltar ao altar depois."
+            }
+          ],
+          "multi_choice_quest": {
+            "id": "a2_relic_altar",
+            "title": "Altar de Relíquias (Valley of the Titans)",
+            "reversible": true,
+            "warning": "Escolha reversível: você pode retornar ao altar para trocar quando quiser.",
+            "options": [
+              {
+                "id": "charm_charges",
+                "label": "+30% increased Charm Charges gained",
+                "archetypes": ["mapper", "fast_clear", "all_around"]
+              },
+              {
+                "id": "charm_duration",
+                "label": "+30% increased Charm Effect Duration",
+                "archetypes": ["bosser", "hardcore", "defensive"]
+              }
+            ]
+          }
+        },
+        {
+          "area_id": "G2_Deshar",
+          "names": { "en": "Deshar", "pt_br": "Deshar" },
+          "next_objective": "Encontre o corpo do Fallen Rhoa Rider (Final Letter) e entregue para Shambrin.",
+          "permanent_rewards": [
+            {
+              "id": "a2_final_letter_points",
+              "boss": "Final Letter (Shambrin)",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Corpo próximo à base de uma das torres funerárias."
+            }
+          ]
+        },
+        {
+          "area_id": "G2_SpiresOfDeshar",
+          "names": { "en": "The Spires of Deshar", "pt_br": "Pináculos de Deshar" },
+          "next_objective": "Interaja com o Sisters of Garukhan Shrine (+10% Lightning Res) — sem combate.",
+          "permanent_rewards": [
+            {
+              "id": "a2_garukhan_light_res",
+              "boss": "Sisters of Garukhan Shrine",
+              "reward": "+10% Lightning Resistance",
+              "is_underground": false,
+              "hint": "Não há luta; basta clicar no santuário (muito fácil de passar reto)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "name": "Ato 3 — Utzaal",
+      "resistance_penalty": -20,
+      "zones": [
+        {
+          "area_id": "G3_JungleRuins",
+          "names": { "en": "Jungle Ruins", "pt_br": "Ruínas da Selva" },
+          "next_objective": "Derrote Mighty Silverfist (+2 pontos) antes de avançar.",
+          "permanent_rewards": [
+            {
+              "id": "a3_silverfist_points",
+              "boss": "Mighty Silverfist",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Chefe opcional poderoso — desvie dos golpes pesados de pilar."
+            }
+          ]
+        },
+        {
+          "area_id": "G3_VenomCrypts",
+          "names": { "en": "The Venom Crypts", "pt_br": "Criptas de Veneno" },
+          "next_objective": "Recupere o Venom Vial e entregue para Servi no acampamento.",
+          "permanent_rewards": [],
+          "multi_choice_quest": {
+            "id": "a3_venom_vial",
+            "title": "Venom Vial (Servi)",
+            "reversible": false,
+            "warning": "IRREVERSÍVEL: não existe respec depois de escolher com a Servi!",
+            "options": [
+              {
+                "id": "ailment_threshold",
+                "label": "+30% Elemental Ailment Threshold",
+                "archetypes": ["all_around", "endgame_safe", "hardcore"]
+              },
+              {
+                "id": "stun_threshold",
+                "label": "+25% Stun Threshold",
+                "archetypes": ["melee", "channeling", "energy_shield"]
+              },
+              {
+                "id": "mana_regen",
+                "label": "+25% Mana Regeneration Rate",
+                "archetypes": ["spellcaster", "mana_stacker"]
+              }
+            ]
+          }
+        },
+        {
+          "area_id": "G3_AzakBog",
+          "names": { "en": "The Azak Bog", "pt_br": "Pântano de Azak" },
+          "next_objective": "Derrote Ignagduk, the Bog Witch para ganhar +30 Spirit.",
+          "permanent_rewards": [
+            {
+              "id": "a3_ignagduk_spirit",
+              "boss": "Ignagduk, the Bog Witch",
+              "reward": "+30 Spirit (+ Uncut Spirit Gem)",
+              "is_underground": false,
+              "hint": "Se estiver com pouca Fire Res, ative o Flameskin Ritual antes."
+            }
+          ]
+        },
+        {
+          "area_id": "G3_JiquaniMachinarium",
+          "names": { "en": "Jiquani's Machinarium", "pt_br": "Maquinário de Jiquani" },
+          "next_objective": "Use Small Soul Cores para abrir a sala de Blackjaw (+10% Fire Res).",
+          "permanent_rewards": [
+            {
+              "id": "a3_blackjaw_fire_res",
+              "boss": "Blackjaw, the Remnant",
+              "reward": "+10% Fire Resistance",
+              "is_underground": true,
+              "hint": "ATENÇÃO: ícone fica no mapa SUBTERRÂNEO — muito comum esquecer."
+            }
+          ]
+        },
+        {
+          "area_id": "G3_MoltenVault",
+          "names": { "en": "The Molten Vault", "pt_br": "Cofre Derretido" },
+          "next_objective": "Derrote Mektul, the Forgemaster e fale com Oswald para liberar a Reforging Bench.",
+          "permanent_rewards": [
+            {
+              "id": "a3_reforging_bench",
+              "boss": "Mektul, the Forgemaster",
+              "reward": "Desbloqueia Reforging Bench",
+              "is_underground": false,
+              "hint": "Permite combinar 3 itens/Waystones no próximo tier."
+            }
+          ]
+        },
+        {
+          "area_id": "G3_Aggorat",
+          "names": { "en": "Aggorat", "pt_br": "Aggorat" },
+          "next_objective": "Dropar o Sacrificial Heart de Vaal Goliaths e sacrificar no altar (+2 pontos).",
+          "permanent_rewards": [
+            {
+              "id": "a3_sacrificial_heart_points",
+              "boss": "Sacrificial Altar",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Drop aleatório de monstros grandes em Utzaal/Aggorat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "name": "Ato 4 — Karui Archipelago",
+      "resistance_penalty": -30,
+      "zones": [
+        {
+          "area_id": "G4_JourneysEnd",
+          "names": { "en": "Journey's End", "pt_br": "Fim da Jornada" },
+          "next_objective": "Complete Dark Mists e derrote Omniphobia, Fear Manifest (+2 pontos).",
+          "permanent_rewards": [
+            {
+              "id": "a4_omniphobia_points",
+              "boss": "Omniphobia, Fear Manifest",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Quest Dark Mists."
+            }
+          ]
+        },
+        {
+          "area_id": "G4_HallsOfTheDead",
+          "names": { "en": "Halls of the Dead", "pt_br": "Salões dos Mortos" },
+          "next_objective": "Complete os 3 Testes dos Ancestrais (Tawhoa, Tasalio, Ngamahu).",
+          "permanent_rewards": [],
+          "multi_choice_quest": {
+            "id": "a4_tattoos",
+            "title": "3 Tattoos dos Ancestrais (Halls of the Dead)",
+            "reversible": false,
+            "warning": "IRREVERSÍVEL: padrão recomendado é +5% em cada Resistência Elemental!",
+            "options": [
+              {
+                "id": "resistances_5",
+                "label": "+5% Fire, +5% Cold e +5% Lightning Resistance",
+                "archetypes": ["all_around", "endgame_safe", "hardcore", "mapper"]
+              },
+              {
+                "id": "attributes_5",
+                "label": "+5 Strength, +5 Dexterity ou +5 Intelligence",
+                "archetypes": ["attribute_stacker"]
+              }
+            ]
+          }
+        },
+        {
+          "area_id": "G4_WhakapanuIsland",
+          "names": { "en": "Whakapanu Island", "pt_br": "Ilha Whakapanu" },
+          "next_objective": "Derrote The Great White One (The Shark) e escolha sua Lesson com Kaimana.",
+          "permanent_rewards": [],
+          "multi_choice_quest": {
+            "id": "a4_shark_lesson",
+            "title": "Lesson de Kaimana (Whakapanu Island)",
+            "reversible": false,
+            "warning": "IRREVERSÍVEL: escolha entre defesas brutas (Kaom) ou mitigação de endgame (Rakiata).",
+            "options": [
+              {
+                "id": "rakiata_lesson",
+                "label": "Rakiata's Lesson (15% Armour p/ Ele, 12% Deflection, 12% ES Recharge)",
+                "archetypes": ["endgame_safe", "all_around", "hardcore"]
+              },
+              {
+                "id": "kaom_lesson",
+                "label": "Kaom's Lesson (+30% increased Armour, Evasion e ES)",
+                "archetypes": ["early_scaling", "flat_defence"]
+              }
+            ]
+          }
+        },
+        {
+          "area_id": "G4_AbandonedPrison",
+          "names": { "en": "Abandoned Prison", "pt_br": "Prisão Abandonada" },
+          "next_objective": "Interaja com a Goddess of Justice para escolher bônus de frasco.",
+          "permanent_rewards": [],
+          "multi_choice_quest": {
+            "id": "a4_goddess_flask",
+            "title": "Goddess of Justice (Abandoned Prison)",
+            "reversible": true,
+            "warning": "Escolha reversível: volte à estátua se quiser trocar.",
+            "options": [
+              {
+                "id": "life_flask",
+                "label": "+30% increased Life Recovery from Flasks",
+                "archetypes": ["all_around", "melee", "hardcore"]
+              },
+              {
+                "id": "mana_flask",
+                "label": "+30% increased Mana Recovery from Flasks",
+                "archetypes": ["spellcaster", "mana_stacker"]
+              }
+            ]
+          }
+        },
+        {
+          "area_id": "G4_EyeOfHinekora",
+          "names": { "en": "Eye of Hinekora", "pt_br": "Olho de Hinekora" },
+          "next_objective": "Preste respeito em The Silent Hall (+5% Max Mana) e avance para Trial of the Ancestors.",
+          "permanent_rewards": [
+            {
+              "id": "a4_silent_hall_mana",
+              "boss": "The Silent Hall",
+              "reward": "+5% increased Maximum Mana",
+              "is_underground": false,
+              "hint": "Interação direta sem combate."
+            },
+            {
+              "id": "a4_yama_points",
+              "boss": "Yama the White (Trial of the Ancestors)",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Fale com Hinekora após derrotar Yama."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "name": "Ato 5 — Oriath",
+      "resistance_penalty": -40,
+      "zones": [
+        {
+          "area_id": "G5_TheCisterns",
+          "names": { "en": "The Cisterns", "pt_br": "As Cisternas" },
+          "next_objective": "Complete Restoring the Supply (Waterwheel) e entregue o Mysterious Vial para Elwynian.",
+          "permanent_rewards": [
+            {
+              "id": "a5_cisterns_life",
+              "boss": "Restoring the Supply",
+              "reward": "+5% increased Maximum Life",
+              "is_underground": false,
+              "hint": "Retorne a Elwynian em The Hideaway."
+            }
+          ]
+        },
+        {
+          "area_id": "G5_TheGrandArena",
+          "names": { "en": "The Grand Arena", "pt_br": "A Grande Arena" },
+          "next_objective": "Derrote Thrax, Cyclops of Trarthus (quest Dear Veronica) para +2 pontos.",
+          "permanent_rewards": [
+            {
+              "id": "a5_thrax_points",
+              "boss": "Thrax, Cyclops of Trarthus",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Entrada pela Plaza of Patrons."
+            }
+          ]
+        },
+        {
+          "area_id": "G5_BlightedCrypt",
+          "names": { "en": "The Blighted Crypt", "pt_br": "Cripta Corrompida" },
+          "next_objective": "Derrote Blighted Revulsion e use o Gemcrust Skull para +40 Spirit!",
+          "permanent_rewards": [
+            {
+              "id": "a5_blighted_spirit",
+              "boss": "Blighted Revulsion",
+              "reward": "+40 Spirit (total 100 da campanha)",
+              "is_underground": true,
+              "hint": "Entrada a partir de Hallowed Tombs — recompensa massiva de Spirit."
+            }
+          ]
+        },
+        {
+          "area_id": "G5_DenOfPleasure",
+          "names": { "en": "Den of Pleasure", "pt_br": "Covil do Prazer" },
+          "next_objective": "Derrote Armando, the Showman para obter o Book of Specialisation (+2 pontos).",
+          "permanent_rewards": [
+            {
+              "id": "a5_armando_points",
+              "boss": "Armando, the Showman",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Acesso via Fallen Estates / The Undercroft."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "name": "Ato 6 — Oriath Finale",
+      "resistance_penalty": -50,
+      "zones": [
+        {
+          "area_id": "G6_OrianasDream",
+          "names": { "en": "Oriana's Dream", "pt_br": "Sonho de Oriana" },
+          "next_objective": "Derrote Oriana, the Fractured (+2 pontos) e prepare-se para o Endgame.",
+          "permanent_rewards": [
+            {
+              "id": "a6_oriana_points",
+              "boss": "Oriana, the Fractured",
+              "reward": "+2 Weapon Set Passive Points",
+              "is_underground": false,
+              "hint": "Chefe obrigatório do Ato 6."
+            }
+          ]
+        },
+        {
+          "area_id": "G6_ZigguratRefuge",
+          "names": { "en": "The Ziggurat Refuge", "pt_br": "Refúgio do Zigurate" },
+          "next_objective": "Fale com Doryani (+2 pontos finais) para abrir o Atlas 1.0 (penalidade passa para -60%).",
+          "is_endgame_hub": true,
+          "permanent_rewards": [
+            {
+              "id": "a6_doryani_points",
+              "boss": "Doryani (Fim da Campanha)",
+              "reward": "+2 Weapon Set Passive Points + Acesso ao Atlas 1.0",
+              "is_underground": false,
+              "hint": "Ao entrar nos mapas T1, a penalidade elemental vai para -60%."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

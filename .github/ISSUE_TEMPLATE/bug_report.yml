@@ -1,0 +1,61 @@
+name: "Bug Report / Reportar Bug"
+description: "Reporte um bug no overlay, Command Deck, captura de item, Client.txt ou suporte multi-OS."
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **VaalSight**! Preencha os campos abaixo para reproduzirmos o problema rapidamente.
+  - type: dropdown
+    id: os
+    attributes:
+      label: "Sistema Operacional / OS"
+      options:
+        - "Windows 11 (x64)"
+        - "Windows 10 (x64)"
+        - "macOS 13+ (Apple Silicon / Metal)"
+        - "Linux (Wayland / Hyprland / Sway / KDE)"
+        - "Linux (X11)"
+        - "Steam Deck / SteamOS (Proton 2694490)"
+        - "Companion LAN (PS5 / Xbox / GeForce NOW)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Versão do VaalSight e do PoE 2"
+      placeholder: "Ex: VaalSight v1.0.0 · PoE 2 1.0.1 · Steam · 2560x1440 125% DPI"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "O que aconteceu? / What happened?"
+      description: "Descreva o comportamento observado e o que você esperava que acontecesse."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Passos para reproduzir / Steps to reproduce"
+      placeholder: |
+        1. Passe o mouse sobre o item no PoE 2
+        2. Aperte Ctrl+C / F2 / F9
+        3. Observe o erro...
+    validations:
+      required: true
+  - type: textarea
+    id: item_text
+    attributes:
+      label: "Texto do item (Ctrl+C) ou trecho de log (opcional)"
+      description: "Se for bug de parser/preço/craftabilidade, cole o texto copiado do item (sem dados pessoais)."
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Verificações rápidas"
+      options:
+        - label: "Confirmo que o Path of Exile 2 está em Modo Janela sem Bordas (Windowed Fullscreen)."
+        - label: "Não incluí tokens, POESESSID ou credenciais privadas neste relato."
+          required: true

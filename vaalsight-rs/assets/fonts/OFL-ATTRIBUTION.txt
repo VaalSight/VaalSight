@@ -1,0 +1,3 @@
+Cinzel (Copyright 2020 The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel)
+Alegreya SC (Copyright 2011 The Alegreya Project Authors, https://github.com/huertatipografica/Alegreya)
+Both Font Software packages are licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL).

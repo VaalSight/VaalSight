@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "patch_version": "1.0.1",
+  "source": "RePoE2 + poe2db community-verified PoE 2 1.0.1 weights",
+  "affix_rules": [
+    {
+      "family": "Maximum Life",
+      "kind": "Prefix",
+      "needles": ["to maximum life", "de vida máxima"],
+      "tiers": [
+        {"tier": 1, "min_val": 115, "max_val": 135, "min_ilvl": 82},
+        {"tier": 2, "min_val": 95, "max_val": 114, "min_ilvl": 73},
+        {"tier": 3, "min_val": 75, "max_val": 94, "min_ilvl": 64},
+        {"tier": 4, "min_val": 55, "max_val": 74, "min_ilvl": 50},
+        {"tier": 5, "min_val": 35, "max_val": 54, "min_ilvl": 30},
+        {"tier": 6, "min_val": 1, "max_val": 34, "min_ilvl": 1}
+      ]
+    },
+    {
+      "family": "Maximum Energy Shield",
+      "kind": "Prefix",
+      "needles": ["to maximum energy shield", "de escudo de energia máximo"],
+      "tiers": [
+        {"tier": 1, "min_val": 75, "max_val": 95, "min_ilvl": 82},
+        {"tier": 2, "min_val": 56, "max_val": 74, "min_ilvl": 72},
+        {"tier": 3, "min_val": 40, "max_val": 55, "min_ilvl": 60},
+        {"tier": 4, "min_val": 20, "max_val": 39, "min_ilvl": 38}
+      ]
+    },
+    {
+      "family": "Increased Energy Shield %",
+      "kind": "Prefix",
+      "needles": ["increased energy shield", "aumento de escudo de energia"],
+      "tiers": [
+        {"tier": 1, "min_val": 101, "max_val": 120, "min_ilvl": 82},
+        {"tier": 2, "min_val": 83, "max_val": 100, "min_ilvl": 72},
+        {"tier": 3, "min_val": 65, "max_val": 82, "min_ilvl": 60}
+      ]
+    },
+    {
+      "family": "Increased Armour %",
+      "kind": "Prefix",
+      "needles": ["increased armour", "aumento de armadura"],
+      "tiers": [
+        {"tier": 1, "min_val": 101, "max_val": 120, "min_ilvl": 82},
+        {"tier": 2, "min_val": 83, "max_val": 100, "min_ilvl": 72},
+        {"tier": 3, "min_val": 65, "max_val": 82, "min_ilvl": 60}
+      ]
+    },
+    {
+      "family": "Increased Evasion %",
+      "kind": "Prefix",
+      "needles": ["increased evasion rating", "aumento de evasão"],
+      "tiers": [
+        {"tier": 1, "min_val": 101, "max_val": 120, "min_ilvl": 82},
+        {"tier": 2, "min_val": 83, "max_val": 100, "min_ilvl": 72},
+        {"tier": 3, "min_val": 65, "max_val": 82, "min_ilvl": 60}
+      ]
+    },
+    {
+      "family": "Spirit",
+      "kind": "Prefix",
+      "needles": ["to spirit", "de espírito"],
+      "tiers": [
+        {"tier": 1, "min_val": 50, "max_val": 65, "min_ilvl": 81},
+        {"tier": 2, "min_val": 38, "max_val": 49, "min_ilvl": 68},
+        {"tier": 3, "min_val": 25, "max_val": 37, "min_ilvl": 48},
+        {"tier": 4, "min_val": 1, "max_val": 24, "min_ilvl": 12}
+      ]
+    },
+    {
+      "family": "Movement Speed",
+      "kind": "Prefix",
+      "needles": ["increased movement speed", "velocidade de movimento"],
+      "tiers": [
+        {"tier": 1, "min_val": 35, "max_val": 35, "min_ilvl": 82},
+        {"tier": 2, "min_val": 30, "max_val": 30, "min_ilvl": 70},
+        {"tier": 3, "min_val": 25, "max_val": 25, "min_ilvl": 55},
+        {"tier": 4, "min_val": 20, "max_val": 20, "min_ilvl": 35},
+        {"tier": 5, "min_val": 10, "max_val": 15, "min_ilvl": 1}
+      ]
+    },
+    {
+      "family": "Increased Physical Damage %",
+      "kind": "Prefix",
+      "needles": ["increased physical damage", "aumento de dano físico"],
+      "tiers": [
+        {"tier": 1, "min_val": 155, "max_val": 179, "min_ilvl": 82},
+        {"tier": 2, "min_val": 135, "max_val": 154, "min_ilvl": 73},
+        {"tier": 3, "min_val": 110, "max_val": 134, "min_ilvl": 60}
+      ]
+    },
+    {
+      "family": "Increased Spell Damage %",
+      "kind": "Prefix",
+      "needles": ["increased spell damage", "aumento de dano mágico"],
+      "tiers": [
+        {"tier": 1, "min_val": 90, "max_val": 109, "min_ilvl": 82},
+        {"tier": 2, "min_val": 70, "max_val": 89, "min_ilvl": 72},
+        {"tier": 3, "min_val": 50, "max_val": 69, "min_ilvl": 58}
+      ]
+    },
+    {
+      "family": "Fire Resistance",
+      "kind": "Suffix",
+      "needles": ["to fire resistance", "resistência a fogo"],
+      "tiers": [
+        {"tier": 1, "min_val": 41, "max_val": 45, "min_ilvl": 82},
+        {"tier": 2, "min_val": 36, "max_val": 40, "min_ilvl": 72},
+        {"tier": 3, "min_val": 30, "max_val": 35, "min_ilvl": 60},
+        {"tier": 4, "min_val": 20, "max_val": 29, "min_ilvl": 35}
+      ]
+    },
+    {
+      "family": "Cold Resistance",
+      "kind": "Suffix",
+      "needles": ["to cold resistance", "resistência a gelo"],
+      "tiers": [
+        {"tier": 1, "min_val": 41, "max_val": 45, "min_ilvl": 82},
+        {"tier": 2, "min_val": 36, "max_val": 40, "min_ilvl": 72},
+        {"tier": 3, "min_val": 30, "max_val": 35, "min_ilvl": 60},
+        {"tier": 4, "min_val": 20, "max_val": 29, "min_ilvl": 35}
+      ]
+    },
+    {
+      "family": "Lightning Resistance",
+      "kind": "Suffix",
+      "needles": ["to lightning resistance", "resistência a raio"],
+      "tiers": [
+        {"tier": 1, "min_val": 41, "max_val": 45, "min_ilvl": 82},
+        {"tier": 2, "min_val": 36, "max_val": 40, "min_ilvl": 72},
+        {"tier": 3, "min_val": 30, "max_val": 35, "min_ilvl": 60},
+        {"tier": 4, "min_val": 20, "max_val": 29, "min_ilvl": 35}
+      ]
+    },
+    {
+      "family": "Chaos Resistance",
+      "kind": "Suffix",
+      "needles": ["to chaos resistance", "resistência a caos"],
+      "tiers": [
+        {"tier": 1, "min_val": 23, "max_val": 27, "min_ilvl": 81},
+        {"tier": 2, "min_val": 17, "max_val": 22, "min_ilvl": 68},
+        {"tier": 3, "min_val": 11, "max_val": 16, "min_ilvl": 50}
+      ]
+    },
+    {
+      "family": "All Elemental Resistances",
+      "kind": "Suffix",
+      "needles": ["to all elemental resistances", "todas as resistências elementais"],
+      "tiers": [
+        {"tier": 1, "min_val": 16, "max_val": 20, "min_ilvl": 81},
+        {"tier": 2, "min_val": 12, "max_val": 15, "min_ilvl": 66},
+        {"tier": 3, "min_val": 7, "max_val": 11, "min_ilvl": 45}
+      ]
+    },
+    {
+      "family": "Attack Speed",
+      "kind": "Suffix",
+      "needles": ["increased attack speed", "velocidade de ataque"],
+      "tiers": [
+        {"tier": 1, "min_val": 23, "max_val": 28, "min_ilvl": 82},
+        {"tier": 2, "min_val": 17, "max_val": 22, "min_ilvl": 70},
+        {"tier": 3, "min_val": 11, "max_val": 16, "min_ilvl": 52}
+      ]
+    },
+    {
+      "family": "Cast Speed",
+      "kind": "Suffix",
+      "needles": ["increased cast speed", "velocidade de conjuração"],
+      "tiers": [
+        {"tier": 1, "min_val": 23, "max_val": 28, "min_ilvl": 82},
+        {"tier": 2, "min_val": 17, "max_val": 22, "min_ilvl": 70},
+        {"tier": 3, "min_val": 11, "max_val": 16, "min_ilvl": 52}
+      ]
+    },
+    {
+      "family": "Critical Hit Chance",
+      "kind": "Suffix",
+      "needles": ["critical hit chance", "chance de acerto crítico"],
+      "tiers": [
+        {"tier": 1, "min_val": 38, "max_val": 50, "min_ilvl": 82},
+        {"tier": 2, "min_val": 28, "max_val": 37, "min_ilvl": 70},
+        {"tier": 3, "min_val": 18, "max_val": 27, "min_ilvl": 50}
+      ]
+    },
+    {
+      "family": "Critical Damage Bonus",
+      "kind": "Suffix",
+      "needles": ["critical damage bonus", "bônus de dano crítico"],
+      "tiers": [
+        {"tier": 1, "min_val": 33, "max_val": 42, "min_ilvl": 82},
+        {"tier": 2, "min_val": 24, "max_val": 32, "min_ilvl": 70},
+        {"tier": 3, "min_val": 15, "max_val": 23, "min_ilvl": 50}
+      ]
+    },
+    {
+      "family": "Level of All Skills",
+      "kind": "Suffix",
+      "needles": ["to level of all", "nível de todas as habilidades"],
+      "tiers": [
+        {"tier": 1, "min_val": 4, "max_val": 5, "min_ilvl": 81},
+        {"tier": 2, "min_val": 3, "max_val": 3, "min_ilvl": 72},
+        {"tier": 3, "min_val": 2, "max_val": 2, "min_ilvl": 55},
+        {"tier": 4, "min_val": 1, "max_val": 1, "min_ilvl": 20}
+      ]
+    },
+    {
+      "family": "Item Rarity",
+      "kind": "Suffix",
+      "needles": ["increased rarity of items found", "raridade de itens encontrados"],
+      "tiers": [
+        {"tier": 1, "min_val": 25, "max_val": 32, "min_ilvl": 81},
+        {"tier": 2, "min_val": 18, "max_val": 24, "min_ilvl": 68},
+        {"tier": 3, "min_val": 11, "max_val": 17, "min_ilvl": 45}
+      ]
+    },
+    {
+      "family": "Attributes (Str/Dex/Int)",
+      "kind": "Suffix",
+      "needles": ["to strength", "to dexterity", "to intelligence", "de força", "de destreza", "de inteligência"],
+      "tiers": [
+        {"tier": 1, "min_val": 30, "max_val": 35, "min_ilvl": 82},
+        {"tier": 2, "min_val": 23, "max_val": 29, "min_ilvl": 70},
+        {"tier": 3, "min_val": 16, "max_val": 22, "min_ilvl": 50}
+      ]
+    },
+    {
+      "family": "Mana Regeneration Rate",
+      "kind": "Suffix",
+      "needles": ["increased mana regeneration rate", "taxa de regeneração de mana"],
+      "tiers": [
+        {"tier": 1, "min_val": 55, "max_val": 69, "min_ilvl": 80},
+        {"tier": 2, "min_val": 40, "max_val": 54, "min_ilvl": 65},
+        {"tier": 3, "min_val": 25, "max_val": 39, "min_ilvl": 40}
+      ]
+    }
+  ],
+  "runes": [
+    {"name": "Iron Rune", "weapon_effect": "20% increased Physical Damage", "armour_effect": "20% increased Armour, Evasion and Energy Shield"},
+    {"name": "Desert Rune", "weapon_effect": "Adds 7 to 11 Fire Damage", "armour_effect": "+12% to Fire Resistance"},
+    {"name": "Glacial Rune", "weapon_effect": "Adds 6 to 10 Cold Damage", "armour_effect": "+12% to Cold Resistance"},
+    {"name": "Storm Rune", "weapon_effect": "Adds 1 to 20 Lightning Damage", "armour_effect": "+12% to Lightning Resistance"},
+    {"name": "Body Rune", "weapon_effect": "Leeches 2.5% of Physical Damage as Life", "armour_effect": "+25 to maximum Life"},
+    {"name": "Mind Rune", "weapon_effect": "Leeches 2% of Physical Damage as Mana", "armour_effect": "+20 to maximum Mana"},
+    {"name": "Rebirth Rune", "weapon_effect": "Gain 20 Life per Enemy Killed", "armour_effect": "Regenerate 0.3% of Life per second"},
+    {"name": "Inspiration Rune", "weapon_effect": "Gain 15 Mana per Enemy Killed", "armour_effect": "15% increased Mana Regeneration Rate"},
+    {"name": "Stone Rune", "weapon_effect": "Causes 25% increased Stun Buildup", "armour_effect": "+40 to Stun Threshold"},
+    {"name": "Vision Rune", "weapon_effect": "+80 to Accuracy Rating", "armour_effect": "10% increased Life and Mana Recovery from Flasks"},
+    {"name": "Soul Core of Azcapa", "weapon_effect": "+15 to Spirit", "armour_effect": "10% increased Rarity of Items found"},
+    {"name": "Soul Core of Zalatl", "weapon_effect": "Recover 2% of Mana on Kill", "armour_effect": "2% increased maximum Mana"},
+    {"name": "Soul Core of Citaqualotl", "weapon_effect": "30% increased Elemental Damage with Attacks", "armour_effect": "+5% to all Elemental Resistances"},
+    {"name": "Soul Core of Tacati", "weapon_effect": "15% chance to Poison on Hit", "armour_effect": "+7% to Chaos Resistance"},
+    {"name": "Soul Core of Opiloti", "weapon_effect": "15% chance to cause Bleeding on Hit", "armour_effect": "10% increased Charm Charges gained"},
+    {"name": "Soul Core of Jiquani", "weapon_effect": "Recover 2% of Life on Kill", "armour_effect": "2% increased maximum Life"},
+    {"name": "Soul Core of Puhuarte", "weapon_effect": "30% increased chance to Ignite", "armour_effect": "+1% to Maximum Fire Resistance"},
+    {"name": "Soul Core of Atmohua", "weapon_effect": "Convert 20% of Requirements to Strength", "armour_effect": "Convert 20% of Requirements to Strength"}
+  ],
+  "waystone_brick_mods": [
+    {"id": "no_regen", "label": "Players have no Life or Mana Regeneration", "severity": "BRICK"},
+    {"id": "less_recovery", "label": "60% less Recovery Rate of Life and Energy Shield", "severity": "BRICK"},
+    {"id": "minus_max_res", "label": "-12% to maximum Player Resistances", "severity": "BRICK"},
+    {"id": "ele_pen", "label": "Monsters penetrate 25% Elemental Resistances", "severity": "BRICK"},
+    {"id": "temp_chains", "label": "Players are Cursed with Temporal Chains", "severity": "WARN"},
+    {"id": "crit_extra", "label": "Monsters have 300% increased Critical Hit Chance", "severity": "WARN"}
+  ]
+}

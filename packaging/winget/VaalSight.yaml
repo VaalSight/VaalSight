@@ -1,0 +1,14 @@
+﻿PackageIdentifier: VaalSight.VaalSight
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: VaalSight Contributors
+PackageName: VaalSight
+License: GPL-3.0-or-later
+ShortDescription: Native zero-dependency Rust overlay for Path of Exile 2 (0% GPU/VRAM, 100% GGG ToS).
+Installers:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/Drescch/VaalSight/releases/download/v1.0.0/VaalSight.exe
+    InstallerSha256: B1101DAF5644EB90A87AA109D3254A2BCCDDD72D0A8ED6A3AC3B95E69C8DCD69
+ManifestType: singleton
+ManifestVersion: 1.6.0

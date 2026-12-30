@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "poe2_patch": "1.0.1",
+  "updated_at": "2026-12-29",
+  "remote_manifest_url": "",
+  "instructions": "Para distribuir atualizações automáticas para seus amigos, publique este JSON e seus arquivos .build em um repositório público do GitHub e cole a URL Raw em remote_manifest_url (ou em profiles/catalog_config.json).",
+  "builds": []
+}

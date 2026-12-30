@@ -1,0 +1,20 @@
+[package]
+name = "vaalsight"
+version = "1.0.0"
+edition = "2021"
+description = "VaalSight — Native Rust 0% GPU/VRAM Path of Exile 2 (1.0+) Overlay & Standalone ARPG Command Deck"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "VaalSight"
+path = "src/main.rs"
+
+# Zero external crates: 100% auditable, compiles offline in ~3s, < 1 MB single .exe
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

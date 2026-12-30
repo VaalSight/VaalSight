@@ -1,0 +1,106 @@
+name: VaalSight SLSA Level 3 Isolated Build & Provenance
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+      artifact_name:
+        required: true
+        type: string
+      binary_path:
+        required: true
+        type: string
+    secrets:
+      APPLE_CERTIFICATE:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_SIGNING_IDENTITY:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_APP_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  TZ: UTC
+  LC_ALL: C.UTF-8
+
+jobs:
+  slsa-l3-build:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build reproducible native Rust binary (0 external crates, 0 warnings)
+        working-directory: vaalsight-rs
+        shell: bash
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          if [ "${{ inputs.os }}" = "windows-latest" ]; then
+            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/PDBALTPATH:VaalSight.pdb"
+          else
+            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight"
+          fi
+          cargo build --release --locked
+      - name: Enforce binary size (< 950 KB), --self-test, and --companion gates
+        shell: bash
+        run: |
+          SIZE=$(wc -c < "${{ inputs.binary_path }}")
+          echo "Binary size: ${SIZE} bytes"
+          test "${SIZE}" -lt 972800
+          "${{ inputs.binary_path }}" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
+          "${{ inputs.binary_path }}" --companion | grep -q '"read_only":true'
+      - name: Package artifact & SHA-256
+        shell: bash
+        run: |
+          cp "${{ inputs.binary_path }}" "${{ inputs.artifact_name }}"
+          sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+      - name: Optional macOS Developer ID codesign & notarization
+        if: ${{ inputs.os == 'macos-latest' && secrets.APPLE_CERTIFICATE != '' }}
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          echo -n "$APPLE_CERTIFICATE" | base64 --decode -o "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$APPLE_CERTIFICATE_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$APPLE_CERTIFICATE_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+          codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" "${{ inputs.artifact_name }}"
+          zip -q "${{ inputs.artifact_name }}.zip" "${{ inputs.artifact_name }}"
+          xcrun notarytool submit "${{ inputs.artifact_name }}.zip" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+          rm -f "${{ inputs.artifact_name }}.zip" "$RUNNER_TEMP/cert.p12"
+          sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+      - name: Generate isolated SLSA Build Level 3 provenance attestation
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ inputs.artifact_name }}
+      - name: Upload verified build artifact for release publishing
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: |
+            ${{ inputs.artifact_name }}
+            ${{ inputs.artifact_name }}.sha256
+          retention-days: 7

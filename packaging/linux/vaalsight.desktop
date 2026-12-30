@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VaalSight
+Comment=Native zero-dependency Rust overlay for Path of Exile 2 (0% GPU/VRAM, 100% GGG ToS)
+Exec=VaalSight
+Icon=vaalsight
+Terminal=false
+Categories=Game;Utility;
+Keywords=PoE2;Path of Exile 2;Overlay;Trade;
+StartupNotify=false

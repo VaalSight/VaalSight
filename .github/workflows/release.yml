@@ -1,0 +1,140 @@
+name: VaalSight v1.0.0 Multi-OS Rust CI & SLSA L3 Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  TZ: UTC
+  LC_ALL: C.UTF-8
+
+jobs:
+  test-rust-multi-os:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust unit tests with zero warnings (0 external crates)
+        working-directory: vaalsight-rs
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --locked -- --nocapture
+
+  build-windows-slsa-l3:
+    needs: test-rust-multi-os
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/slsa-build-reusable.yml
+    with:
+      os: windows-latest
+      artifact_name: VaalSight.exe
+      binary_path: vaalsight-rs/target/release/VaalSight.exe
+
+  build-linux-slsa-l3:
+    needs: test-rust-multi-os
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/slsa-build-reusable.yml
+    with:
+      os: ubuntu-latest
+      artifact_name: VaalSight-Linux-x64
+      binary_path: vaalsight-rs/target/release/VaalSight
+
+  build-macos-slsa-l3:
+    needs: test-rust-multi-os
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/slsa-build-reusable.yml
+    secrets: inherit
+    with:
+      os: macos-latest
+      artifact_name: VaalSight-macOS-arm64
+      binary_path: vaalsight-rs/target/release/VaalSight
+
+  publish-release:
+    needs: [build-windows-slsa-l3, build-linux-slsa-l3, build-macos-slsa-l3]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Optional SignPath Foundation OSS Windows Authenticode signing
+        if: ${{ secrets.SIGNPATH_API_TOKEN != '' && secrets.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: vaalsight
+          signing-policy-slug: release-signing
+          github-artifact-id: VaalSight.exe
+          wait-for-completion: true
+          output-artifact-directory: release-assets
+      - name: Generate unified SHA256SUMS.txt & CycloneDX 1.5 zero-dependency SBOM
+        run: |
+          (cd release-assets && sha256sum VaalSight.exe VaalSight-Linux-x64 VaalSight-macOS-arm64 > SHA256SUMS.txt)
+          cat <<EOF > release-assets/vaalsight-sbom.cdx.json
+          {
+            "bomFormat": "CycloneDX",
+            "specVersion": "1.5",
+            "version": 1,
+            "metadata": {
+              "component": {
+                "type": "application",
+                "name": "VaalSight",
+                "version": "${GITHUB_REF_NAME#v}",
+                "licenses": [{"license": {"id": "GPL-3.0-or-later"}}],
+                "description": "Native Rust 0% GPU/VRAM Path of Exile 2 Overlay (0 external Rust crates)"
+              }
+            },
+            "components": []
+          }
+          EOF
+      - name: Attest RePoE2 Hot-Data Pack & SBOM provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            data/repoe2-data.json
+            release-assets/vaalsight-sbom.cdx.json
+      - name: Upload verified multi-OS release assets + SHA256SUMS.txt + SBOM + RePoE2 Pack
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/VaalSight.exe
+            release-assets/VaalSight-Linux-x64
+            release-assets/VaalSight-macOS-arm64
+            release-assets/SHA256SUMS.txt
+            release-assets/vaalsight-sbom.cdx.json
+            data/repoe2-data.json
+            data/repoe2-data.json.sha256

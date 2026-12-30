@@ -1,0 +1,8 @@
+{
+  "schema_version": "2.0",
+  "poe2_patch": "1.0.1",
+  "updated_at": "2026-12-29",
+  "modules": {
+    "campaign": "data/campaign/acts_1_6.json"
+  }
+}

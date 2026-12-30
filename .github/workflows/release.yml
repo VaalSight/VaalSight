@@ -129,7 +129,7 @@ jobs:
             data/repoe2-data.json
             release-assets/vaalsight-sbom.cdx.json
       - name: Upload verified multi-OS release assets + SHA256SUMS.txt + SBOM + RePoE2 Pack
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             release-assets/VaalSight.exe

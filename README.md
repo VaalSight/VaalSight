@@ -10,6 +10,17 @@ Zero Electron · Zero WebView/Edge · Zero Overwolf · Zero `POESESSID` · Zero 
 > *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*  
 > *Este produto não é afiliado nem endossado pela Grinding Gear Games de nenhuma forma.*
 
+## Download & Instalação (`v1.0.0`)
+
+Todos os binários oficiais, hashes `SHA256SUMS.txt` e o SBOM CycloneDX são publicados automaticamente na aba [**Releases**](../../releases/latest):
+
+| Plataforma | Arquivo Oficial | Como usar |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (x64)** | [**`VaalSight.exe`**](../../releases/latest/download/VaalSight.exe) (`< 950 KB`) | Portátil: basta abrir com PoE 2 em *Windowed Fullscreen*. Para instalar no Menu Iniciar/Área de Trabalho com desinstalador: `VaalSight.exe --install` (remove com `--uninstall`). |
+| **macOS 13+ (Apple Silicon)** | [**`VaalSight-macOS-arm64`**](../../releases/latest/download/VaalSight-macOS-arm64) | No Terminal: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (ou `--companion --serve 0.0.0.0:47820`). |
+| **Linux / Steam Deck (x64)** | [**`VaalSight-Linux-x64`**](../../releases/latest/download/VaalSight-Linux-x64) | No Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (ou `--companion --serve 0.0.0.0:47820` no Game Mode). |
+| **Verificação & SBOM** | [**`SHA256SUMS.txt`**](../../releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](../../releases/latest/download/vaalsight-sbom.cdx.json) | Confira o SHA-256 ou rode `gh attestation verify VaalSight.exe --repo VaalSight/VaalSight`. |
+
 ## Preview Visual
 
 | HUD de Upgrade + Craftabilidade | Alerta de Waystone BRICK |

@@ -70,7 +70,7 @@ jobs:
           cp "${{ inputs.binary_path }}" "${{ inputs.artifact_name }}"
           sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
       - name: Optional macOS Developer ID codesign & notarization
-        if: ${{ inputs.os == 'macos-latest' && secrets.APPLE_CERTIFICATE != '' }}
+        if: inputs.os == 'macos-latest'
         shell: bash
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
@@ -80,6 +80,10 @@ jobs:
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          if [ -z "$APPLE_CERTIFICATE" ]; then
+            echo "Skipping optional macOS notarization (APPLE_CERTIFICATE secret not set)."
+            exit 0
+          fi
           KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
           echo -n "$APPLE_CERTIFICATE" | base64 --decode -o "$RUNNER_TEMP/cert.p12"
           security create-keychain -p "$APPLE_CERTIFICATE_PASSWORD" "$KEYCHAIN_PATH"

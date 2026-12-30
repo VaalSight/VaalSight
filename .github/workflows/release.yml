@@ -91,7 +91,7 @@ jobs:
           path: release-assets
           merge-multiple: true
       - name: Optional SignPath Foundation OSS Windows Authenticode signing
-        if: ${{ secrets.SIGNPATH_API_TOKEN != '' && secrets.SIGNPATH_ORGANIZATION_ID != '' }}
+        if: ${{ vars.ENABLE_SIGNPATH == 'true' }}
         uses: signpath/github-action-submit-signing-request@v1
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}

@@ -6,6 +6,14 @@
   <a href="README.md">🇺🇸 English</a> · <strong>🇧🇷 Português (Brasil)</strong>
 </p>
 
+<p align="center">
+  <a href="../../releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.0" /></a>
+  <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="Multi-OS CI" /></a>
+  <a href="../../releases/latest"><img src="assets/badges/size.svg" alt="Binário abaixo de 950 KB" /></a>
+  <a href="vaalsight-rs/Cargo.toml"><img src="assets/badges/crates.svg" alt="0 Crates Externas" /></a>
+  <a href="LICENSE"><img src="assets/badges/license.svg" alt="GPL-3.0-or-later" /></a>
+</p>
+
 # VaalSight
 
 **Overlay nativo em Rust puro, 0% GPU/VRAM e 100% open-source (GPL-3.0-or-later) para Path of Exile 2 (1.0+) — `v1.0.0`.**  

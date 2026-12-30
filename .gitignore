@@ -32,3 +32,13 @@ profiles/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local release binaries & one-off publishing/marketing helpers
+dist/VaalSight.exe
+docs/LAUNCH_POSTS.md
+scripts/publish_github_vaalsight.ps1
+scripts/configure_github_repo.ps1
+scripts/sync_after_org_transfer.ps1
+scripts/seed_community_issues.ps1
+scripts/setup_github_discussions.ps1
+scripts/polish_vaalsight_github.ps1

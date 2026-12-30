@@ -1,0 +1,52 @@
+name: VaalSight Multi-OS Rust CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'llms.txt'
+      - 'LICENSE'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'assets/**'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'llms.txt'
+      - 'LICENSE'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'assets/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  TZ: UTC
+  LC_ALL: C.UTF-8
+
+jobs:
+  test-rust-multi-os:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust unit tests with zero warnings (0 external crates)
+        working-directory: vaalsight-rs
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --locked -- --nocapture

@@ -2,10 +2,11 @@ name: VaalSight v1.0.0 Multi-OS Rust CI & SLSA L3 Release
 
 on:
   push:
-    branches: [main]
     tags: ["v*"]
-  pull_request:
-    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read

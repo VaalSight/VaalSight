@@ -1,5 +1,5 @@
 param(
-    [string]$Repo = "Drescch/VaalSight"
+    [string]$Repo = "VaalSight/VaalSight"
 )
 
 $ErrorActionPreference = "Stop"

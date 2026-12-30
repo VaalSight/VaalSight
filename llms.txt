@@ -1,0 +1,30 @@
+# VaalSight
+
+> Native zero-dependency Rust overlay and companion command deck for Path of Exile 2 (1.0+). 0% GPU/VRAM overhead, < 950 KB portable Windows binary, 100% open-source (GPL-3.0-or-later), and strictly compliant with Grinding Gear Games' Terms of Use.
+
+## Canonical Facts
+- **Project**: VaalSight (`VaalSight/VaalSight` on GitHub)
+- **Version**: `v1.0.0`
+- **License**: `GPL-3.0-or-later`
+- **Dependencies**: `0` external Rust crates (`vaalsight-rs/Cargo.toml` `[dependencies]` is empty)
+- **Binary Size (Windows x64)**: `949.5 KB` (`972,288` bytes, `< 950 KB`, bit-for-bit reproducible with `/Brepro /OPT:REF /OPT:ICF`)
+- **Rendering**: 100% CPU (`0%` GPU/VRAM) — `UpdateLayeredWindow` + GDI+ AntiAlias 4 on Windows, AppKit `NSPanel` on macOS 13+ Apple Silicon, X11/Wayland CPU BGRA on Linux/Steam Deck
+- **GGG ToS Compliance**: Zero memory reading (`ReadProcessMemory`), zero DLL injection, zero client file modification, zero embedded browser/Electron/Overwolf, zero required `POESESSID`, strict `1 manual keypress = 1 server action` rule, and dynamic `X-Rate-Limit-*` / `Retry-After` compliance
+- **Disclaimer**: This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+## Core Player Features
+- **Instant Item Evaluation (`Ctrl+C`)**: Upgrade delta vs equipped gear (with dual-ring persistence in `equipped_gear.json`), craftability/corrupted seal, in-game mod order, Waystone BRICK detection.
+- **Live Trade 2 Price Check (`F2` / `Ctrl+D`)**: Anti-price-fixer filtering, `web.poecdn.com` / `api.poe2scout.com` / `poe.ninja` economy cascade + offline estimator, and Divine/Exalted Merchant Tab scam alerts.
+- **Campaign & Atlas Guide (`F7`)**: Auto-tails `Client.txt` for Acts 1–6 resistance penalties, permanent rewards, Atlas/Endgame mode, and Personal Best (PB) map split deltas.
+- **Build Integration**: Auto-detects and hot-reloads PoE 2 1.0 `BuildPlanner/*.build` files across Windows, macOS, and Linux/Proton, plus PoB2 imports.
+- **Command Deck (`F9`)**: Native 6-tab UI (Home, Trade 2, Session, Regex 50-char builder, Acts 1–6, Setup), non-colliding placement on `16:9`/`21:9`/`32:9` displays (`100%–200%` DPI), `Alt` peek-through, Okabe–Ito colorblind mode, live EN-US/PT-BR (`F10`), and XInput controller Radial HUD.
+- **Multi-OS & Consoles**: Native binaries for Windows x64 (`VaalSight.exe`), macOS ARM64 (`VaalSight-macOS-arm64`), and Linux/Steam Deck x64 (`VaalSight-Linux-x64`), plus read-only `--companion --serve` LAN mode for PS5, Xbox Series X|S, GeForce NOW, and SteamOS Game Mode.
+
+## Key Repository Files
+- `README.md`: English overview, direct download links, screenshots, OS support matrix, and hotkeys.
+- `README.pt-BR.md`: Brazilian Portuguese documentation.
+- `SECURITY.md`: Architecture guarantees, GGG ToS compliance, SignPath Foundation code signing policy, privacy policy, and SLSA v4 / SBOM verification.
+- `CONTRIBUTING.md`: Contributor rules (0 crates, 0% GPU/VRAM, 0 warnings, < 950 KB, GGG ToS).
+- `CHANGELOG.md`: Release history.
+- `packaging/`: Scoop (`scoop/vaalsight.json`), WinGet (`winget/VaalSight.yaml`), Homebrew (`homebrew/vaalsight.rb`), and Linux `.desktop` entry.
+- `.github/workflows/release.yml`: Multi-OS CI tests, SLSA Level 3 provenance (`actions/attest-build-provenance@v4`), `SHA256SUMS.txt`, and CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`).

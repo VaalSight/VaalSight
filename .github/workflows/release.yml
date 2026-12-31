@@ -49,7 +49,13 @@ jobs:
       id-token: write
       attestations: write
     uses: ./.github/workflows/slsa-build-reusable.yml
-    secrets: inherit
+    secrets:
+      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     with:
       os: macos-26-intel
       target: aarch64-apple-darwin
@@ -57,6 +63,7 @@ jobs:
       binary_path: vaalsight-rs/target/aarch64-apple-darwin/release/VaalSight
 
   publish-release:
+    timeout-minutes: 25
     needs: [build-windows-slsa-l3, build-linux-slsa-l3, build-macos-slsa-l3]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
@@ -65,22 +72,22 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: release-assets
           merge-multiple: true
       - name: Optional SignPath Foundation OSS Windows Authenticode signing
         if: ${{ vars.ENABLE_SIGNPATH == 'true' }}
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
           project-slug: vaalsight
           signing-policy-slug: release-signing
-          github-artifact-id: VaalSight.exe
+          github-artifact-id: ${{ needs.build-windows-slsa-l3.outputs.artifact_id }}
           wait-for-completion: true
           output-artifact-directory: release-assets
       - name: Generate unified SHA256SUMS.txt & CycloneDX 1.5 zero-dependency SBOM
@@ -103,10 +110,16 @@ jobs:
             "components": []
           }
           EOF
-      - name: Attest RePoE2 Hot-Data Pack & SBOM provenance
-        uses: actions/attest-build-provenance@v4
+      - name: Attest post-signing Windows binary provenance (when SignPath enabled)
+        if: ${{ vars.ENABLE_SIGNPATH == 'true' }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: release-assets/VaalSight.exe
+      - name: Attest SHA256SUMS, RePoE2 Hot-Data Pack & SBOM provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: |
+            release-assets/SHA256SUMS.txt
             data/repoe2-data.json
             release-assets/vaalsight-sbom.cdx.json
       - name: Resolve curated release notes for tag
@@ -120,7 +133,7 @@ jobs:
             echo "body_path=" >> "$GITHUB_OUTPUT"
           fi
       - name: Upload verified multi-OS release assets + SHA256SUMS.txt + SBOM + RePoE2 Pack
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           body_path: ${{ steps.notes.outputs.body_path }}
           fail_on_unmatched_files: true

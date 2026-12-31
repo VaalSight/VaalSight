@@ -16,6 +16,10 @@ on:
         required: false
         default: ""
         type: string
+    outputs:
+      artifact_id:
+        description: "Numeric GitHub Actions artifact ID for downstream signing (e.g., SignPath)"
+        value: ${{ jobs.slsa-l3-build.outputs.artifact_id }}
     secrets:
       APPLE_CERTIFICATE:
         required: false
@@ -43,12 +47,15 @@ env:
 
 jobs:
   slsa-l3-build:
+    timeout-minutes: 30
     runs-on: ${{ inputs.os }}
+    outputs:
+      artifact_id: ${{ steps.upload_artifact.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Run Rust unit tests with zero warnings (0 external crates)
         working-directory: vaalsight-rs
         env:
@@ -145,11 +152,12 @@ jobs:
             shasum -a 256 "$INPUT_ARTIFACT_NAME" > "${INPUT_ARTIFACT_NAME}.sha256"
           fi
       - name: Generate isolated SLSA Build Level 3 provenance attestation
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: ${{ inputs.artifact_name }}
       - name: Upload verified build artifact for release publishing
-        uses: actions/upload-artifact@v7
+        id: upload_artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.artifact_name }}
           path: |

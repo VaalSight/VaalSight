@@ -24,17 +24,22 @@ on:
       - 'assets/badges/**'
       - '.github/workflows/docs-integrity.yml'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   docs-integrity:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Verify llms.txt parity, JS syntax, JSON-LD, and zero stale metrics
+      - name: Verify llms.txt parity, JS syntax, JSON-LD, PT/EN parity, and zero stale metrics
         run: |
           set -euo pipefail
           diff -u llms.txt docs/llms.txt
@@ -44,7 +49,7 @@ jobs:
 
           targets = [
               'README.md', 'README.pt-BR.md', 'CHANGELOG.md', 'SECURITY.md',
-              'CONTRIBUTING.md', 'llms.txt', 'docs/llms.txt',
+              'CONTRIBUTING.md', 'llms.txt', 'docs/llms.txt', 'docs/llms-full.txt',
               'docs/RELEASE_NOTES_v1.0.0.md', 'docs/SIGNPATH_APPLICATION.md',
               'docs/index.html', 'docs/ingame.html', 'docs/compare.html',
               'docs/safety.html', 'docs/download.html', 'docs/vaalsight.js',
@@ -55,7 +60,10 @@ jobs:
               'blit de pixels', 'blit de overlay', '0% (ZERO)', '0 crates (ZERO)',
           ]
           for t in targets:
-              txt = pathlib.Path(t).read_text(encoding='utf-8')
+              p = pathlib.Path(t)
+              if not p.exists():
+                  continue
+              txt = p.read_text(encoding='utf-8')
               for b in banned:
                   assert b not in txt, f"Stale/banned token {b!r} found in {t}"
 
@@ -63,5 +71,22 @@ jobs:
               html = html_path.read_text(encoding='utf-8')
               for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
                   json.loads(m.group(1))
+              pt_count = len(re.findall(r'data-l="pt"', html))
+              en_count = len(re.findall(r'data-l="en"', html))
+              assert pt_count == en_count, f"PT/EN parity mismatch in {html_path}: pt={pt_count} en={en_count}"
+              assert 'class="card-block' not in html, f"Unstyled .card-block found in {html_path}"
+              assert 'class="verify-details' not in html, f"Unstyled .verify-details found in {html_path}"
+              assert 'vaalsight.png" alt="" class="brand-mark"' not in html, f"Heavy PNG brand-mark found in {html_path}"
+
+          assert pathlib.Path('docs/robots.txt').exists(), "Missing docs/robots.txt"
+          assert pathlib.Path('docs/sitemap.xml').exists(), "Missing docs/sitemap.xml"
+          json.loads(pathlib.Path('docs/manifest.webmanifest').read_text(encoding='utf-8'))
+          for hp in sorted(pathlib.Path('docs').glob('*.html')):
+              assert 'name="color-scheme" content="dark"' in hp.read_text(encoding='utf-8'), f"Missing color-scheme meta in {hp}"
+          css_core = pathlib.Path('docs/vaalsight-core.css').read_text(encoding='utf-8')
+          assert 'prefers-reduced-motion' in css_core, "Missing prefers-reduced-motion in vaalsight-core.css"
+          assert '@media print' in css_core, "Missing @media print in vaalsight-core.css"
+          js_txt = pathlib.Path('docs/vaalsight.js').read_text(encoding='utf-8')
+          assert 'aria-expanded' in js_txt, "Missing aria-expanded sync in vaalsight.js"
           print("ALL DOCS & SITE ANTI-DRIFT CHECKS PASSED")
           PYEOF

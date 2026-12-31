@@ -35,6 +35,7 @@ env:
 
 jobs:
   test-rust-multi-os:
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -50,10 +51,10 @@ jobs:
             cross_target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Run Rust unit tests with zero warnings (0 external crates)
         working-directory: vaalsight-rs
         env:
@@ -79,6 +80,9 @@ jobs:
           test "${SIZE}" -lt 972800
           "$BINARY_PATH" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
           "$BINARY_PATH" --companion | grep -q '"read_only":true'
+          if [ "$TARGET_OS" = "windows-latest" ]; then
+            (cd vaalsight-rs && cargo check --locked --features visual-audit)
+          fi
           if [ -n "$CROSS_TARGET" ]; then
             rustup target add "$CROSS_TARGET"
             (cd vaalsight-rs && cargo build --release --locked --target "$CROSS_TARGET")

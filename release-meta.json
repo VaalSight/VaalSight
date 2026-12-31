@@ -1,0 +1,33 @@
+{
+  "tag": "v1.0.1",
+  "version": "1.0.1",
+  "date": "2026-12-31",
+  "release_url": "https://github.com/VaalSight/VaalSight/releases/tag/v1.0.1",
+  "assets": {
+    "windows": {
+      "filename": "VaalSight.exe",
+      "bytes": 955904,
+      "kb": "933.5",
+      "kb_pt": "933,5",
+      "kb_round": "934KB",
+      "sha256": "f6c1781b040baee4bf179d10bed70272d429aa037d7fda3af8a1fb973b2f82d1",
+      "url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.1/VaalSight.exe"
+    },
+    "linux": {
+      "filename": "VaalSight-Linux-x64",
+      "bytes": 683408,
+      "kb": "667.4",
+      "kb_pt": "667,4",
+      "sha256": "0cf88bfa6bb441d4565ff9f9ddbc49b75e0cd53288e99b7f23b01aaffced35ce",
+      "url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.1/VaalSight-Linux-x64"
+    },
+    "macos": {
+      "filename": "VaalSight-macOS-arm64",
+      "bytes": 588048,
+      "kb": "574.3",
+      "kb_pt": "574,3",
+      "sha256": "988259a35a442b77ecde867c0d2010db84ef0fb0ac586d216e20dd2f5111e6ff",
+      "url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.1/VaalSight-macOS-arm64"
+    }
+  }
+}

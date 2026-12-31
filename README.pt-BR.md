@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.1" /></a>
   <a href="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml"><img src="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml/badge.svg" alt="Multi-OS CI" /></a>
   <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/size.svg" alt="Binário abaixo de 950 KB" /></a>
   <a href="vaalsight-rs/Cargo.toml"><img src="assets/badges/crates.svg" alt="0 Crates Externas" /></a>
@@ -17,19 +17,19 @@
 # VaalSight
 
 **Consulte preços no Trade 2, identifique upgrades da build, bloqueie Waystones letais e acompanhe Campanha e Atlas no Path of Exile 2 (1.0+) — sem perder 1 FPS.**  
-Feito em Rust puro (`0` dependências externas, `0%` GPU/VRAM em espera, `GPL-3.0-or-later`). Sem Electron · Sem Overwolf · Sem `POESESSID` · Sem leitura de memória · Binário portátil de `949,5 KB` no Windows (`661,3 KB` no Linux, `574,3 KB` no macOS arm64, limite estrito `< 950 KB` no CI).
+Feito em Rust puro (`0` dependências externas, `0%` GPU/VRAM em espera, `GPL-3.0-or-later`). Sem Electron · Sem Overwolf · Sem `POESESSID` · Sem leitura de memória · Binário portátil de `933,5 KB` no Windows (`667,4 KB` no Linux, `574,3 KB` no macOS arm64, limite estrito `< 950 KB` no CI).
 
 > *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*  
 > *Este produto não é afiliado nem endossado pela Grinding Gear Games de nenhuma forma.*
 
-## Download e início rápido (`v1.0.0`)
+## Download e início rápido (`v1.0.1`)
 
 Baixe binários oficiais **apenas** em [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) (toda release inclui `SHA256SUMS.txt`, SBOM CycloneDX 1.5 e proveniência SLSA Build Level 3):
 
 | Plataforma | Status | Arquivo oficial | Como usar |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (x64)** | **Estável** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`949,5 KB`) | Portátil: abra com o PoE 2 em *Windowed Fullscreen*. Para instalar no Menu Iniciar/Área de Trabalho com desinstalador: `VaalSight.exe --install` (`--uninstall` remove). |
-| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`661,3 KB`) | No Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (ou modo companion local no Game Mode: `--companion --serve 127.0.0.1:47820`). |
+| **Windows 10 / 11 (x64)** | **Estável** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`933,5 KB`) | Portátil: abra com o PoE 2 em *Windowed Fullscreen*. Para instalar no Menu Iniciar/Área de Trabalho com desinstalador: `VaalSight.exe --install` (`--uninstall` remove). |
+| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`667,4 KB`) | No Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (ou modo companion local no Game Mode: `--companion --serve 127.0.0.1:47820`). |
 | **macOS 13+ (Apple Silicon)** | **Preview** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) (`574,3 KB`) | Janela AppKit `NSPanel` e modo companion local prontos; renderização nativa do overlay em desenvolvimento. Rode: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (ou `--companion --serve 127.0.0.1:47820`). |
 | **Verificação, SBOM e Dados** | — | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) · [**`repoe2-data.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json) ([`.sha256`](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json.sha256)) | Confira o SHA-256 e a proveniência SLSA Build Level 3: `gh attestation verify <binário> --repo VaalSight/VaalSight`. |
 
@@ -42,9 +42,9 @@ scoop install vaalsight/vaalsight
 
 ## Por que o VaalSight? (Comparativo honesto)
 
-| Métrica | VaalSight v1.0.0 | Overlays Electron comuns | Overlays baseados em Overwolf |
+| Métrica | VaalSight v1.0.1 | Overlays Electron comuns | Overlays baseados em Overwolf |
 | :--- | :--- | :--- | :--- |
-| **Tamanho do binário** | **`949,5 KB`** Win · **`661,3 KB`** Linux · **`574,3 KB`** macOS | 120–250 MB | 300+ MB + runtime Overwolf |
+| **Tamanho do binário** | **`933,5 KB`** Win · **`667,4 KB`** Linux · **`574,3 KB`** macOS | 120–250 MB | 300+ MB + runtime Overwolf |
 | **Uso de GPU / VRAM em espera** | **`0%` GPU · `0 MB` VRAM** (render em CPU) | Processo GPU Chromium (100–400 MB) | Hook de GPU + renderizador de anúncios |
 | **Dependências externas** | **`0` crates** (Rust `std` puro) | Centenas de pacotes npm | SDK proprietário fechado |
 | **FreeSync / G-Sync (VRR)** | **Sem hook de GPU** (janela layered em CPU) | Flicker ocasional de VRR | Conflitos frequentes de hook / VRR |
@@ -96,7 +96,7 @@ scoop install vaalsight/vaalsight
 ## Segurança, SmartScreen e postura de ToS da GGG
 
 - **Projetado para conformidade com os Termos da GGG**: zero leitura de memória, zero injeção de DLL, zero alteração de arquivos do jogo, zero `POESESSID` ou tokens OAuth e regra estrita de `1 tecla manual = 1 ação no servidor`. (A Grinding Gear Games não pré-aprova nem endossa oficialmente ferramentas individuais de terceiros.)
-- **Windows SmartScreen na v1.0.0**: a `v1.0.0` ainda não possui assinatura Authenticode enquanto nossa solicitação de certificado gratuito via SignPath Foundation aguarda aprovação, por isso o Windows Defender SmartScreen pode exibir aviso na primeira execução. Todo binário oficial é compilado de forma aberta no GitHub Actions com proveniência **SLSA Build Level 3**, flags determinísticas (`/Brepro`), `SHA256SUMS.txt` e SBOM CycloneDX 1.5 (`vaalsight-sbom.cdx.json`). A atestação SLSA comprova origem e integridade do build, não ausência garantida de bugs.
+- **Windows SmartScreen na v1.0.1**: a `v1.0.1` ainda não possui assinatura Authenticode enquanto nossa solicitação de certificado gratuito via SignPath Foundation aguarda aprovação, por isso o Windows Defender SmartScreen pode exibir aviso na primeira execução. Todo binário oficial é compilado de forma aberta no GitHub Actions com proveniência **SLSA Build Level 3**, flags determinísticas (`/Brepro`), `SHA256SUMS.txt` e SBOM CycloneDX 1.5 (`vaalsight-sbom.cdx.json`). A atestação SLSA comprova origem e integridade do build, não ausência garantida de bugs.
 - **Verifique ou compile direto do código-fonte**:
   ```powershell
   # Verificar proveniência SLSA Build Level 3 (GitHub CLI):

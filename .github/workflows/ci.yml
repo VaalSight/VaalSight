@@ -41,10 +41,13 @@ jobs:
         include:
           - os: windows-latest
             binary_path: vaalsight-rs/target/release/VaalSight.exe
+            cross_target: ""
           - os: ubuntu-latest
             binary_path: vaalsight-rs/target/release/VaalSight
-          - os: macos-latest
+            cross_target: ""
+          - os: macos-26-intel
             binary_path: vaalsight-rs/target/release/VaalSight
+            cross_target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -61,6 +64,7 @@ jobs:
         env:
           TARGET_OS: ${{ matrix.os }}
           BINARY_PATH: ${{ matrix.binary_path }}
+          CROSS_TARGET: ${{ matrix.cross_target }}
         run: |
           set -euo pipefail
           export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
@@ -75,3 +79,12 @@ jobs:
           test "${SIZE}" -lt 972800
           "$BINARY_PATH" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
           "$BINARY_PATH" --companion | grep -q '"read_only":true'
+          if [ -n "$CROSS_TARGET" ]; then
+            rustup target add "$CROSS_TARGET"
+            (cd vaalsight-rs && cargo build --release --locked --target "$CROSS_TARGET")
+            CROSS_BIN="vaalsight-rs/target/${CROSS_TARGET}/release/VaalSight"
+            CROSS_SIZE=$(wc -c < "$CROSS_BIN")
+            echo "Cross-compiled release binary size ($CROSS_TARGET): ${CROSS_SIZE} bytes"
+            test "${CROSS_SIZE}" -lt 972800
+            lipo -archs "$CROSS_BIN" | grep -q "arm64"
+          fi

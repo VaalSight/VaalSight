@@ -1,0 +1,33 @@
+# VaalSight
+
+> Native zero-dependency Rust overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, 538 KB Windows / 336 KB Linux portable binaries (< 950 KB CI budget), GPL-3.0-or-later, and built for Grinding Gear Games Terms of Use compliance.
+
+## Canonical Facts
+- **Project**: VaalSight (`VaalSight/VaalSight` on GitHub)
+- **Version**: `v1.0.0`
+- **License**: `GPL-3.0-or-later`
+- **Dependencies**: `0` external Rust crates (`vaalsight-rs/Cargo.toml` `[dependencies]` is empty)
+- **Binary Size**: `538 KB` (Windows x64 `VaalSight.exe`, deterministic `/Brepro`), `336 KB` (Linux x64 `VaalSight-Linux-x64`), enforced `< 950 KB` (`972,800` bytes) CI cap
+- **Platform Status**:
+  - Windows 10/11 (x64): **Stable** (`UpdateLayeredWindow` + GDI+ AntiAlias 4)
+  - Linux / Steam Deck (x64): **Beta** (X11/Wayland CPU BGRA + Proton support)
+  - macOS 13+ (Apple Silicon arm64): **Preview** (AppKit `NSPanel` lifecycle + CLI/companion ready; CPU pixel blit in progress)
+- **GGG ToS Posture**: Zero memory reading (`ReadProcessMemory`), zero DLL injection, zero client file modification, zero embedded browser/Electron/Overwolf, zero `POESESSID`, strict `1 manual keypress = 1 server action` rule, and dynamic `X-Rate-Limit-*` / `Retry-After` compliance.
+- **Disclaimer**: This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+## Core Player Features & Hotkeys
+- **Item Evaluation (`Ctrl+C`)**: Passive clipboard listener for upgrade deltas vs. equipped gear (`equipped_gear.json`, dual-ring aware), craftability/corrupted seal, and Waystone BRICK detection.
+- **Live Trade 2 Price Check (`F2` / `Ctrl+D`; pin via `Shift+F2` / `Ctrl+Alt+D`)**: Anti-price-fixer filtering, `web.poecdn.com` / `api.poe2scout.com` / `poe.ninja` cascade + offline estimator, and Divine/Exalted Merchant Tab scam alerts.
+- **Campaign & Atlas Bar (`F7`; hold `Alt` for peek-through)**: Read-only `Client.txt` tailing for Acts 1–6 resistance penalties, permanent rewards, Atlas/Endgame mode, and Personal Best (PB) map deltas.
+- **Command Deck (`F9`)**: Native 6-tab UI (Home, Trade 2, Session, Regex, Acts 1–6, Setup), collision-free placement on `16:9`/`21:9`/`32:9` displays (`100%–200%` DPI), Okabe–Ito colorblind mode, live EN-US/PT-BR (`F10`), and XInput Radial HUD (`LB+RB`).
+- **Additional Hotkeys**: `F4` (`/exit` chat helper), `F5` (Pin-to-Replace), `F6` (Weapon Set I/II), `F8` (equip evaluated item), `F11` (copy regex: `<= 50` chars Vendor/NPC, `<= 250` chars PoE 2 0.5+/1.0+ Stash & Waystones), `Alt+H` (`/hideout` chat helper).
+- **Local Companion Server**: Opt-in `--companion --serve 127.0.0.1:47820` loopback mode for SteamOS Game Mode, consoles, and GeForce NOW.
+
+## Key Repository Files
+- `README.md`: English overview, downloads, platform status matrix, screenshots, and hotkeys.
+- `README.pt-BR.md`: Brazilian Portuguese documentation.
+- `SECURITY.md`: Architecture guarantees, GGG ToS posture, SignPath Foundation code signing policy, privacy policy, and SLSA Build Level 3 / SBOM verification.
+- `CONTRIBUTING.md`: Contributor rules (`0` crates, `0%` GPU/VRAM, `0` warnings, `< 950 KB`, GGG ToS).
+- `CHANGELOG.md`: Keep a Changelog 1.1.0 release history.
+- `packaging/`: Scoop (`scoop/vaalsight.json`), WinGet (`winget/VaalSight.yaml`), Homebrew (`homebrew/vaalsight.rb`), and Linux `.desktop` entry.
+- `.github/workflows/release.yml`: Multi-OS CI tests, **SLSA Build Level 3** provenance (`actions/attest-build-provenance@v4` via reusable workflow), `SHA256SUMS.txt`, and CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`).

@@ -520,7 +520,7 @@ dialog.lightbox::backdrop {
   letter-spacing: 0.06em;
   flex-shrink: 0;
 }
-.brand img { width: 24px; height: 24px; border-radius: 3px; object-fit: cover; }
+.brand img { width: 24px; height: 24px; object-fit: contain; }
 .brand:hover { color: var(--gold-text); }
 
 .nav-primary { display: flex; align-items: center; gap: 6px; }

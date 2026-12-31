@@ -46,13 +46,24 @@ jobs:
       )
     runs-on: ubuntu-latest
     steps:
+      - name: Verify GEMINI_API_KEY secret is configured
+        env:
+          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::notice::GEMINI_API_KEY secret is not configured in Settings -> Secrets and variables -> Actions. Skipping Gemini Co-Maintainer."
+            exit 0
+          fi
+
       - name: Checkout repository (no persisted credentials)
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Run Gemini CLI Co-Maintainer
-        uses: google-github-actions/run-gemini-cli@v1
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
+        uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

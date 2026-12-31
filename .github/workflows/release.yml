@@ -128,9 +128,21 @@ jobs:
           subject-path: |
             data/repoe2-data.json
             release-assets/vaalsight-sbom.cdx.json
+      - name: Resolve curated release notes for tag
+        id: notes
+        shell: bash
+        run: |
+          NOTES_FILE="docs/RELEASE_NOTES_${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            echo "body_path=$NOTES_FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "body_path=" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload verified multi-OS release assets + SHA256SUMS.txt + SBOM + RePoE2 Pack
         uses: softprops/action-gh-release@v3
         with:
+          body_path: ${{ steps.notes.outputs.body_path }}
+          fail_on_unmatched_files: true
           files: |
             release-assets/VaalSight.exe
             release-assets/VaalSight-Linux-x64

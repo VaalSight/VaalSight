@@ -6,9 +6,12 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     groups:
-      github-actions:
+      official-github-actions:
         patterns:
-          - "*"
+          - "actions/*"
+      third-party-actions:
+        exclude-patterns:
+          - "actions/*"
     labels:
       - "dependencies"
       - "ci"

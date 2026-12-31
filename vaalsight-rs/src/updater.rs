@@ -154,7 +154,7 @@ pub fn sha256_hex(data: &[u8]) -> String {
     out
 }
 
-fn ct_eq_ascii(a: &str, b: &str) -> bool {
+pub(crate) fn ct_eq_ascii(a: &str, b: &str) -> bool {
     let ab = a.as_bytes();
     let bb = b.as_bytes();
     if ab.len() != bb.len() {
@@ -167,6 +167,13 @@ fn ct_eq_ascii(a: &str, b: &str) -> bool {
     diff == 0
 }
 
+fn is_trusted_github_release_url(url: &str) -> bool {
+    let u = url.trim();
+    (u.starts_with("https://github.com/VaalSight/VaalSight/releases/download/")
+        || u.starts_with("https://objects.githubusercontent.com/"))
+        && !u.chars().any(|c| c.is_control() || c.is_whitespace())
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReleaseInfo {
     pub tag_name: String,
@@ -176,7 +183,7 @@ pub struct ReleaseInfo {
     pub sha256_url: Option<String>,
 }
 
-/// Parses a GitHub Releases API JSON payload and enforces strict binary size cap.
+/// Parses a GitHub Releases API JSON payload and enforces strict origin + binary size cap.
 pub fn parse_github_release_json(raw: &str) -> Result<ReleaseInfo, String> {
     let root = parse_json(raw);
     if matches!(root, JVal::Null) {
@@ -202,6 +209,9 @@ pub fn parse_github_release_json(raw: &str) -> Result<ReleaseInfo, String> {
         let size = a.get_f64("size").unwrap_or(0.0).max(0.0) as u64;
         let low = name.to_ascii_lowercase();
         if low.ends_with(".exe") && low.contains("vaalsight") {
+            if !is_trusted_github_release_url(url) {
+                return Err(format!("Untrusted release download URL rejected: {}", url));
+            }
             if size == 0 || size > MAX_UPDATE_BYTES {
                 return Err(format!(
                     "Release binary size {} exceeds safety cap ({} bytes)",
@@ -209,8 +219,10 @@ pub fn parse_github_release_json(raw: &str) -> Result<ReleaseInfo, String> {
                 ));
             }
             exe_asset = Some((name.to_string(), url.to_string(), size));
-        } else if low.contains("sha256") {
-            sha_url = Some(url.to_string());
+        } else if low == "sha256sums.txt" || (sha_url.is_none() && low.contains("sha256")) {
+            if is_trusted_github_release_url(url) {
+                sha_url = Some(url.to_string());
+            }
         }
     }
 
@@ -224,6 +236,19 @@ pub fn parse_github_release_json(raw: &str) -> Result<ReleaseInfo, String> {
         exe_size,
         sha256_url: sha_url,
     })
+}
+
+fn staged_path_for(target_exe: &Path) -> PathBuf {
+    #[cfg(target_os = "windows")]
+    {
+        target_exe.with_extension("exe.new")
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let mut os = target_exe.as_os_str().to_os_string();
+        os.push(".new");
+        PathBuf::from(os)
+    }
 }
 
 /// Verifies size cap and SHA-256 digest before staging an atomic MoveFileExW self-replace.
@@ -251,19 +276,26 @@ pub fn stage_self_replace(
         ));
     }
 
-    let staged = target_exe.with_extension("exe.new");
+    let staged = staged_path_for(target_exe);
     std::fs::write(&staged, candidate_bytes).map_err(|e| e.to_string())?;
 
     #[cfg(target_os = "windows")]
     {
         let src_w = win32::to_wide(&staged.to_string_lossy());
         let dst_w = win32::to_wide(&target_exe.to_string_lossy());
+        // Try immediate atomic replace first; MOVEFILE_DELAY_UNTIL_REBOOT must not be combined
+        // with MOVEFILE_REPLACE_EXISTING per Win32 MoveFileExW specification.
         let ok = unsafe {
             win32::MoveFileExW(
                 src_w.as_ptr(),
                 dst_w.as_ptr(),
-                win32::MOVEFILE_REPLACE_EXISTING | win32::MOVEFILE_DELAY_UNTIL_REBOOT,
+                win32::MOVEFILE_REPLACE_EXISTING,
             ) != 0
+                || win32::MoveFileExW(
+                    src_w.as_ptr(),
+                    dst_w.as_ptr(),
+                    win32::MOVEFILE_DELAY_UNTIL_REBOOT,
+                ) != 0
         };
         if !ok {
             let _ = std::fs::remove_file(&staged);
@@ -293,8 +325,31 @@ pub fn stage_self_replace_signed(
     stage_self_replace(candidate_bytes, &envelope.payload_sha256, target_exe)
 }
 
-/// Onda Y2: Enforces signed Minisign trusted-comment anti-downgrade and expiry checks
-/// BEFORE verifying SHA-256 and staging atomic MoveFileExW self-replacement.
+/// Enforces RFC 8032 Ed25519 signature + anti-rollback + anti-downgrade/expiry trusted comment
+/// BEFORE staging an atomic binary self-replacement.
+pub fn stage_self_replace_signed_with_comment(
+    candidate_bytes: &[u8],
+    envelope: &crate::crypto_ed25519::SignedEnvelope,
+    pubkey: &[u8; 32],
+    min_sequence_number: u64,
+    trusted_comment: &str,
+    current_version: (u32, u32, u32),
+    now_unix: u64,
+    target_exe: &Path,
+) -> Result<PathBuf, String> {
+    let claims = verify_trusted_comment_anti_downgrade(trusted_comment, current_version, now_unix)?;
+    envelope.verify_with_anti_rollback_and_expiry(
+        pubkey,
+        candidate_bytes,
+        min_sequence_number,
+        Some(claims.expires_unix),
+        now_unix,
+    )?;
+    stage_self_replace(candidate_bytes, &envelope.payload_sha256, target_exe)
+}
+
+/// Pre-verified trusted-comment helper (callers MUST verify the Ed25519 signature first or
+/// use `stage_self_replace_signed_with_comment`).
 pub fn stage_self_replace_minisign(
     candidate_bytes: &[u8],
     expected_sha256_hex: &str,
@@ -339,21 +394,29 @@ mod tests {
     #[test]
     fn test_updater_github_release_parser_and_size_cap() {
         let ok_json = r#"{
-            "tag_name": "v4.0.0",
+            "tag_name": "v1.0.0",
             "assets": [
-                {"name": "VaalSight-v4.0.0-Setup.exe", "size": 680000, "browser_download_url": "https://example.invalid/VaalSight-v4.0.0-Setup.exe"},
-                {"name": "SHA256SUMS.txt", "size": 128, "browser_download_url": "https://example.invalid/SHA256SUMS.txt"}
+                {"name": "VaalSight.exe", "size": 550000, "browser_download_url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe"},
+                {"name": "SHA256SUMS.txt", "size": 128, "browser_download_url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/SHA256SUMS.txt"}
             ]
         }"#;
         let info = parse_github_release_json(ok_json).expect("valid release JSON must parse");
-        assert_eq!(info.tag_name, "v4.0.0");
-        assert_eq!(info.exe_size, 680_000);
+        assert_eq!(info.tag_name, "v1.0.0");
+        assert_eq!(info.exe_size, 550_000);
         assert!(info.sha256_url.is_some());
 
-        let huge_json = r#"{
-            "tag_name": "v4.0.0",
+        let untrusted_json = r#"{
+            "tag_name": "v1.0.0",
             "assets": [
-                {"name": "VaalSight-v4.0.0-Setup.exe", "size": 99000000, "browser_download_url": "https://example.invalid/huge.exe"}
+                {"name": "VaalSight.exe", "size": 550000, "browser_download_url": "https://evil.example/VaalSight.exe"}
+            ]
+        }"#;
+        assert!(parse_github_release_json(untrusted_json).is_err(), "untrusted host must be rejected");
+
+        let huge_json = r#"{
+            "tag_name": "v1.0.0",
+            "assets": [
+                {"name": "VaalSight.exe", "size": 99000000, "browser_download_url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe"}
             ]
         }"#;
         assert!(parse_github_release_json(huge_json).is_err(), "oversized binary must be rejected");
@@ -366,7 +429,7 @@ mod tests {
         let fake_target = std::env::temp_dir().join("vaalsight_test_bad_sha.exe");
         let res = stage_self_replace(payload, wrong_digest, &fake_target);
         assert!(res.is_err(), "mismatched SHA-256 must abort before staging");
-        assert!(!fake_target.with_extension("exe.new").exists());
+        assert!(!staged_path_for(&fake_target).exists());
     }
 
     #[test]
@@ -384,39 +447,46 @@ mod tests {
         assert!(err_rb.contains("Anti-rollback"));
         let err_sig = stage_self_replace_signed(payload, &env, &pk, 1, &fake_target).unwrap_err();
         assert!(err_sig.contains("Ed25519"));
-        assert!(!fake_target.with_extension("exe.new").exists());
+        assert!(!staged_path_for(&fake_target).exists());
     }
 
     #[test]
     fn test_onda_u2_minisign_trusted_comment_anti_downgrade() {
         let ok = verify_trusted_comment_anti_downgrade(
-            "version=5.1.0 channel=stable file=VaalSight.exe expires=1900000000",
-            (5, 0, 0),
+            "version=1.1.0 channel=stable file=VaalSight.exe expires=1900000000",
+            (1, 0, 0),
             1798650000,
         );
         assert!(ok.is_ok());
-        assert_eq!(ok.unwrap().version, (5, 1, 0));
+        assert_eq!(ok.unwrap().version, (1, 1, 0));
 
         let downgrade = verify_trusted_comment_anti_downgrade(
-            "version=4.9.0 channel=stable file=VaalSight.exe expires=1900000000",
-            (5, 0, 0),
+            "version=0.9.0 channel=stable file=VaalSight.exe expires=1900000000",
+            (1, 0, 0),
             1798650000,
         );
         assert!(downgrade.is_err());
 
         let expired = verify_trusted_comment_anti_downgrade(
-            "version=5.2.0 channel=stable file=VaalSight.exe expires=1700000000",
-            (5, 0, 0),
+            "version=1.2.0 channel=stable file=VaalSight.exe expires=1700000000",
+            (1, 0, 0),
             1798650000,
         );
         assert!(expired.is_err());
+
+        let missing_expiry = verify_trusted_comment_anti_downgrade(
+            "version=1.2.0 channel=stable file=VaalSight.exe",
+            (1, 0, 0),
+            1798650000,
+        );
+        assert!(missing_expiry.is_err(), "missing expires= must be rejected to prevent freeze attacks");
     }
 
     #[test]
     fn test_verify_dist_vaalsight_size_and_sha256() {
-        let p = std::path::Path::new("..\\dist\\VaalSight.exe");
-        if let Ok(bytes) = std::fs::read(p) {
-            assert!(bytes.len() < 972_800, "dist\\VaalSight.exe exceeded 950 KB: {} bytes", bytes.len());
+        let p = Path::new("..").join("dist").join("VaalSight.exe");
+        if let Ok(bytes) = std::fs::read(&p) {
+            assert!(bytes.len() < 972_800, "dist/VaalSight.exe exceeded 950 KB: {} bytes", bytes.len());
             println!("DIST_BYTES={} DIST_SHA256={}", bytes.len(), sha256_hex(&bytes));
         }
     }
@@ -444,7 +514,7 @@ pub fn verify_trusted_comment_anti_downgrade(
     let mut version: Option<(u32, u32, u32)> = None;
     let mut channel = String::new();
     let mut filename = String::new();
-    let mut expires_unix: u64 = 0;
+    let mut expires_unix: Option<u64> = None;
 
     for tok in trusted_comment.split_whitespace() {
         if let Some(v) = tok.strip_prefix("version=") {
@@ -457,27 +527,28 @@ pub fn verify_trusted_comment_anti_downgrade(
         } else if let Some(f) = tok.strip_prefix("file=") {
             filename = f.to_string();
         } else if let Some(e) = tok.strip_prefix("expires=") {
-            expires_unix = e.parse::<u64>().unwrap_or(0);
+            expires_unix = e.parse::<u64>().ok().filter(|&v| v > 0);
         }
     }
 
     let ver = version.ok_or_else(|| "Missing or invalid version in trusted comment".to_string())?;
+    let exp = expires_unix.ok_or_else(|| "Missing or invalid expires timestamp in trusted comment".to_string())?;
     if ver < current_version {
         return Err(format!(
             "Downgrade blocked: candidate {:?} < current {:?}",
             ver, current_version
         ));
     }
-    if expires_unix > 0 && now_unix > expires_unix {
+    if now_unix > exp {
         return Err(format!(
             "Freeze attack blocked: manifest expired at {} (now={})",
-            expires_unix, now_unix
+            exp, now_unix
         ));
     }
     Ok(TrustedCommentClaims {
         version: ver,
         channel,
         filename,
-        expires_unix,
+        expires_unix: exp,
     })
 }

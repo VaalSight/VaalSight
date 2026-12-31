@@ -3,6 +3,17 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+fn parse_sdk_version_key(path: &Path) -> Vec<u32> {
+    path.file_name()
+        .map(|n| {
+            n.to_string_lossy()
+                .split('.')
+                .map(|part| part.parse::<u32>().unwrap_or(0))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn find_rc_exe() -> Option<PathBuf> {
     if let Ok(output) = Command::new("where.exe").arg("rc.exe").output() {
         if output.status.success() {
@@ -23,7 +34,7 @@ fn find_rc_exe() -> Option<PathBuf> {
             .map(|e| e.path())
             .filter(|p| p.is_dir())
             .collect();
-        versions.sort();
+        versions.sort_by_key(|p| parse_sdk_version_key(p));
         versions.reverse();
         for v in versions {
             let candidate = v.join("x64").join("rc.exe");
@@ -35,14 +46,29 @@ fn find_rc_exe() -> Option<PathBuf> {
     None
 }
 
+fn escape_rc_path(path: &Path) -> String {
+    path.to_string_lossy()
+        .replace('\\', "\\\\")
+        .replace('"', "\\\"")
+}
+
 fn main() {
     println!("cargo:rerun-if-changed=../assets/vaalsight.ico");
 
-    if env::var("CARGO_CFG_TARGET_OS").unwrap_or_default() != "windows" {
+    let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+    if target_os == "macos" {
+        println!("cargo:rustc-link-lib=objc");
+        println!("cargo:rustc-link-lib=framework=Foundation");
+        println!("cargo:rustc-link-lib=framework=AppKit");
+        return;
+    }
+
+    if target_os != "windows" {
         return;
     }
 
     let Ok(out_dir_str) = env::var("OUT_DIR") else {
+        println!("cargo:warning=OUT_DIR not set; skipping Windows resource embedding");
         return;
     };
     let out_dir = PathBuf::from(out_dir_str);
@@ -80,7 +106,10 @@ fn main() {
 </assembly>
 "#
     );
-    let _ = fs::write(&manifest_path, manifest_xml);
+    if let Err(e) = fs::write(&manifest_path, manifest_xml) {
+        println!("cargo:warning=Failed to write Windows manifest: {}", e);
+        return;
+    }
 
     let ico_abs = env::current_dir()
         .unwrap_or_else(|_| PathBuf::from("."))
@@ -91,12 +120,14 @@ fn main() {
     let rc_path = out_dir.join("vaalsight.rc");
     let res_path = out_dir.join("vaalsight.res");
 
-    let ico_escaped = ico_abs.to_string_lossy().replace('\\', "\\\\");
-    let manifest_escaped = manifest_path.to_string_lossy().replace('\\', "\\\\");
+    let ico_escaped = escape_rc_path(&ico_abs);
+    let manifest_escaped = escape_rc_path(&manifest_path);
 
     let mut rc_content = String::new();
     if ico_abs.exists() {
         rc_content.push_str(&format!("1 ICON \"{}\"\n", ico_escaped));
+    } else {
+        println!("cargo:warning=Windows icon not found at {}", ico_abs.display());
     }
     rc_content.push_str(&format!("1 24 \"{}\"\n", manifest_escaped));
     rc_content.push_str(&format!(
@@ -108,7 +139,7 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "VaalSight Open Source (GPLv3)\0"
+      VALUE "CompanyName", "VaalSight Open Source (GPL-3.0-or-later)\0"
       VALUE "FileDescription", "VaalSight — Path of Exile 2 Native 0% GPU Overlay\0"
       VALUE "FileVersion", "{pkg_ver}\0"
       VALUE "InternalName", "VaalSight\0"
@@ -125,16 +156,32 @@ END
 "#
     ));
 
-    if fs::write(&rc_path, rc_content).is_ok() {
-        if let Some(rc_exe) = find_rc_exe() {
-            let status = Command::new(rc_exe)
-                .args(["/nologo", "/fo"])
-                .arg(&res_path)
-                .arg(&rc_path)
-                .status();
-            if matches!(status, Ok(s) if s.success()) && res_path.exists() {
-                println!("cargo:rustc-link-arg={}", res_path.display());
-            }
+    if let Err(e) = fs::write(&rc_path, rc_content) {
+        println!("cargo:warning=Failed to write Windows .rc file: {}", e);
+        return;
+    }
+    let Some(rc_exe) = find_rc_exe() else {
+        println!("cargo:warning=rc.exe not found; skipping Windows resource embedding");
+        return;
+    };
+    match Command::new(&rc_exe)
+        .args(["/nologo", "/fo"])
+        .arg(&res_path)
+        .arg(&rc_path)
+        .status()
+    {
+        Ok(s) if s.success() && res_path.exists() => {
+            println!("cargo:rustc-link-arg={}", res_path.display());
+        }
+        Ok(s) => {
+            println!(
+                "cargo:warning=rc.exe ({}) exited with status {:?}",
+                rc_exe.display(),
+                s.code()
+            );
+        }
+        Err(e) => {
+            println!("cargo:warning=Failed to run rc.exe ({}): {}", rc_exe.display(), e);
         }
     }
 }

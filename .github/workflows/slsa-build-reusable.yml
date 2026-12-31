@@ -48,9 +48,12 @@ jobs:
       - name: Build reproducible native Rust binary (0 external crates, 0 warnings)
         working-directory: vaalsight-rs
         shell: bash
+        env:
+          INPUT_OS: ${{ inputs.os }}
         run: |
+          set -euo pipefail
           export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
-          if [ "${{ inputs.os }}" = "windows-latest" ]; then
+          if [ "$INPUT_OS" = "windows-latest" ]; then
             export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/DEBUG:NONE -Clink-arg=/EMITVOLATILEMETADATA:NO"
           else
             export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight"
@@ -58,25 +61,33 @@ jobs:
           cargo build --release --locked
       - name: Enforce binary size (< 950 KB), --self-test, and --companion gates
         shell: bash
+        env:
+          INPUT_BINARY_PATH: ${{ inputs.binary_path }}
         run: |
-          SIZE=$(wc -c < "${{ inputs.binary_path }}")
+          set -euo pipefail
+          SIZE=$(wc -c < "$INPUT_BINARY_PATH")
           echo "Binary size: ${SIZE} bytes"
           test "${SIZE}" -lt 972800
-          "${{ inputs.binary_path }}" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
-          "${{ inputs.binary_path }}" --companion | grep -q '"read_only":true'
+          "$INPUT_BINARY_PATH" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
+          "$INPUT_BINARY_PATH" --companion | grep -q '"read_only":true'
       - name: Package artifact & SHA-256
         shell: bash
+        env:
+          INPUT_BINARY_PATH: ${{ inputs.binary_path }}
+          INPUT_ARTIFACT_NAME: ${{ inputs.artifact_name }}
         run: |
-          cp "${{ inputs.binary_path }}" "${{ inputs.artifact_name }}"
+          set -euo pipefail
+          cp "$INPUT_BINARY_PATH" "$INPUT_ARTIFACT_NAME"
           if command -v sha256sum >/dev/null 2>&1; then
-            sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+            sha256sum "$INPUT_ARTIFACT_NAME" > "${INPUT_ARTIFACT_NAME}.sha256"
           else
-            shasum -a 256 "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+            shasum -a 256 "$INPUT_ARTIFACT_NAME" > "${INPUT_ARTIFACT_NAME}.sha256"
           fi
       - name: Optional macOS Developer ID codesign & notarization
         if: inputs.os == 'macos-latest'
         shell: bash
         env:
+          INPUT_ARTIFACT_NAME: ${{ inputs.artifact_name }}
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
@@ -84,25 +95,30 @@ jobs:
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          set -euo pipefail
           if [ -z "$APPLE_CERTIFICATE" ]; then
             echo "Skipping optional macOS notarization (APPLE_CERTIFICATE secret not set)."
             exit 0
           fi
-          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          cleanup() {
+            rm -f "${INPUT_ARTIFACT_NAME}.zip" "$RUNNER_TEMP/cert.p12"
+            security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
+          }
+          trap cleanup EXIT
           echo -n "$APPLE_CERTIFICATE" | base64 --decode -o "$RUNNER_TEMP/cert.p12"
           security create-keychain -p "$APPLE_CERTIFICATE_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$APPLE_CERTIFICATE_PASSWORD" "$KEYCHAIN_PATH"
           security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
           security list-keychain -d user -s "$KEYCHAIN_PATH"
-          codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" "${{ inputs.artifact_name }}"
-          zip -q "${{ inputs.artifact_name }}.zip" "${{ inputs.artifact_name }}"
-          xcrun notarytool submit "${{ inputs.artifact_name }}.zip" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
-          rm -f "${{ inputs.artifact_name }}.zip" "$RUNNER_TEMP/cert.p12"
+          codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$INPUT_ARTIFACT_NAME"
+          zip -q "${INPUT_ARTIFACT_NAME}.zip" "$INPUT_ARTIFACT_NAME"
+          xcrun notarytool submit "${INPUT_ARTIFACT_NAME}.zip" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
           if command -v sha256sum >/dev/null 2>&1; then
-            sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+            sha256sum "$INPUT_ARTIFACT_NAME" > "${INPUT_ARTIFACT_NAME}.sha256"
           else
-            shasum -a 256 "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+            shasum -a 256 "$INPUT_ARTIFACT_NAME" > "${INPUT_ARTIFACT_NAME}.sha256"
           fi
       - name: Generate isolated SLSA Build Level 3 provenance attestation
         uses: actions/attest-build-provenance@v4

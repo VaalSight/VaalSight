@@ -1,24 +1,37 @@
-# Política de Segurança e Assinatura de Confiança — VaalSight
+# Security & Code Signing Policy — VaalSight
 
-## Garantias Arquiteturais & Conformidade GGG ToS
-- **Zero crates externos (`[dependencies]` vazio)**: toda a base Rust é 100% auditável a partir do código-fonte (`GPL-3.0-or-later`).
-- **Zero leitura de memória ou modificação do cliente do jogo**: conformidade estrita com os Termos de Uso da Grinding Gear Games (seções 7b, 7c, 7i) — sem `ReadProcessMemory`, sem injeção de DLL, sem captura de pacotes, sem automação de cliques (`tos_automated_clicks = 0`).
-- **Regra 1 tecla = 1 ação**: atalhos de chat (`/hideout`, `/exit`) e `Ctrl+C` sob demanda disparam exclusivamente por ação manual do jogador com o Path of Exile 2 em foco (`POEWindowClass`).
-- **Zero `POESESSID` obrigatório e zero navegador embutido**: o overlay nunca exige cookies de sessão nem embute Electron, Chromium ou WebView2 (`0%` GPU/VRAM).
-- **Verificação Criptográfica (Ed25519 RFC 8032 + SHA-256 + Anti-Rollback)**: pacotes de dados hot-updatable (`data/repoe2-data.json`) e atualizações suportam envelopes assinados com verificação Ed25519 e bloqueio de downgrade (`sequence_number`).
-- **Builds Reproduzíveis, SBOM & Proveniência SLSA L3**: o workflow oficial `.github/workflows/release.yml` compila com `SOURCE_DATE_EPOCH`, `--remap-path-prefix`, `/Brepro /OPT:REF /OPT:ICF` (Windows), `SHA256SUMS.txt`, SBOM CycloneDX (`vaalsight-sbom.cdx.json`) e `actions/attest-build-provenance@v4`.
+## Supported Versions
+
+| Version | Supported |
+| :--- | :--- |
+| `1.0.x` | Yes |
+| `< 1.0.0` | No |
+
+## Architectural Guarantees & GGG ToS Compliance
+- **Zero external crates (`[dependencies]` empty)**: the entire Rust codebase is 100% auditable from source (`GPL-3.0-or-later`).
+- **Zero memory reading or game client modification**: strict compliance with Grinding Gear Games Terms of Use (sections 7b, 7c, 7i) — no `ReadProcessMemory`, no DLL injection, no packet capture, and no click automation (`tos_automated_clicks = 0`).
+- **1 keypress = 1 action**: chat helpers (`/hideout`, `/exit`) and on-demand `Ctrl+C` run strictly on manual player input while Path of Exile 2 (`POEWindowClass`) is focused.
+- **No `POESESSID` and no embedded browser**: the overlay never requires session cookies and embeds no Electron, Chromium, or WebView2 (`0%` GPU/VRAM).
+- **Cryptographic Verification (RFC 8032 Ed25519 + SHA-256 + Anti-Rollback/Anti-Freeze)**: hot-updatable data packs (`data/repoe2-data.json`) and self-updater flows support strict canonical Ed25519 signatures, constant-time SHA-256 checks, monotonic `sequence_number` rollback protection, and signed expiry timestamps.
+- **Reproducible Builds, SBOM & SLSA Build Level 3 Provenance**: `.github/workflows/release.yml` builds with `SOURCE_DATE_EPOCH`, `--remap-path-prefix`, `/Brepro /OPT:REF /OPT:ICF /DEBUG:NONE /EMITVOLATILEMETADATA:NO` (Windows), unified `SHA256SUMS.txt`, CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`), and `actions/attest-build-provenance@v4`.
 
 ## Code Signing Policy (SignPath Foundation & Apple Notarization)
 - **Windows Authenticode (SignPath Foundation)**: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.*
   - **Team roles**: Maintainers / Authors, Reviewers, and Approvers are managed with MFA enforced on GitHub and SignPath; every signed release is built exclusively from public source on GitHub Actions CI with manual release approval.
-  - **macOS Developer ID**: Optional `codesign` + `notarytool` + `stapler` pipeline is built into `.github/workflows/slsa-build-reusable.yml` and activates automatically when Apple Developer ID secrets are configured.
+  - **macOS Developer ID**: Optional `codesign` + `notarytool` pipeline is built into `.github/workflows/slsa-build-reusable.yml` and activates automatically when Apple Developer ID secrets are configured.
 - **Privacy Policy**: *This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.* Optional live economy/price lookups (GGG CDN `web.poecdn.com`, `api.poe2scout.com`, `poe.ninja`, and `/api/trade2/`) transmit only the queried item/league data with no telemetry, analytics, or account credentials, and VaalSight operates 100% offline using its local RePoE2 database when offline mode is selected.
 
-## Verificação de Downloads
-Baixe binários **exclusivamente** pela aba oficial **Releases** deste repositório e confira o hash SHA-256 (`SHA256SUMS.txt`) e a proveniência GitHub (`gh attestation verify VaalSight.exe`) antes de executar.
+## Verifying Downloads
+Download official binaries **only** from the [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) page and verify both `SHA256SUMS.txt` and GitHub SLSA L3 provenance before running:
 
-## Aviso Legal
+```powershell
+gh attestation verify VaalSight.exe --repo VaalSight/VaalSight
+gh attestation verify VaalSight-Linux-x64 --repo VaalSight/VaalSight
+gh attestation verify VaalSight-macOS-arm64 --repo VaalSight/VaalSight
+```
+
+## Reporting a Vulnerability
+Please report security vulnerabilities privately via [**GitHub Security Advisories**](https://github.com/VaalSight/VaalSight/security/advisories/new) before disclosing details publicly. We aim to acknowledge reports within 72 hours.
+
+## Legal Notice
 *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*
-
-## Reportar Vulnerabilidades
-Abra uma comunicação privada de segurança via GitHub Security Advisories antes de divulgar detalhes publicamente.

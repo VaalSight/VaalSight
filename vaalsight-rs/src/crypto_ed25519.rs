@@ -184,6 +184,26 @@ fn fe_inv(z: &Fe) -> Fe {
     c
 }
 
+/// Checks strict RFC 8032 canonical field element encoding: y < 2^255 - 19.
+fn is_canonical_fe(s: &[u8; 32]) -> bool {
+    const P: [u8; 32] = [
+        0xed, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f,
+    ];
+    for i in (0..32).rev() {
+        let b = if i == 31 { s[i] & 0x7f } else { s[i] };
+        if b < P[i] {
+            return true;
+        }
+        if b > P[i] {
+            return false;
+        }
+    }
+    false
+}
+
 fn fe_unpack(n: &[u8; 32]) -> Fe {
     let mut o = [0i64; 16];
     for i in 0..16 {
@@ -286,6 +306,9 @@ fn point_pack(p: &Point) -> [u8; 32] {
 }
 
 fn point_unpack_neg(s: &[u8; 32]) -> Option<Point> {
+    if !is_canonical_fe(s) {
+        return None;
+    }
     let y = fe_unpack(s);
     let mut num = fe_sq(&y);
     let den = fe_add(&fe_mul(&num, &FE_D), &FE_ONE);
@@ -385,7 +408,7 @@ pub fn verify_ed25519(pubkey: &[u8; 32], msg: &[u8], sig: &[u8; 64]) -> bool {
     if !scalar_lt_l(&s_bytes) {
         return false;
     }
-    // Reject all-zero / small-order torsion public keys and R points (strict Ed25519)
+    // Reject non-canonical, all-zero, or small-order torsion public keys and R points (strict Ed25519)
     let neg_a = match point_unpack_neg(pubkey) {
         Some(p) if !is_small_order(&p) => p,
         _ => return false,
@@ -460,7 +483,10 @@ impl SignedEnvelope {
         now_unix_ts: u64,
     ) -> Result<(), String> {
         if let Some(exp) = expires_unix_ts {
-            if exp > 0 && now_unix_ts > exp {
+            if exp == 0 {
+                return Err("Anti-freeze rejected: invalid zero expiry timestamp".into());
+            }
+            if now_unix_ts > exp {
                 return Err(format!(
                     "Anti-freeze rejected: signed pack expired at {} (now={})",
                     exp, now_unix_ts
@@ -474,7 +500,7 @@ impl SignedEnvelope {
             ));
         }
         let actual_sha = crate::updater::sha256_hex(payload_bytes);
-        if actual_sha != self.payload_sha256.trim().to_ascii_lowercase() {
+        if !crate::updater::ct_eq_ascii(&actual_sha, self.payload_sha256.trim()) {
             return Err("Payload SHA-256 mismatch".into());
         }
         let sig_vec = decode_hex(&self.signature_hex).ok_or_else(|| "Invalid signature hex".to_string())?;
@@ -484,8 +510,8 @@ impl SignedEnvelope {
         let mut sig = [0u8; 64];
         sig.copy_from_slice(&sig_vec);
         let msg = match expires_unix_ts {
-            Some(exp) if exp > 0 => format!("{}|exp={}", self.canonical_message(), exp),
-            _ => self.canonical_message(),
+            Some(exp) => format!("{}|exp={}", self.canonical_message(), exp),
+            None => self.canonical_message(),
         };
         if !verify_ed25519(pubkey, msg.as_bytes(), &sig) {
             return Err("Ed25519 cryptographic signature verification failed".into());
@@ -531,7 +557,18 @@ mod tests {
     }
 
     #[test]
-    fn test_anti_rollback_envelope_rejection() {
+    fn test_non_canonical_field_element_rejected() {
+        let mut p_bytes = [0xffu8; 32];
+        p_bytes[0] = 0xed;
+        p_bytes[31] = 0x7f;
+        assert!(point_unpack_neg(&p_bytes).is_none());
+        let mut above_p = [0xffu8; 32];
+        above_p[31] = 0x7f;
+        assert!(point_unpack_neg(&above_p).is_none());
+    }
+
+    #[test]
+    fn test_anti_rollback_and_zero_expiry_rejection() {
         let env = SignedEnvelope {
             schema_version: 1,
             sequence_number: 4,
@@ -541,5 +578,10 @@ mod tests {
         let pk = [0u8; 32];
         let err = env.verify_with_anti_rollback(&pk, b"{}", 5).unwrap_err();
         assert!(err.contains("Anti-rollback"));
+
+        let err_exp = env
+            .verify_with_anti_rollback_and_expiry(&pk, b"{}", 1, Some(0), 1798650000)
+            .unwrap_err();
+        assert!(err_exp.contains("Anti-freeze"));
     }
 }

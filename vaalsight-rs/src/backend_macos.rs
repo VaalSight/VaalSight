@@ -10,6 +10,18 @@
 use crate::platform::{DisplayServer, HostOs, POE2_MACOS_BUNDLE_ID};
 use std::path::PathBuf;
 
+#[cfg(target_os = "macos")]
+#[link(name = "objc")]
+extern "C" {
+    fn objc_getClass(name: *const std::ffi::c_char) -> *mut std::ffi::c_void;
+    fn sel_registerName(name: *const std::ffi::c_char) -> *mut std::ffi::c_void;
+    fn objc_msgSend();
+}
+
+#[cfg(target_os = "macos")]
+#[link(name = "AppKit", kind = "framework")]
+extern "C" {}
+
 /// AppKit NSPanel style & collection masks (verified against macOS 13–27 SDK headers).
 pub const NS_WINDOW_STYLE_MASK_BORDERLESS: u64 = 0;
 pub const NS_WINDOW_STYLE_MASK_NONACTIVATING_PANEL: u64 = 1 << 7;
@@ -68,6 +80,31 @@ pub fn macos_data_dir(home: &str) -> PathBuf {
     }
 }
 
+/// Validates HTTP method, host, and path before invoking OS `curl`.
+pub fn validate_macos_http_parts(method: &str, host: &str, path: &str) -> Result<(), String> {
+    if !matches!(
+        method,
+        "GET" | "POST" | "HEAD" | "PUT" | "DELETE" | "PATCH" | "OPTIONS"
+    ) {
+        return Err(format!("Unsupported HTTP method: {}", method));
+    }
+    if host.is_empty()
+        || host.starts_with('-')
+        || host
+            .chars()
+            .any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/' | '@' | '?' | '#' | '\\'))
+    {
+        return Err("Invalid host characters".into());
+    }
+    if path.is_empty()
+        || !path.starts_with('/')
+        || path.chars().any(|c| c.is_control() || c.is_whitespace())
+    {
+        return Err("Invalid path characters".into());
+    }
+    Ok(())
+}
+
 /// Detects whether `com.GGG.PathOfExile2` / `PathOfExileClient` is running on macOS.
 #[cfg(target_os = "macos")]
 pub fn is_poe2_running_macos() -> bool {
@@ -100,9 +137,7 @@ pub fn macos_https_request(
     body: Option<&str>,
 ) -> Result<crate::winhttp::HttpResponse, String> {
     use std::process::Command;
-    if host.is_empty() || host.starts_with('-') || host.chars().any(|c| c.is_control() || c.is_whitespace()) || path.chars().any(|c| c.is_control() || c.is_whitespace()) {
-        return Err("Invalid host or path characters".into());
-    }
+    validate_macos_http_parts(method, host, path)?;
     let url = format!("https://{}{}", host, path);
     let mut cmd = Command::new("curl");
     cmd.args([
@@ -217,32 +252,40 @@ impl MacOsOverlaySurface {
     /// `CanJoinAllSpaces | FullScreenAuxiliary`, and `ignoresMouseEvents = YES`.
     #[cfg(target_os = "macos")]
     pub fn present_native_nspanel(&self) -> Result<&'static str, String> {
-        use std::ffi::{c_char, c_void};
+        use std::ffi::c_void;
         #[repr(C)]
         #[derive(Copy, Clone)]
         struct CGRect { x: f64, y: f64, w: f64, h: f64 }
-        extern "C" {
-            fn objc_getClass(name: *const c_char) -> *mut c_void;
-            fn sel_registerName(name: *const c_char) -> *mut c_void;
-            fn objc_msgSend();
-        }
         unsafe {
-            let msg0: extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
-            let msg1_i64: extern "C" fn(*mut c_void, *mut c_void, i64) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
-            let msg1_u64: extern "C" fn(*mut c_void, *mut c_void, u64) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
-            let msg1_bool: extern "C" fn(*mut c_void, *mut c_void, i8) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
-            let msg_init_panel: extern "C" fn(*mut c_void, *mut c_void, CGRect, u64, u64, i8) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
+            let msg0_ptr: extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg0_void: extern "C" fn(*mut c_void, *mut c_void) =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg1_i64_bool: extern "C" fn(*mut c_void, *mut c_void, i64) -> i8 =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg1_i64_void: extern "C" fn(*mut c_void, *mut c_void, i64) =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg1_u64_void: extern "C" fn(*mut c_void, *mut c_void, u64) =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg1_bool_void: extern "C" fn(*mut c_void, *mut c_void, i8) =
+                std::mem::transmute(objc_msgSend as *const ());
+            let msg_init_panel: extern "C" fn(*mut c_void, *mut c_void, CGRect, u64, u64, i8) -> *mut c_void =
+                std::mem::transmute(objc_msgSend as *const ());
 
             let cls_app = objc_getClass(b"NSApplication\0".as_ptr() as *const _);
             let cls_panel = objc_getClass(b"NSPanel\0".as_ptr() as *const _);
             if cls_app.is_null() || cls_panel.is_null() {
                 return Err("AppKit Objective-C runtime classes unavailable".into());
             }
-            let app = msg0(cls_app, sel_registerName(b"sharedApplication\0".as_ptr() as *const _));
+            let app = msg0_ptr(cls_app, sel_registerName(b"sharedApplication\0".as_ptr() as *const _));
             if !app.is_null() {
-                let _ = msg1_i64(app, sel_registerName(b"setActivationPolicy:\0".as_ptr() as *const _), self.activation_policy);
+                let _ = msg1_i64_bool(
+                    app,
+                    sel_registerName(b"setActivationPolicy:\0".as_ptr() as *const _),
+                    self.activation_policy,
+                );
             }
-            let alloc = msg0(cls_panel, sel_registerName(b"alloc\0".as_ptr() as *const _));
+            let alloc = msg0_ptr(cls_panel, sel_registerName(b"alloc\0".as_ptr() as *const _));
             if alloc.is_null() {
                 return Err("NSPanel alloc failed".into());
             }
@@ -258,11 +301,11 @@ impl MacOsOverlaySurface {
             if panel.is_null() {
                 return Err("NSPanel init failed".into());
             }
-            let _ = msg1_i64(panel, sel_registerName(b"setLevel:\0".as_ptr() as *const _), self.plan.window_level);
-            let _ = msg1_u64(panel, sel_registerName(b"setCollectionBehavior:\0".as_ptr() as *const _), self.plan.collection_behavior);
-            let _ = msg1_bool(panel, sel_registerName(b"setIgnoresMouseEvents:\0".as_ptr() as *const _), if self.plan.ignores_mouse_events { 1 } else { 0 });
-            let _ = msg1_bool(panel, sel_registerName(b"setOpaque:\0".as_ptr() as *const _), 0);
-            let _ = msg0(panel, sel_registerName(b"orderFrontRegardless\0".as_ptr() as *const _));
+            msg1_i64_void(panel, sel_registerName(b"setLevel:\0".as_ptr() as *const _), self.plan.window_level);
+            msg1_u64_void(panel, sel_registerName(b"setCollectionBehavior:\0".as_ptr() as *const _), self.plan.collection_behavior);
+            msg1_bool_void(panel, sel_registerName(b"setIgnoresMouseEvents:\0".as_ptr() as *const _), if self.plan.ignores_mouse_events { 1 } else { 0 });
+            msg1_bool_void(panel, sel_registerName(b"setOpaque:\0".as_ptr() as *const _), 0);
+            msg0_void(panel, sel_registerName(b"orderFrontRegardless\0".as_ptr() as *const _));
             Ok("macos:appkit_nspanel_live:cpu_bgra_ready")
         }
     }
@@ -271,15 +314,12 @@ impl MacOsOverlaySurface {
 /// Polls macOS `NSPasteboard.generalPasteboard.changeCount` to read fresh PoE 2 items without stale replays.
 #[cfg(target_os = "macos")]
 pub fn poll_macos_clipboard_item(last_change_count: &mut i64) -> Option<String> {
-    use std::ffi::{c_char, c_void};
-    extern "C" {
-        fn objc_getClass(name: *const c_char) -> *mut c_void;
-        fn sel_registerName(name: *const c_char) -> *mut c_void;
-        fn objc_msgSend();
-    }
+    use std::ffi::c_void;
     let count = unsafe {
-        let msg0: extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void = std::mem::transmute(objc_msgSend as *const ());
-        let msg0_i64: extern "C" fn(*mut c_void, *mut c_void) -> i64 = std::mem::transmute(objc_msgSend as *const ());
+        let msg0: extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void =
+            std::mem::transmute(objc_msgSend as *const ());
+        let msg0_i64: extern "C" fn(*mut c_void, *mut c_void) -> i64 =
+            std::mem::transmute(objc_msgSend as *const ());
         let cls_pb = objc_getClass(b"NSPasteboard\0".as_ptr() as *const _);
         if cls_pb.is_null() {
             return None;
@@ -302,29 +342,45 @@ pub fn poll_macos_clipboard_item(last_change_count: &mut i64) -> Option<String> 
     }
 }
 
-/// Stores a secret in the macOS Keychain via `/usr/bin/security` (zero external crates).
+/// Stores a secret in the macOS Keychain via `/usr/bin/security -i` (stdin, never exposing secrets in argv/ps).
 #[cfg(target_os = "macos")]
 pub fn store_macos_keychain_secret(account: &str, value: &str) -> Result<(), String> {
-    use std::process::Command;
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    if account.is_empty()
+        || account.chars().any(|c| c.is_control())
+        || value.chars().any(|c| c.is_control())
+    {
+        return Err("Invalid control characters in Keychain account or secret".into());
+    }
     if value.trim().is_empty() {
         let _ = Command::new("/usr/bin/security")
             .args(["delete-generic-password", "-s", MACOS_KEYCHAIN_SERVICE, "-a", account])
             .status();
         return Ok(());
     }
-    let status = Command::new("/usr/bin/security")
-        .args([
-            "add-generic-password",
-            "-U",
-            "-s",
-            MACOS_KEYCHAIN_SERVICE,
-            "-a",
-            account,
-            "-w",
-            value,
-        ])
-        .status()
+    let esc = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+    let line = format!(
+        "add-generic-password -U -s \"{}\" -a \"{}\" -w \"{}\"\n",
+        esc(MACOS_KEYCHAIN_SERVICE),
+        esc(account),
+        esc(value)
+    );
+    let mut child = Command::new("/usr/bin/security")
+        .arg("-i")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
         .map_err(|e| format!("macOS security CLI failed: {}", e))?;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin
+            .write_all(line.as_bytes())
+            .map_err(|e| format!("macOS security stdin write failed: {}", e))?;
+    }
+    let status = child
+        .wait()
+        .map_err(|e| format!("macOS security CLI wait failed: {}", e))?;
     if status.success() { Ok(()) } else { Err("macOS Keychain store failed".into()) }
 }
 
@@ -367,6 +423,15 @@ mod tests {
         let d = macos_data_dir("/Users/exile");
         assert!(d.to_string_lossy().contains("Library"));
         assert!(d.to_string_lossy().ends_with("VaalSight"));
+    }
+
+    #[test]
+    fn test_macos_http_validation_rejects_injection() {
+        assert!(validate_macos_http_parts("GET", "api.poe2scout.com", "/items").is_ok());
+        assert!(validate_macos_http_parts("TRACE", "api.poe2scout.com", "/items").is_err());
+        assert!(validate_macos_http_parts("GET", "evil.com@api.poe2scout.com", "/items").is_err());
+        assert!(validate_macos_http_parts("GET", "api.poe2scout.com/evil", "/items").is_err());
+        assert!(validate_macos_http_parts("GET", "api.poe2scout.com", "no-leading-slash").is_err());
     }
 
     #[test]

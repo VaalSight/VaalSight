@@ -38,7 +38,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        include:
+          - os: windows-latest
+            binary_path: vaalsight-rs/target/release/VaalSight.exe
+          - os: ubuntu-latest
+            binary_path: vaalsight-rs/target/release/VaalSight
+          - os: macos-latest
+            binary_path: vaalsight-rs/target/release/VaalSight
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -50,3 +56,22 @@ jobs:
         env:
           RUSTFLAGS: "-D warnings"
         run: cargo test --locked -- --nocapture
+      - name: Build release binary & enforce size (< 950 KB), --self-test, and --companion gates
+        shell: bash
+        env:
+          TARGET_OS: ${{ matrix.os }}
+          BINARY_PATH: ${{ matrix.binary_path }}
+        run: |
+          set -euo pipefail
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          if [ "$TARGET_OS" = "windows-latest" ]; then
+            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD/vaalsight-rs=/build/vaalsight -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/DEBUG:NONE -Clink-arg=/EMITVOLATILEMETADATA:NO"
+          else
+            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD/vaalsight-rs=/build/vaalsight"
+          fi
+          (cd vaalsight-rs && cargo build --release --locked)
+          SIZE=$(wc -c < "$BINARY_PATH")
+          echo "Release binary size ($TARGET_OS): ${SIZE} bytes"
+          test "${SIZE}" -lt 972800
+          "$BINARY_PATH" --self-test | grep -q "VAALSIGHT_SELF_TEST_OK"
+          "$BINARY_PATH" --companion | grep -q '"read_only":true'

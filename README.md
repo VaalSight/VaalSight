@@ -28,9 +28,9 @@ Official binaries, `SHA256SUMS.txt`, and CycloneDX SBOM are published automatica
 | Platform | Official Binary | Quick Start |
 | :--- | :--- | :--- |
 | **Windows 10 / 11 (x64)** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`< 950 KB`) | Portable: launch with PoE 2 in *Windowed Fullscreen*. Optional Start Menu/Desktop install with uninstaller: `VaalSight.exe --install` (remove with `--uninstall`). |
-| **macOS 13+ (Apple Silicon)** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) | Terminal: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (or `--companion --serve 0.0.0.0:47820`). |
-| **Linux / Steam Deck (x64)** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or `--companion --serve 0.0.0.0:47820` in Game Mode). |
-| **Verification & SBOM** | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) | Verify SHA-256 or run `gh attestation verify VaalSight.exe --repo VaalSight/VaalSight`. |
+| **macOS 13+ (Apple Silicon)** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) | Terminal: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (or local companion: `--companion --serve 127.0.0.1:47820`). |
+| **Linux / Steam Deck (x64)** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or local companion in Game Mode: `--companion --serve 127.0.0.1:47820`). |
+| **Verification & SBOM** | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) | Verify SHA-256 or run `gh attestation verify <binary> --repo VaalSight/VaalSight`. |
 
 ## Why VaalSight? (Honest Comparison)
 
@@ -88,6 +88,8 @@ Official binaries, `SHA256SUMS.txt`, and CycloneDX SBOM are published automatica
 - **Verify or Build Yourself in ~15s**:
   ```powershell
   gh attestation verify VaalSight.exe --repo VaalSight/VaalSight
+  gh attestation verify VaalSight-Linux-x64 --repo VaalSight/VaalSight
+  gh attestation verify VaalSight-macOS-arm64 --repo VaalSight/VaalSight
   # Or build from auditable 0-crate Rust source:
   cd vaalsight-rs && cargo build --release
   ```

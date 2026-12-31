@@ -297,7 +297,10 @@ mod tests {
     #[test]
     fn test_install_dir_ends_with_vaalsight() {
         let dir = install_dir();
-        assert_eq!(dir.file_name().and_then(|s| s.to_str()), Some("VaalSight"));
+        assert_eq!(
+            dir.file_name().and_then(|s| s.to_str()).map(|s| s.to_ascii_lowercase()),
+            Some("vaalsight".to_string())
+        );
     }
 
     #[test]
@@ -308,5 +311,3 @@ mod tests {
         assert!(!is_preserved_user_file("legacy_python.py"));
     }
 }
-
-

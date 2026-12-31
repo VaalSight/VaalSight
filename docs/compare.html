@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark Comparison — VaalSight v1.0.0</title>
-<meta name="description" content="Linear and Log10 scale comparison of VaalSight's 538 KB (Windows) / 336 KB (Linux) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
+<meta name="description" content="Linear and Log10 scale comparison of VaalSight's 949.5 KB (Windows) / 661.3 KB (Linux) / 574.3 KB (macOS) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="VaalSight">
 <link rel="canonical" href="https://vaalsight.github.io/VaalSight/compare.html">
+<link rel="alternate" hreflang="en" href="https://vaalsight.github.io/VaalSight/compare.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vaalsight.github.io/VaalSight/compare.html">
 <meta property="og:site_name" content="VaalSight">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://vaalsight.github.io/VaalSight/compare.html">
 <meta property="og:title" content="Benchmark Comparison — VaalSight v1.0.0">
-<meta property="og:description" content="Linear and Log10 scale comparison of VaalSight's 538 KB (Windows) / 336 KB (Linux) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
+<meta property="og:description" content="Linear and Log10 scale comparison of VaalSight's 949.5 KB (Windows) / 661.3 KB (Linux) / 574.3 KB (macOS) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
 <meta property="og:image" content="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmark Comparison — VaalSight v1.0.0">
-<meta name="twitter:description" content="Linear and Log10 scale comparison of VaalSight's 538 KB (Windows) / 336 KB (Linux) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
+<meta name="twitter:description" content="Linear and Log10 scale comparison of VaalSight's 949.5 KB (Windows) / 661.3 KB (Linux) / 574.3 KB (macOS) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png">
 <script type="application/ld+json">
 {
@@ -27,7 +29,7 @@
     {
       "@type": "WebPage",
       "name": "Benchmark Comparison — VaalSight v1.0.0",
-      "description": "Linear and Log10 scale comparison of VaalSight's 538 KB (Windows) / 336 KB (Linux) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.",
+      "description": "Linear and Log10 scale comparison of VaalSight's 949.5 KB (Windows) / 661.3 KB (Linux) / 574.3 KB (macOS) binary, 0% idle GPU/VRAM, and 0 external crates against Electron and Overwolf overlays.",
       "url": "https://vaalsight.github.io/VaalSight/compare.html",
       "isPartOf": {
         "@type": "WebSite",
@@ -114,7 +116,7 @@
   <div>
     <span class="eyebrow"><span data-l="pt">COMPARATIVO DE ENGENHARIA</span><span data-l="en">ENGINEERING BENCHMARK</span></span>
     <div class="behemoth-num">
-      <span class="behemoth-vs">538 KB</span>
+      <span class="behemoth-vs">949.5 KB</span>
       <span class="behemoth-other">vs 120–320+ MB</span>
     </div>
     <p><span data-l="pt">Um binário nativo em Rust puro contra runtimes Chromium e suítes comerciais. Alterne entre escala linear e logarítmica — a régua se recalibra ao vivo.</span><span data-l="en">One pure-Rust native binary versus Chromium runtimes and commercial suites. Toggle linear and log scales — the ruler ticks recalibrate live.</span></p>
@@ -135,20 +137,21 @@
   <div class="ruler-rows">
     <div class="ruler-row">
       <span class="ruler-name is-vs">VaalSight v1.0.0</span>
-      <div class="ruler-track"><div class="ruler-fill vs" data-lin="0.2" data-log="20" style="width:0.2%"></div></div>
-      <span class="ruler-val is-vs">0.54 MB (Win)</span>
+      <div class="ruler-track"><div class="ruler-fill vs" data-lin="0.3" data-log="24.4" style="width:0.3%"></div></div>
+      <span class="ruler-val is-vs">949.5 KB (Win)</span>
     </div>
     <div class="ruler-row">
       <span class="ruler-name"><span data-l="pt">Overlays Electron</span><span data-l="en">Electron Overlays</span></span>
-      <div class="ruler-track"><div class="ruler-fill el" data-lin="62.5" data-log="94" style="width:62.5%"></div></div>
+      <div class="ruler-track"><div class="ruler-fill el" data-lin="62.5" data-log="82.5" style="width:62.5%"></div></div>
       <span class="ruler-val">~200 MB</span>
     </div>
     <div class="ruler-row">
       <span class="ruler-name">Overwolf</span>
-      <div class="ruler-track"><div class="ruler-fill ow" data-lin="100" data-log="100" style="width:100%"></div></div>
+      <div class="ruler-track"><div class="ruler-fill ow" data-lin="100" data-log="87.6" style="width:100%"></div></div>
       <span class="ruler-val">320+ MB</span>
     </div>
   </div>
+  <p class="ruler-note" style="margin-top:0.75rem;font-size:0.85rem;opacity:0.82;"><span data-l="pt">Metodologia: tamanhos medidos nos artefatos publicados da release v1.0.0 do VaalSight (949.5 KB Win / 661.3 KB Linux / 574.3 KB macOS) frente à pegada típica instalada em disco de overlays baseados em Electron (~200 MB) e Overwolf (320+ MB).</span><span data-l="en">Methodology: measured from published VaalSight v1.0.0 release assets (949.5 KB Win / 661.3 KB Linux / 574.3 KB macOS) compared against typical installed disk footprints of Electron-based overlays (~200 MB) and Overwolf (320+ MB).</span></p>
 </section>
 
 <section class="sub-bench" aria-label="GPU e dependências">
@@ -156,7 +159,7 @@
     <h3><span data-l="pt">02 · Uso de GPU / VRAM em espera</span><span data-l="en">02 · Idle GPU / VRAM usage</span></h3>
     <div class="mini-stack">
       <div class="mini-stack-row">
-        <div class="mini-stack-meta"><span>VaalSight</span><span class="zero-tag">0% (ZERO)</span></div>
+        <div class="mini-stack-meta"><span>VaalSight</span><span class="zero-tag"><span data-l="pt">0% em espera</span><span data-l="en">0% idle</span></span></div>
         <div class="mini-stack-track"><div class="zero-marker" aria-hidden="true"></div></div>
       </div>
       <div class="mini-stack-row">
@@ -174,7 +177,7 @@
     <h3><span data-l="pt">03 · Dependências externas</span><span data-l="en">03 · External dependencies</span></h3>
     <div class="mini-stack">
       <div class="mini-stack-row">
-        <div class="mini-stack-meta"><span>VaalSight</span><span class="zero-tag">0 crates (ZERO)</span></div>
+        <div class="mini-stack-meta"><span>VaalSight</span><span class="zero-tag">0 crates</span></div>
         <div class="mini-stack-track"><div class="zero-marker" aria-hidden="true"></div></div>
       </div>
       <div class="mini-stack-row">
@@ -200,26 +203,22 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><span data-l="pt">Motor gráfico</span><span data-l="en">Render engine</span></td>
+      <tr><th scope="row"><span data-l="pt">Motor gráfico</span><span data-l="en">Render engine</span></th>
         <td class="col-vs">Win32 / GDI+ (0% GPU)</td>
         <td class="col-other">Chromium + ANGLE</td>
         <td class="col-other">CEF + Hook DLL</td>
       </tr>
-      <tr>
-        <td><span data-l="pt">Anúncios e telemetria</span><span data-l="en">Ads &amp; telemetry</span></td>
+      <tr><th scope="row"><span data-l="pt">Anúncios e telemetria</span><span data-l="en">Ads &amp; telemetry</span></th>
         <td class="col-vs">Zero (GPL-3.0-or-later)</td>
         <td class="col-other"><span data-l="pt">Varia por projeto</span><span data-l="en">Varies by app</span></td>
         <td class="col-other"><span data-l="pt">Anúncios nativos</span><span data-l="en">Built-in ads</span></td>
       </tr>
-      <tr>
-        <td><span data-l="pt">Cadeia de build</span><span data-l="en">Build provenance</span></td>
+      <tr><th scope="row"><span data-l="pt">Cadeia de build</span><span data-l="en">Build provenance</span></th>
         <td class="col-vs">SLSA Level 3 + SBOM</td>
         <td class="col-other"><span data-l="pt">Raramente atestado</span><span data-l="en">Rarely attested</span></td>
         <td class="col-other"><span data-l="pt">Código fechado</span><span data-l="en">Closed source</span></td>
       </tr>
-      <tr>
-        <td><span data-l="pt">Instalação</span><span data-l="en">Install model</span></td>
+      <tr><th scope="row"><span data-l="pt">Instalação</span><span data-l="en">Install model</span></th>
         <td class="col-vs"><span data-l="pt">1 executável portátil</span><span data-l="en">Single portable binary</span></td>
         <td class="col-other"><span data-l="pt">Instalador + updater</span><span data-l="en">Installer + updater</span></td>
         <td class="col-other"><span data-l="pt">Launcher permanente</span><span data-l="en">Background launcher</span></td>
@@ -230,7 +229,7 @@
 
 <aside class="tradeoff-note" aria-label="Quando não usar o VaalSight">
   <h2><span data-l="pt">Transparência: quando o VaalSight não é para você</span><span data-l="en">Honest trade-off: when VaalSight isn't for you</span></h2>
-  <p><span data-l="pt">Se você procura guias em vídeo embutidos, loja de plugins ou automações multi-clique, suítes como o Overwolf cobrem esse nicho. Também vale notar que o overlay requer PoE 2 em <em>Windowed Fullscreen</em> e que a versão macOS arm64 ainda está em <em>Preview</em> (blit de pixels em desenvolvimento). O VaalSight existe para quem exige peso zero na GPU, código GPL-3.0 auditável e regra estrita de 1 tecla = 1 ação.</span><span data-l="en">If you want embedded video build guides, plugin stores, or multi-click automation, suites like Overwolf target that niche. Also note that the overlay requires PoE 2 in <em>Windowed Fullscreen</em> and macOS arm64 is currently in <em>Preview</em> (CPU pixel blit in progress). VaalSight exists for players who want zero idle GPU overhead, auditable GPL-3.0 code, and strict 1 key = 1 action behavior.</span></p>
+  <p><span data-l="pt">Se você procura guias em vídeo embutidos, loja de plugins ou automações multi-clique, suítes como o Overwolf cobrem esse nicho. Também vale notar que o overlay requer PoE 2 em <em>Windowed Fullscreen</em> e que a versão macOS arm64 ainda está em <em>Preview</em> (renderização nativa do overlay em desenvolvimento). O VaalSight existe para quem exige peso zero na GPU, código GPL-3.0 auditável e regra estrita de 1 tecla = 1 ação.</span><span data-l="en">If you want embedded video build guides, plugin stores, or multi-click automation, suites like Overwolf target that niche. Also note that the overlay requires PoE 2 in <em>Windowed Fullscreen</em> and macOS arm64 is currently in <em>Preview</em> (native overlay rendering in progress). VaalSight exists for players who want zero idle GPU overhead, auditable GPL-3.0 code, and strict 1 key = 1 action behavior.</span></p>
 </aside>
 
 <div class="page-next">

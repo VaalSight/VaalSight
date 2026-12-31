@@ -28,6 +28,13 @@
     const titleAttr = lang === 'pt' ? 'data-title-pt' : 'data-title-en';
     const nextTitle = document.body.getAttribute(titleAttr);
     if (nextTitle) document.title = nextTitle;
+    document.querySelectorAll('.sim-telemetry').forEach((tel) => {
+      const vp = tel.closest('.sim-viewport');
+      const hud = vp ? vp.querySelector('.sim-hud-wrap') : null;
+      const visible = hud ? !hud.classList.contains('is-hidden') : true;
+      const key = visible ? (lang === 'pt' ? 'telOnPt' : 'telOnEn') : (lang === 'pt' ? 'telOffPt' : 'telOffEn');
+      if (tel.dataset[key]) tel.textContent = tel.dataset[key];
+    });
   }
 
   function setLang(lang) {
@@ -49,7 +56,7 @@
       if (saved === 'pt' || saved === 'en') syncLangUI(saved);
     } catch (_) {}
   });
-  syncLangUI(document.documentElement.dataset.lang || 'pt');
+  syncLangUI(document.documentElement.dataset.lang || 'en');
 
   // 2. Native <dialog> Light-Dismiss Fallback
   document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
@@ -76,8 +83,9 @@
     document.querySelectorAll('[data-inspect-src]').forEach((btn) => {
       btn.addEventListener('click', () => {
         lbImg.src = btn.dataset.inspectSrc;
-        lbImg.alt = btn.dataset.inspectAlt || 'VaalSight 1:1 screenshot';
-        lbTitle.textContent = btn.dataset.inspectTitle || '1:1 Inspect';
+        const isPt = document.documentElement.dataset.lang === 'pt';
+        lbImg.alt = (isPt ? btn.dataset.inspectAltPt : btn.dataset.inspectAltEn) || btn.dataset.inspectAlt || (isPt ? 'Captura 1:1 do VaalSight' : 'VaalSight 1:1 screenshot');
+        lbTitle.textContent = (isPt ? btn.dataset.inspectTitlePt : btn.dataset.inspectTitleEn) || btn.dataset.inspectTitle || (isPt ? 'Inspeção 1:1' : '1:1 Inspect');
         lightbox.showModal();
       });
     });
@@ -106,7 +114,11 @@
     if (btn) btn.setAttribute('aria-pressed', String(visible));
     const tel = hud.closest('.sim-viewport')?.querySelector('.sim-telemetry');
     if (tel) {
-      tel.textContent = visible ? 'SIMULATED · 0% GPU · OVERLAY ACTIVE' : 'IDLE · 0% GPU · READY';
+      const isPt = document.documentElement.dataset.lang === 'pt';
+      const key = visible ? (isPt ? 'telOnPt' : 'telOnEn') : (isPt ? 'telOffPt' : 'telOffEn');
+      tel.textContent = tel.dataset[key] || (visible
+        ? (isPt ? 'SIMULADO · 0% GPU · OVERLAY ATIVO' : 'SIMULATED · 0% GPU · OVERLAY ACTIVE')
+        : (isPt ? 'OCIOSO · 0% GPU · PRONTO' : 'IDLE · 0% GPU · READY'));
     }
   }
 
@@ -134,7 +146,7 @@
     if (!visiblePanel) return;
     const hud = visiblePanel.querySelector('.sim-hud-wrap');
     if (!hud) return;
-    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') || (e.key === 'F2' && (visiblePanel.id === 'panel-craft' || visiblePanel.id === 'panel-brick'))) {
+    if ((((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') || e.key === 'F2') && (visiblePanel.id === 'panel-craft' || visiblePanel.id === 'panel-brick' || visiblePanel.id === 'panel-trade')) {
       e.preventDefault();
       setSimHud(hud.id, hud.classList.contains('is-hidden'));
     } else if (e.key === 'F9' && visiblePanel.id === 'panel-trade') {
@@ -195,7 +207,7 @@
   if (scaleBtns.length) {
     const TICKS = {
       linear: ['0 MB', '80 MB', '160 MB', '240 MB', '320 MB'],
-      log: ['0.1 MB', '1 MB', '10 MB', '100 MB', '320 MB']
+      log: ['0.1 MB', '1 MB', '10 MB', '100 MB', '1 GB']
     };
     const applyScale = (mode) => {
       scaleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scaleMode === mode)));

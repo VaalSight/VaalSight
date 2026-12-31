@@ -8,6 +8,8 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="VaalSight">
 <link rel="canonical" href="https://vaalsight.github.io/VaalSight/ingame.html">
+<link rel="alternate" hreflang="en" href="https://vaalsight.github.io/VaalSight/ingame.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vaalsight.github.io/VaalSight/ingame.html">
 <meta property="og:site_name" content="VaalSight">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -113,12 +115,12 @@
 <header id="main-hero" class="mode-top">
   <span class="eyebrow"><span data-l="pt">SIMULADOR EM JOGO</span><span data-l="en">IN-GAME SIMULATOR</span></span>
   <h1><span data-l="pt">Passe o mouse no item ou teste os atalhos reais (Ctrl+D / F2, F9, F7).</span><span data-l="en">Hover the item or test the real hotkeys (Ctrl+D / F2, F9, F7).</span></h1>
-  <p><span data-l="pt">As 4 capturas reais posicionadas na escala da tela de Path of Exile 2, com silhueta espacial das orbes para referência.</span><span data-l="en">All 4 real captures staged to Path of Exile 2 screen scale, with subtle orb silhouettes for spatial context.</span></p>
+  <p><span data-l="pt">As 4 capturas reais posicionadas na escala da tela de Path of Exile 2, com a silhueta dos globos de vida e mana para referência de escala.</span><span data-l="en">All 4 real captures staged to Path of Exile 2 screen scale, with subtle orb silhouettes for spatial context.</span></p>
 </header>
 
 <div class="scenario-tabs" role="tablist" aria-label="Cenários em jogo">
   <button type="button" class="scenario-tab" role="tab" id="tab-craft" aria-selected="true" aria-controls="panel-craft" tabindex="0">01 · Drop &amp; Craft</button>
-  <button type="button" class="scenario-tab" role="tab" id="tab-brick" aria-selected="false" aria-controls="panel-brick" tabindex="-1">02 · Waystone Brick</button>
+  <button type="button" class="scenario-tab" role="tab" id="tab-brick" aria-selected="false" aria-controls="panel-brick" tabindex="-1">02 · <span data-l="pt">Alerta de Waystone</span><span data-l="en">Waystone Brick</span></button>
   <button type="button" class="scenario-tab" role="tab" id="tab-trade" aria-selected="false" aria-controls="panel-trade" tabindex="-1">03 · Trade2 &amp; <span data-l="pt">Sessão</span><span data-l="en">Session</span></button>
   <button type="button" class="scenario-tab" role="tab" id="tab-atlas" aria-selected="false" aria-controls="panel-atlas" tabindex="-1">04 · <span data-l="pt">Campanha &amp; Atlas</span><span data-l="en">Campaign &amp; Atlas</span></button>
 </div>
@@ -144,7 +146,7 @@
       <div class="poe-spatial-bar" aria-hidden="true">
         <div class="orb-sil orb-life"></div><div class="skill-sil"></div><div class="orb-sil orb-mana"></div>
       </div>
-      <span class="sim-telemetry">SIMULATED · 0% GPU · OVERLAY ACTIVE</span>
+      <span class="sim-telemetry" data-tel-on-en="SIMULATED · 0% GPU · OVERLAY ACTIVE" data-tel-off-en="IDLE · 0% GPU · READY" data-tel-on-pt="SIMULADO · 0% GPU · OVERLAY ATIVO" data-tel-off-pt="EM ESPERA · 0% GPU · PRONTO">SIMULATED · 0% GPU · OVERLAY ACTIVE</span>
     </div>
   </div>
   <div class="scenario-foot">
@@ -181,7 +183,7 @@
       <div class="poe-spatial-bar" aria-hidden="true">
         <div class="orb-sil orb-life"></div><div class="skill-sil"></div><div class="orb-sil orb-mana"></div>
       </div>
-      <span class="sim-telemetry" style="color:var(--crimson)">BRICK CHECK · SIMULATED · 0% GPU</span>
+      <span class="sim-telemetry" style="color:var(--crimson)" data-tel-on-en="BRICK CHECK · SIMULATED · 0% GPU" data-tel-off-en="BRICK CHECK · IDLE · 0% GPU" data-tel-on-pt="ALERTA BRICK · SIMULADO · 0% GPU" data-tel-off-pt="ALERTA BRICK · EM ESPERA · 0% GPU">BRICK CHECK · SIMULATED · 0% GPU</span>
     </div>
   </div>
   <div class="scenario-foot is-danger">
@@ -209,7 +211,7 @@
       <div id="sim-hud-trade" class="sim-hud-wrap">
         <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_trade2.png" width="1280" height="720" loading="lazy" alt="Painel Trade2 e controle de sessão do VaalSight">
       </div>
-      <span class="sim-telemetry">TRADE2 · 0% GPU IDLE</span>
+      <span class="sim-telemetry" data-tel-on-en="TRADE2 · 0% GPU IDLE" data-tel-off-en="TRADE2 · DECK HIDDEN · 0% GPU" data-tel-on-pt="TRADE2 · 0% GPU EM ESPERA" data-tel-off-pt="TRADE2 · DECK OCULTO · 0% GPU">TRADE2 · 0% GPU IDLE</span>
     </div>
   </div>
   <div class="scenario-foot">
@@ -240,12 +242,12 @@
       <div class="poe-spatial-bar" aria-hidden="true">
         <div class="orb-sil orb-life"></div><div class="skill-sil"></div><div class="orb-sil orb-mana"></div>
       </div>
-      <span class="sim-telemetry">READ-ONLY Client.txt · F7 TOGGLE</span>
+      <span class="sim-telemetry" data-tel-on-en="READ-ONLY Client.txt · F7 TOGGLE" data-tel-off-en="ZONE BAR HIDDEN · PRESS F7" data-tel-on-pt="Client.txt SOMENTE LEITURA · F7" data-tel-off-pt="BARRA OCULTA · PRESSIONE F7">READ-ONLY Client.txt · F7 TOGGLE</span>
     </div>
   </div>
   <div class="scenario-foot">
     <div>
-      <h2><span data-l="pt">Ancorada no topo real da tela: saiba o objetivo da zona sem poluir a visão.</span><span data-l="en">Docked at the real top edge: know your zone objective without clutter.</span></h2>
+      <h2><span data-l="pt">Fixada no topo da tela: veja o objetivo da zona sem poluir a visão.</span><span data-l="en">Docked at the real top edge: know your zone objective without clutter.</span></h2>
       <p><span data-l="pt">Observa apenas o arquivo local <code>Client.txt</code> para atualizar ato, área e lembretes de campanha ou Atlas.</span><span data-l="en">Watches only your local <code>Client.txt</code> log to update act, zone, and campaign/Atlas reminders automatically.</span></p>
     </div>
     <div class="key-ledger">
@@ -253,6 +255,32 @@
       <div class="key-row"><span><span data-l="pt">Transparência temporária (segurar)</span><span data-l="en">Temporary peek-through (hold)</span></span><span><kbd>Alt</kbd></span></div>
     </div>
   </div>
+</section>
+
+
+<section class="card-block" aria-label="Referência completa de atalhos" style="margin-top:2rem;">
+  <details class="verify-details">
+    <summary class="verify-summary">
+      <span data-l="pt">Ver referência completa de atalhos (13 atalhos + controle)</span>
+      <span data-l="en">View full hotkey reference (13 hotkeys + controller)</span>
+    </summary>
+    <div class="key-ledger" style="margin-top:1rem;">
+      <div class="key-row"><span><span data-l="pt">Avaliar item (cópia de texto do PoE 2)</span><span data-l="en">Evaluate hovered item (PoE 2 clipboard copy)</span></span><span><kbd>Ctrl</kbd>+<kbd>C</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Checagem de preço no Trade 2</span><span data-l="en">Trade 2 live price check</span></span><span><kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Abrir busca avançada no Trade 2 (navegador)</span><span data-l="en">Open advanced Trade 2 search in browser</span></span><span><kbd>Shift</kbd>+<kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Transparência temporária (segurar)</span><span data-l="en">Temporary peek-through (hold)</span></span><span><kbd>Alt</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Sair rápido para tela de personagem (/exit)</span><span data-l="en">Quick logout to character select (/exit)</span></span><span><kbd>F4</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Ir para o Hideout (/hideout)</span><span data-l="en">Travel to Hideout (/hideout)</span></span><span><kbd>F5</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Responder último sussurro / troca</span><span data-l="en">Reply to last whisper / trade</span></span><span><kbd>F6</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Alternar HUD e barra de zona</span><span data-l="en">Toggle HUD &amp; zone bar</span></span><span><kbd>F7</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Checar Waystone / mapa selecionado</span><span data-l="en">Inspect hovered Waystone / map</span></span><span><kbd>F8</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Abrir Command Deck (filtros, regex, atlas)</span><span data-l="en">Open Command Deck (filters, regex, Atlas)</span></span><span><kbd>F9</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Alternar checklist de campanha / Atlas</span><span data-l="en">Toggle campaign / Atlas checklist</span></span><span><kbd>F10</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Alternar painel de builds / notas</span><span data-l="en">Toggle build notes / cheatsheet</span></span><span><kbd>F11</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Ocultar ou restaurar todos os overlays</span><span data-l="en">Hide or restore all overlays</span></span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></div>
+      <div class="key-row"><span><span data-l="pt">Atalho de controle (Gamepad)</span><span data-l="en">Gamepad combo</span></span><span><kbd>LB</kbd>+<kbd>RB</kbd> / <kbd>LB</kbd>+<kbd>Y</kbd></span></div>
+    </div>
+  </details>
 </section>
 
 <div class="page-next">

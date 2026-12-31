@@ -8,6 +8,8 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="VaalSight">
 <link rel="canonical" href="https://vaalsight.github.io/VaalSight/download.html">
+<link rel="alternate" hreflang="en" href="https://vaalsight.github.io/VaalSight/download.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vaalsight.github.io/VaalSight/download.html">
 <meta property="og:site_name" content="VaalSight">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -115,14 +117,14 @@
     <span class="eyebrow">RELEASE v1.0.0</span>
     <h1><span data-l="pt">Baixe em 2 segundos. Rode sem instalador.</span><span data-l="en">Download in 2 seconds. Run with zero installer.</span></h1>
   </div>
-  <span class="util-meta">538 KB Win · 336 KB Linux · Pure Rust · GPL-3.0-or-later · SLSA L3</span>
+  <span class="util-meta">949.5 KB Win · 661.3 KB Linux · 574.3 KB macOS · Pure Rust · GPL-3.0-or-later · SLSA L3</span>
 </header>
 
 <section class="vaal-frame dl-stage" aria-label="Download do executável">
   <div class="os-tabs" role="tablist" aria-label="Sistema operacional">
     <button type="button" class="os-tab" role="tab" id="tab-os-win" aria-selected="true" aria-controls="panel-os-win" tabindex="0">Windows 10/11 <span class="os-detected"><span data-l="pt">detectado</span><span data-l="en">detected</span></span></button>
     <button type="button" class="os-tab" role="tab" id="tab-os-linux" aria-selected="false" aria-controls="panel-os-linux" tabindex="-1">Linux / Steam Deck <span class="os-detected"><span data-l="pt">detectado</span><span data-l="en">detected</span></span></button>
-    <button type="button" class="os-tab" role="tab" id="tab-os-mac" aria-selected="false" aria-controls="panel-os-mac" tabindex="-1">macOS Silicon <span class="os-detected"><span data-l="pt">detectado</span><span data-l="en">detected</span></span></button>
+    <button type="button" class="os-tab" role="tab" id="tab-os-mac" aria-selected="false" aria-controls="panel-os-mac" tabindex="-1">macOS (Apple Silicon) <span class="os-detected"><span data-l="pt">detectado</span><span data-l="en">detected</span></span></button>
   </div>
 
   <div class="os-panel" role="tabpanel" id="panel-os-win" aria-labelledby="tab-os-win" tabindex="0">
@@ -130,7 +132,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe">
         <span data-l="pt">Baixar VaalSight.exe</span><span data-l="en">Download VaalSight.exe</span>
       </a>
-      <span class="dl-facts">x64 · 538 KB · <span data-l="pt">Estável · Executável portátil único</span><span data-l="en">Stable · Single portable executable</span></span>
+      <span class="dl-facts">x64 · 949.5 KB · <span data-l="pt">Estável · Executável portátil único · <a href="#smartscreen-note">Aviso do SmartScreen ↓</a></span><span data-l="en">Stable · Single portable executable · <a href="#smartscreen-note">SmartScreen note ↓</a></span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-win">certutil -hashfile VaalSight.exe SHA256</code>
@@ -146,7 +148,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64">
         <span data-l="pt">Baixar VaalSight-Linux-x64</span><span data-l="en">Download VaalSight-Linux-x64</span>
       </a>
-      <span class="dl-facts">x64 · 336 KB · <span data-l="pt">Beta · X11 / Wayland / Steam Deck Proton</span><span data-l="en">Beta · X11 / Wayland / Steam Deck Proton</span></span>
+      <span class="dl-facts">x64 · 661.3 KB · <span data-l="pt">Beta · X11 / Wayland / Steam Deck Proton</span><span data-l="en">Beta · X11 / Wayland / Steam Deck Proton</span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-linux">chmod +x VaalSight-Linux-x64 &amp;&amp; sha256sum VaalSight-Linux-x64</code>
@@ -162,7 +164,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64">
         <span data-l="pt">Baixar VaalSight-macOS-arm64</span><span data-l="en">Download VaalSight-macOS-arm64</span>
       </a>
-      <span class="dl-facts">Apple Silicon (arm64) · <span data-l="pt">Preview (NSPanel + CLI/Companion; blit de overlay em andamento)</span><span data-l="en">Preview (NSPanel + CLI/Companion; overlay pixel blit in progress)</span></span>
+      <span class="dl-facts">Apple Silicon (arm64) · 574.3 KB · <span data-l="pt">Preview (NSPanel + CLI/Companion; renderização nativa do overlay em andamento)</span><span data-l="en">Preview (NSPanel + CLI/Companion; native overlay rendering in progress)</span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-mac">chmod +x VaalSight-macOS-arm64 &amp;&amp; shasum -a 256 VaalSight-macOS-arm64</code>
@@ -207,7 +209,7 @@
       </p>
     </div>
   </details>
-  <details class="disclosure">
+  <details id="smartscreen-note" class="disclosure">
     <summary>
       <span><span data-l="pt">Primeiro uso no Windows (aviso do SmartScreen)</span><span data-l="en">First launch on Windows (SmartScreen prompt)</span></span>
       <span class="chev" aria-hidden="true">›</span>

@@ -8,6 +8,8 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="VaalSight">
 <link rel="canonical" href="https://vaalsight.github.io/VaalSight/safety.html">
+<link rel="alternate" hreflang="en" href="https://vaalsight.github.io/VaalSight/safety.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vaalsight.github.io/VaalSight/safety.html">
 <meta property="og:site_name" content="VaalSight">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -117,16 +119,16 @@
     <p><span data-l="pt">Construído para você auditar cada linha em vez de confiar em promessas: zero injeção de memória, zero dependências de terceiros e build verificável no GitHub Actions.</span><span data-l="en">Built so you can inspect every line instead of trusting marketing: zero memory injection, zero third-party crates, and verifiable GitHub Actions builds.</span></p>
   </div>
   <div class="vaal-frame seal-block" aria-label="Selos de arquitetura">
-    <div class="seal-row"><span class="seal-k">PROVENANCE</span><span class="seal-v">SLSA Build Level 3</span></div>
+    <div class="seal-row"><span class="seal-k"><span data-l="pt">PROVENIÊNCIA</span><span data-l="en">PROVENANCE</span></span><span class="seal-v">SLSA Build Level 3</span></div>
     <div class="seal-row"><span class="seal-k">CRATES.IO</span><span class="seal-v">0 dependencies</span></div>
-    <div class="seal-row"><span class="seal-k">AUTH COOKIE</span><span class="seal-v">Never requested</span></div>
-    <div class="seal-row"><span class="seal-k">MEMORY ACCESS</span><span class="seal-v">None (Read-only log)</span></div>
+    <div class="seal-row"><span class="seal-k"><span data-l="pt">COOKIE DE LOGIN</span><span data-l="en">AUTH COOKIE</span></span><span class="seal-v"><span data-l="pt">Nunca solicitado</span><span data-l="en">Never requested</span></span></div>
+    <div class="seal-row"><span class="seal-k"><span data-l="pt">ACESSO À MEMÓRIA</span><span data-l="en">MEMORY ACCESS</span></span><span class="seal-v"><span data-l="pt">Nenhum (só log)</span><span data-l="en">None (Read-only log)</span></span></div>
   </div>
 </section>
 
 <section class="code-proof" aria-label="Prova real de zero dependências">
   <div>
-    <h2><span data-l="pt">Nenhuma crate externa escondida na cadeia de supply-chain.</span><span data-l="en">Zero hidden third-party crates in the supply chain.</span></h2>
+    <h2><span data-l="pt">Zero dependências ocultas na cadeia de suprimentos.</span><span data-l="en">Zero hidden third-party crates in the supply chain.</span></h2>
     <p><span data-l="pt">Todo o overlay é compilado apenas com a biblioteca padrão do Rust e chamadas diretas de sistema operacional — zero risco de pacote npm/crate comprometido.</span><span data-l="en">The entire overlay compiles using only the Rust standard library and direct OS calls — zero risk of a compromised third-party package.</span></p>
     <a class="btn-link" href="https://github.com/VaalSight/VaalSight/blob/main/vaalsight-rs/Cargo.toml" target="_blank" rel="noopener">
       <span data-l="pt">Abrir Cargo.toml no GitHub ↗</span><span data-l="en">Inspect Cargo.toml on GitHub ↗</span>
@@ -135,7 +137,7 @@
   <div class="toml-block">
     <div class="toml-head">
       <span>vaalsight-rs/Cargo.toml</span>
-      <span style="color:var(--ok-text)">0 crates · 0 warnings</span>
+      <span style="color:var(--ok-text)"><span data-l="pt">0 crates · 0 avisos</span><span data-l="en">0 crates · 0 warnings</span></span>
     </div>
     <ol class="toml-lines">
       <li><span class="ln">01</span><span><span class="toml-sec">[package]</span></span></li>
@@ -177,10 +179,10 @@
 <section class="slsa-section" aria-label="Cadeia de compilação SLSA Level 3">
   <h2><span data-l="pt">Pipeline verificável de compilação (SLSA Build Level 3)</span><span data-l="en">Verifiable build pipeline (SLSA Build Level 3)</span></h2>
   <div class="slsa-rail">
-    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">01 · SOURCE</span><strong>Rust 0-crate</strong><span><span data-l="pt">Código aberto auditável no GitHub</span><span data-l="en">Auditable open source on GitHub</span></span></div>
-    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">02 · CI BUILD</span><strong>GitHub Actions</strong><span><span data-l="pt">Compilação isolada em runner limpo</span><span data-l="en">Isolated build on clean runner</span></span></div>
-    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">03 · ATTEST</span><strong>SLSA Provenance</strong><span><span data-l="pt">Prova origem do build no GitHub Actions</span><span data-l="en">Proves GitHub Actions build origin</span></span></div>
-    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">04 · VERIFY</span><strong>SHA-256 + SBOM</strong><span><span data-l="pt">Hash público conferível no seu PC</span><span data-l="en">Public hash verifiable locally</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num"><span data-l="pt">01 · CÓDIGO</span><span data-l="en">01 · SOURCE</span></span><strong>Rust 0-crate</strong><span><span data-l="pt">Código aberto auditável no GitHub</span><span data-l="en">Auditable open source on GitHub</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num"><span data-l="pt">02 · COMPILAÇÃO</span><span data-l="en">02 · CI BUILD</span></span><strong>GitHub Actions</strong><span><span data-l="pt">Compilação isolada em runner limpo</span><span data-l="en">Isolated build on clean runner</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num"><span data-l="pt">03 · ATESTAÇÃO</span><span data-l="en">03 · ATTEST</span></span><strong><span data-l="pt">Proveniência SLSA</span><span data-l="en">SLSA Provenance</span></strong><span><span data-l="pt">Prova origem do build no GitHub Actions</span><span data-l="en">Proves GitHub Actions build origin</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num"><span data-l="pt">04 · VERIFICAÇÃO</span><span data-l="en">04 · VERIFY</span></span><strong>SHA-256 + SBOM</strong><span><span data-l="pt">Hash público conferível no seu PC</span><span data-l="en">Public hash verifiable locally</span></span></div>
   </div>
 </section>
 
@@ -192,6 +194,7 @@
   <div class="disclosure-body">
     <p><span data-l="pt">Enquanto o certificado gratuito de assinatura de código via SignPath Foundation é finalizado, o Windows Defender SmartScreen pode exibir <em>"O Windows protegeu o computador"</em> até o binário acumular reputação. Baixe <strong>apenas</strong> em GitHub Releases de <code>VaalSight/VaalSight</code>, valide o hash em <code>SHA256SUMS.txt</code> e rode <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code> (a atestação comprova origem e integridade do build, não ausência garantida de bugs). Se tudo bater, clique em <strong>Mais informações → Executar assim mesmo</strong>.</span><span data-l="en">While our free SignPath Foundation code-signing certificate is being finalized, Windows Defender SmartScreen may show <em>"Windows protected your PC"</em> until download reputation builds. Download <strong>only</strong> from <code>VaalSight/VaalSight</code> GitHub Releases, check <code>SHA256SUMS.txt</code>, and run <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code> (attestation proves build origin and integrity, not absence of bugs). Once verified, click <strong>More info → Run anyway</strong>.</span></p>
   </div>
+<p style="margin-top:0.75rem"><span data-l="pt"><strong>Nota sobre os Termos da GGG:</strong> a Grinding Gear Games não pré-aprova ferramentas individuais de terceiros; o VaalSight é projetado para seguir rigorosamente a regra de 1 tecla manual = 1 ação no servidor.</span><span data-l="en"><strong>Note on GGG Terms:</strong> Grinding Gear Games does not officially pre-approve individual third-party tools; VaalSight is engineered around the strict 1 manual keypress = 1 server action rule.</span></p>
 </details>
 
 <div class="page-next">

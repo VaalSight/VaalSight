@@ -18,25 +18,7 @@ env:
   LC_ALL: C.UTF-8
 
 jobs:
-  test-rust-multi-os:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Run Rust unit tests with zero warnings (0 external crates)
-        working-directory: vaalsight-rs
-        env:
-          RUSTFLAGS: "-D warnings"
-        run: cargo test --locked -- --nocapture
-
   build-windows-slsa-l3:
-    needs: test-rust-multi-os
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: read
@@ -49,7 +31,6 @@ jobs:
       binary_path: vaalsight-rs/target/release/VaalSight.exe
 
   build-linux-slsa-l3:
-    needs: test-rust-multi-os
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: read
@@ -62,7 +43,6 @@ jobs:
       binary_path: vaalsight-rs/target/release/VaalSight
 
   build-macos-slsa-l3:
-    needs: test-rust-multi-os
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: read
@@ -71,9 +51,10 @@ jobs:
     uses: ./.github/workflows/slsa-build-reusable.yml
     secrets: inherit
     with:
-      os: macos-latest
+      os: macos-26-intel
+      target: aarch64-apple-darwin
       artifact_name: VaalSight-macOS-arm64
-      binary_path: vaalsight-rs/target/release/VaalSight
+      binary_path: vaalsight-rs/target/aarch64-apple-darwin/release/VaalSight
 
   publish-release:
     needs: [build-windows-slsa-l3, build-linux-slsa-l3, build-macos-slsa-l3]

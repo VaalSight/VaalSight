@@ -22,6 +22,9 @@
   function syncLangUI(lang) {
     document.documentElement.dataset.lang = lang;
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-l]').forEach((el) => {
+      el.hidden = el.dataset.l !== lang;
+    });
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
     });

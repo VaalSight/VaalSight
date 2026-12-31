@@ -10,9 +10,6 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="VaalSight">
 <link rel="canonical" href="https://vaalsight.github.io/VaalSight/">
-<link rel="alternate" hreflang="en" href="https://vaalsight.github.io/VaalSight/">
-<link rel="alternate" hreflang="pt-BR" href="https://vaalsight.github.io/VaalSight/">
-<link rel="alternate" hreflang="x-default" href="https://vaalsight.github.io/VaalSight/">
 <meta property="og:site_name" content="VaalSight">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -74,7 +71,7 @@
 </script>
 </head>
 <body data-title-pt="VaalSight v1.0.1 — Overlay Nativo em Rust para Path of Exile 2" data-title-en="VaalSight v1.0.1 — Native Rust Overlay for Path of Exile 2">
-<a class="skip-link" href="#main"><span data-l="pt">Pular para o conteúdo principal</span><span data-l="en">Skip to main content</span></a>
+<a class="skip-link" href="#main"><span data-l="pt" lang="pt-BR" hidden>Pular para o conteúdo principal</span><span data-l="en" lang="en">Skip to main content</span></a>
 <div id="live-polite" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
 <header class="site-header">
@@ -85,7 +82,7 @@
     </a>
 
     <nav class="nav-primary" aria-label="Principal">
-      <a class="nav-link" href="index.html" data-prerender aria-current="page"><span data-l="pt">Visão geral</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a class="nav-link" href="index.html" data-prerender aria-current="page"><span data-l="pt" lang="pt-BR" hidden>Visão geral</span><span data-l="en" lang="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Em Jogo</span><span data-l="en" lang="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Comparativo</span><span data-l="en" lang="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Segurança</span><span data-l="en" lang="en">Safety</span></a>
     </nav>
 
     <div class="header-right">
@@ -94,7 +91,7 @@
         <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
       <a class="btn btn-primary header-cta" href="download.html" data-prerender>
-        <span data-l="pt">Baixar v1.0.1</span><span data-l="en">Download v1.0.1</span>
+        <span data-l="pt" lang="pt-BR" hidden>Baixar v1.0.1</span><span data-l="en" lang="en">Download v1.0.1</span>
       </a>
       <button type="button" id="menu-trigger" class="menu-trigger" aria-label="Abrir menu / Open menu" aria-controls="nav-drawer">☰</button>
     </div>
@@ -107,7 +104,7 @@
     <button type="button" class="icon-close" autofocus aria-label="Fechar menu" onclick="this.closest('dialog').close()">×</button>
   </div>
   <nav class="drawer-nav" aria-label="Mobile">
-    <a href="index.html" data-prerender aria-current="page"><span data-l="pt">Visão geral</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
+    <a href="index.html" data-prerender aria-current="page"><span data-l="pt" lang="pt-BR" hidden>Visão geral</span><span data-l="en" lang="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Em Jogo</span><span data-l="en" lang="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Comparativo</span><span data-l="en" lang="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Segurança</span><span data-l="en" lang="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Download</span><span data-l="en" lang="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
   </nav>
 </dialog>
 <main id="main" tabindex="-1">
@@ -116,21 +113,21 @@
   <div>
     <span class="eyebrow">PATH OF EXILE 2 · PURE RUST</span>
     <h1>
-      <span data-l="pt">Avalie drops e evite Waystones letais — 0% de GPU em espera.</span>
-      <span data-l="en">Price-check drops and catch lethal Waystones — 0% idle GPU.</span>
+      <span data-l="pt" lang="pt-BR" hidden>Avalie drops e evite Waystones letais — 0% de GPU em espera.</span>
+      <span data-l="en" lang="en">Price-check drops and catch lethal Waystones — 0% idle GPU.</span>
     </h1>
   </div>
   <div class="masthead-right">
     <p class="masthead-lead">
-      <span data-l="pt">Overlay nativo e Command Deck em Rust puro. 933.5 KB no Windows, zero Chromium, zero dependências externas e regra estrita de 1 tecla = 1 ação — sem leitura de memória nem injeção.</span>
-      <span data-l="en">Pure-Rust native overlay and Command Deck. 933.5 KB on Windows, zero Chromium, zero external crates, and strict 1 key = 1 action — no memory reading or DLL injection.</span>
+      <span data-l="pt" lang="pt-BR" hidden>Overlay nativo e Command Deck em Rust puro. 933.5 KB no Windows, zero Chromium, zero dependências externas e regra estrita de 1 tecla = 1 ação — sem leitura de memória nem injeção.</span>
+      <span data-l="en" lang="en">Pure-Rust native overlay and Command Deck. 933.5 KB on Windows, zero Chromium, zero external crates, and strict 1 key = 1 action — no memory reading or DLL injection.</span>
     </p>
     <div class="masthead-actions">
       <a class="btn btn-primary" href="download.html" data-prerender>
-        <span data-l="pt">Baixar v1.0.1 grátis</span><span data-l="en">Download v1.0.1 free</span>
+        <span data-l="pt" lang="pt-BR" hidden>Baixar v1.0.1 grátis</span><span data-l="en" lang="en">Download v1.0.1 free</span>
       </a>
       <a class="btn-link" href="ingame.html" data-prerender>
-        <span data-l="pt">Abrir simulador interativo →</span><span data-l="en">Try interactive simulator →</span>
+        <span data-l="pt" lang="pt-BR" hidden>Abrir simulador interativo →</span><span data-l="en" lang="en">Try interactive simulator →</span>
       </a>
     </div>
   </div>
@@ -142,16 +139,16 @@
       <span class="stage-meta"><span class="status-dot" aria-hidden="true"></span>COMMAND DECK · deck_home.png · 0% GPU IDLE</span>
       <div class="stage-actions-bar">
         <button type="button" id="peek-toggle" class="tool-btn" aria-pressed="false">
-          <kbd>Alt</kbd> <span data-l="pt">Transparência</span><span data-l="en">Peek-through</span>
+          <kbd>Alt</kbd> <span data-l="pt" lang="pt-BR" hidden>Transparência</span><span data-l="en" lang="en">Peek-through</span>
         </button>
         <button type="button" class="tool-btn" data-inspect-src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png" data-inspect-title="VaalSight Command Deck (1:1)" data-inspect-title-pt="VaalSight Command Deck (1:1)" data-inspect-title-en="VaalSight Command Deck (1:1)" data-inspect-alt="Captura real em resolução nativa do VaalSight Command Deck">
-          1:1 <span data-l="pt">Inspecionar</span><span data-l="en">Inspect</span>
+          1:1 <span data-l="pt" lang="pt-BR" hidden>Inspecionar</span><span data-l="en" lang="en">Inspect</span>
         </button>
       </div>
     </div>
     <div id="hero-stage-frame" class="flagship-viewport">
       <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png" width="1280" height="720" alt="VaalSight Command Deck running over Path of Exile 2" data-alt-pt="VaalSight Command Deck rodando sobre Path of Exile 2" data-alt-en="VaalSight Command Deck running over Path of Exile 2" fetchpriority="high">
-      <div class="peek-badge" aria-hidden="true"><span data-l="pt">ALT ATIVO — VISÃO LIVRE DO MAPA</span><span data-l="en">ALT HELD — CLEAR MAP VIEW</span></div>
+      <div class="peek-badge" aria-hidden="true"><span data-l="pt" lang="pt-BR" hidden>ALT ATIVO — VISÃO LIVRE DO MAPA</span><span data-l="en" lang="en">ALT HELD — CLEAR MAP VIEW</span></div>
     </div>
   </div>
 </section>
@@ -159,19 +156,19 @@
 <section class="proof-ledger" aria-label="Métricas de engenharia">
   <div class="proof-item is-lead">
     <span class="proof-val">933.5 KB</span>
-    <span class="proof-lbl"><span data-l="pt">Windows x64 (667,4 KB Linux · 574,3 KB macOS)</span><span data-l="en">Windows x64 (667.4 KB Linux · 574.3 KB macOS)</span></span>
+    <span class="proof-lbl"><span data-l="pt" lang="pt-BR" hidden>Windows x64 (667,4 KB Linux · 574,3 KB macOS)</span><span data-l="en" lang="en">Windows x64 (667.4 KB Linux · 574.3 KB macOS)</span></span>
   </div>
   <div class="proof-item is-lead">
     <span class="proof-val">0% GPU</span>
-    <span class="proof-lbl"><span data-l="pt">Zero VRAM em espera</span><span data-l="en">Zero idle VRAM</span></span>
+    <span class="proof-lbl"><span data-l="pt" lang="pt-BR" hidden>Zero VRAM em espera</span><span data-l="en" lang="en">Zero idle VRAM</span></span>
   </div>
   <div class="proof-item">
     <span class="proof-val">0 crates</span>
-    <span class="proof-lbl"><span data-l="pt">Cargo.toml sem dependências</span><span data-l="en">Empty Cargo.toml deps</span></span>
+    <span class="proof-lbl"><span data-l="pt" lang="pt-BR" hidden>Cargo.toml sem dependências</span><span data-l="en" lang="en">Empty Cargo.toml deps</span></span>
   </div>
   <div class="proof-item">
     <span class="proof-val">SLSA L3</span>
-    <span class="proof-lbl"><span data-l="pt">Build verificável · 1 tecla = 1 ação</span><span data-l="en">Verifiable build · 1 key = 1 action</span></span>
+    <span class="proof-lbl"><span data-l="pt" lang="pt-BR" hidden>Build verificável · 1 tecla = 1 ação</span><span data-l="en" lang="en">Verifiable build · 1 key = 1 action</span></span>
   </div>
 </section>
 
@@ -180,54 +177,54 @@
 <section class="editorial-split" aria-label="Destaques do produto">
   <div class="ed-col">
     <div>
-      <h2><span data-l="pt">Evite perder portais por mods de Waystone que passam batido</span><span data-l="en">Stop bricking portals to missed Waystone modifiers</span></h2>
-      <p><span data-l="pt">Copie o item ou Waystone com <code>Ctrl+C</code> (ou consulte preço com <code>F2</code>/<code>Ctrl+D</code>): o HUD renderiza direto na CPU, sem Alt-Tab e sem cobrir seu personagem.</span><span data-l="en">Copy an item or Waystone with <code>Ctrl+C</code> (or price-check with <code>F2</code>/<code>Ctrl+D</code>): the HUD renders directly on CPU, with no Alt-Tab and zero screen clutter.</span></p>
+      <h2><span data-l="pt" lang="pt-BR" hidden>Evite perder portais por mods de Waystone que passam batido</span><span data-l="en" lang="en">Stop bricking portals to missed Waystone modifiers</span></h2>
+      <p><span data-l="pt" lang="pt-BR" hidden>Copie o item ou Waystone com <code>Ctrl+C</code> (ou consulte preço com <code>F2</code>/<code>Ctrl+D</code>): o HUD renderiza direto na CPU, sem Alt-Tab e sem cobrir seu personagem.</span><span data-l="en" lang="en">Copy an item or Waystone with <code>Ctrl+C</code> (or price-check with <code>F2</code>/<code>Ctrl+D</code>): the HUD renders directly on CPU, with no Alt-Tab and zero screen clutter.</span></p>
     </div>
     <div class="ed-brick-stage">
       <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/hud_waystone_brick.png" width="640" height="190" loading="lazy" alt="Alerta de Waystone letal do VaalSight">
     </div>
     <a class="btn-link" href="ingame.html" data-prerender>
-      <span data-l="pt">Testar os 4 cenários no simulador →</span><span data-l="en">Test all 4 modes in the simulator →</span>
+      <span data-l="pt" lang="pt-BR" hidden>Testar os 4 cenários no simulador →</span><span data-l="en" lang="en">Test all 4 modes in the simulator →</span>
     </a>
   </div>
 
   <div class="ed-col">
     <div>
-      <h2><span data-l="pt">Nenhuma instância oculta de navegador drenando seu frame-time</span><span data-l="en">No hidden browser engine draining your frame-time</span></h2>
-      <p><span data-l="pt">Enquanto overlays comuns carregam um Chromium inteiro em segundo plano, o VaalSight compila direto para chamadas nativas do sistema operacional.</span><span data-l="en">While typical overlays ship an entire Chromium runtime behind your game, VaalSight compiles straight to native OS calls.</span></p>
+      <h2><span data-l="pt" lang="pt-BR" hidden>Nenhuma instância oculta de navegador drenando seu frame-time</span><span data-l="en" lang="en">No hidden browser engine draining your frame-time</span></h2>
+      <p><span data-l="pt" lang="pt-BR" hidden>Enquanto overlays comuns carregam um Chromium inteiro em segundo plano, o VaalSight compila direto para chamadas nativas do sistema operacional.</span><span data-l="en" lang="en">While typical overlays ship an entire Chromium runtime behind your game, VaalSight compiles straight to native OS calls.</span></p>
     </div>
     <div class="ed-stat-hero">
       <span class="ed-stat-num">933.5 KB</span>
-      <span class="ed-stat-sub"><span data-l="pt">no Windows (667,4 KB Linux · 574,3 KB macOS)<br>contra 120–320+ MB em Electron/Overwolf</span><span data-l="en">on Windows (667.4 KB Linux · 574.3 KB macOS)<br>vs. 120–320+ MB in Electron/Overwolf</span></span>
+      <span class="ed-stat-sub"><span data-l="pt" lang="pt-BR" hidden>no Windows (667,4 KB Linux · 574,3 KB macOS)<br>contra 120–320+ MB em Electron/Overwolf</span><span data-l="en" lang="en">on Windows (667.4 KB Linux · 574.3 KB macOS)<br>vs. 120–320+ MB in Electron/Overwolf</span></span>
     </div>
     <a class="btn-link" href="compare.html" data-prerender>
-      <span data-l="pt">Ver régua de escala Linear / Log₁₀ →</span><span data-l="en">Open Linear / Log₁₀ scale ruler →</span>
+      <span data-l="pt" lang="pt-BR" hidden>Ver régua de escala Linear / Log₁₀ →</span><span data-l="en" lang="en">Open Linear / Log₁₀ scale ruler →</span>
     </a>
   </div>
 </section>
 
 <div class="page-next">
   <div>
-    <div class="page-next-label"><span data-l="pt">Próximo passo</span><span data-l="en">Next step</span></div>
-    <div class="page-next-title"><span data-l="pt">Experimente os atalhos reais (Ctrl+C, Ctrl+D/F2, F9 e F7) nos 4 cenários em jogo</span><span data-l="en">Try the real hotkeys (Ctrl+C, Ctrl+D/F2, F9, and F7) across all 4 in-game scenarios</span></div>
+    <div class="page-next-label"><span data-l="pt" lang="pt-BR" hidden>Próximo passo</span><span data-l="en" lang="en">Next step</span></div>
+    <div class="page-next-title"><span data-l="pt" lang="pt-BR" hidden>Experimente os atalhos reais (Ctrl+C, Ctrl+D/F2, F9 e F7) nos 4 cenários em jogo</span><span data-l="en" lang="en">Try the real hotkeys (Ctrl+C, Ctrl+D/F2, F9, and F7) across all 4 in-game scenarios</span></div>
   </div>
   <div class="page-next-actions">
-    <a class="btn btn-ghost" href="ingame.html" data-prerender><span data-l="pt">Ir para Em Jogo →</span><span data-l="en">Go to In-Game →</span></a>
-    <a class="btn btn-primary" href="download.html" data-prerender><span data-l="pt">Baixar v1.0.1</span><span data-l="en">Download v1.0.1</span></a>
+    <a class="btn btn-ghost" href="ingame.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Ir para Em Jogo →</span><span data-l="en" lang="en">Go to In-Game →</span></a>
+    <a class="btn btn-primary" href="download.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Baixar v1.0.1</span><span data-l="en" lang="en">Download v1.0.1</span></a>
   </div>
 </div>
 </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <span class="mono">VaalSight v1.0.1 · Pure Rust · GPL-3.0-or-later · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
+    <span class="mono">VaalSight v1.0.1 · Pure Rust · GPL-3.0-or-later · <span data-l="pt" lang="pt-BR" hidden>Não afiliado à GGG</span><span data-l="en" lang="en">Not affiliated with GGG</span></span>
     <nav class="footer-links" aria-label="Rodapé">
-      <a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a>
-      <a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a>
-      <a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a href="ingame.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Em Jogo</span><span data-l="en" lang="en">In-Game</span></a>
+      <a href="compare.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Comparativo</span><span data-l="en" lang="en">Compare</span></a>
+      <a href="safety.html" data-prerender><span data-l="pt" lang="pt-BR" hidden>Segurança</span><span data-l="en" lang="en">Safety</span></a>
       <a href="download.html" data-prerender>Download</a>
       <a href="https://github.com/VaalSight/VaalSight" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="footer-bug" href="https://github.com/VaalSight/VaalSight/issues/new/choose" target="_blank" rel="noopener"><span data-l="pt">Reportar bug (30s) ↗</span><span data-l="en">Report a bug (30s) ↗</span></a>
+      <a class="footer-bug" href="https://github.com/VaalSight/VaalSight/issues/new/choose" target="_blank" rel="noopener"><span data-l="pt" lang="pt-BR" hidden>Reportar bug (30s) ↗</span><span data-l="en" lang="en">Report a bug (30s) ↗</span></a>
     </nav>
   </div>
 </footer>

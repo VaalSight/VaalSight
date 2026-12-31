@@ -72,6 +72,8 @@ body::before {
 
 html[data-lang="pt"] [data-l="en"],
 html[data-lang="en"] [data-l="pt"] { display: none !important; }
+html[data-lang="pt"] [data-l="pt"][hidden],
+html[data-lang="en"] [data-l="en"][hidden] { display: revert; }
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);

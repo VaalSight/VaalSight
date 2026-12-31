@@ -55,9 +55,12 @@ pub struct XINPUT_STATE {
 type XInputGetStateFn = unsafe extern "system" fn(u32, *mut XINPUT_STATE) -> u32;
 
 #[cfg(target_os = "windows")]
+const LOAD_LIBRARY_SEARCH_SYSTEM32: u32 = 0x0000_0800;
+
+#[cfg(target_os = "windows")]
 #[link(name = "kernel32")]
 extern "system" {
-    fn LoadLibraryW(lpLibFileName: *const u16) -> *mut c_void;
+    fn LoadLibraryExW(lpLibFileName: *const u16, hFile: *mut c_void, dwFlags: u32) -> *mut c_void;
     fn GetProcAddress(hModule: *mut c_void, lpProcName: *const u8) -> *mut c_void;
 }
 
@@ -69,7 +72,7 @@ fn resolve_xinput_fn() -> Option<XInputGetStateFn> {
     let addr = *XINPUT_FN.get_or_init(|| unsafe {
         for dll in ["xinput1_4.dll", "xinput1_3.dll", "xinput9_1_0.dll"] {
             let w = win32::to_wide(dll);
-            let hmod = LoadLibraryW(w.as_ptr());
+            let hmod = LoadLibraryExW(w.as_ptr(), null_mut(), LOAD_LIBRARY_SEARCH_SYSTEM32);
             if !hmod.is_null() {
                 let proc = GetProcAddress(hmod, b"XInputGetState\0".as_ptr());
                 if !proc.is_null() {

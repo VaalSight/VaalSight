@@ -169,8 +169,8 @@ pub(crate) fn ct_eq_ascii(a: &str, b: &str) -> bool {
 
 fn is_trusted_github_release_url(url: &str) -> bool {
     let u = url.trim();
-    (u.starts_with("https://github.com/VaalSight/VaalSight/releases/download/")
-        || u.starts_with("https://objects.githubusercontent.com/"))
+    u.starts_with("https://github.com/VaalSight/VaalSight/releases/download/")
+        && !u.contains("..")
         && !u.chars().any(|c| c.is_control() || c.is_whitespace())
 }
 
@@ -239,16 +239,14 @@ pub fn parse_github_release_json(raw: &str) -> Result<ReleaseInfo, String> {
 }
 
 fn staged_path_for(target_exe: &Path) -> PathBuf {
-    #[cfg(target_os = "windows")]
-    {
-        target_exe.with_extension("exe.new")
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        let mut os = target_exe.as_os_str().to_os_string();
-        os.push(".new");
-        PathBuf::from(os)
-    }
+    let pid = std::process::id();
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.subsec_nanos())
+        .unwrap_or(0);
+    let mut os = target_exe.as_os_str().to_os_string();
+    os.push(format!(".{}.{}.new", pid, nanos));
+    PathBuf::from(os)
 }
 
 /// Verifies size cap and SHA-256 digest before staging an atomic MoveFileExW self-replace.
@@ -277,7 +275,16 @@ pub fn stage_self_replace(
     }
 
     let staged = staged_path_for(target_exe);
-    std::fs::write(&staged, candidate_bytes).map_err(|e| e.to_string())?;
+    {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&staged)
+            .map_err(|e| format!("failed to create staging file securely: {}", e))?;
+        f.write_all(candidate_bytes).map_err(|e| e.to_string())?;
+        f.sync_all().map_err(|e| e.to_string())?;
+    }
 
     #[cfg(target_os = "windows")]
     {
@@ -348,9 +355,9 @@ pub fn stage_self_replace_signed_with_comment(
     stage_self_replace(candidate_bytes, &envelope.payload_sha256, target_exe)
 }
 
-/// Pre-verified trusted-comment helper (callers MUST verify the Ed25519 signature first or
-/// use `stage_self_replace_signed_with_comment`).
-pub fn stage_self_replace_minisign(
+/// Internal pre-verified trusted-comment helper (never exposed publicly; external callers
+/// MUST use `stage_self_replace_signed_with_comment` which enforces Ed25519 first).
+fn stage_self_replace_minisign(
     candidate_bytes: &[u8],
     expected_sha256_hex: &str,
     trusted_comment: &str,
@@ -412,6 +419,14 @@ mod tests {
             ]
         }"#;
         assert!(parse_github_release_json(untrusted_json).is_err(), "untrusted host must be rejected");
+
+        let shared_cdn_json = r#"{
+            "tag_name": "v1.0.0",
+            "assets": [
+                {"name": "VaalSight.exe", "size": 550000, "browser_download_url": "https://objects.githubusercontent.com/attacker-repo/VaalSight.exe"}
+            ]
+        }"#;
+        assert!(parse_github_release_json(shared_cdn_json).is_err(), "shared objects.githubusercontent.com must be rejected");
 
         let huge_json = r#"{
             "tag_name": "v1.0.0",

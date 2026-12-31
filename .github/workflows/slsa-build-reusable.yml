@@ -51,7 +51,7 @@ jobs:
         run: |
           export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
           if [ "${{ inputs.os }}" = "windows-latest" ]; then
-            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/PDBALTPATH:VaalSight.pdb"
+            export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/DEBUG:NONE -Clink-arg=/EMITVOLATILEMETADATA:NO"
           else
             export RUSTFLAGS="-D warnings --remap-path-prefix=$PWD=/build/vaalsight"
           fi

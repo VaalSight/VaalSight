@@ -1,6 +1,6 @@
 cask "vaalsight" do
-  version "1.0.0"
-  sha256 "e89fb8ec3b899d5a8360b81043206477c38b6d764a0311af4ba100183095e17e"
+  version "1.0.1"
+  sha256 "988259a35a442b77ecde867c0d2010db84ef0fb0ac586d216e20dd2f5111e6ff"
 
   url "https://github.com/VaalSight/VaalSight/releases/download/v#{version}/VaalSight-macOS-arm64"
   name "VaalSight"

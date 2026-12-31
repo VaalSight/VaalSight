@@ -1,5 +1,5 @@
 PackageIdentifier: VaalSight.VaalSight
-PackageVersion: 1.0.0
+PackageVersion: 1.0.1
 PackageLocale: en-US
 Publisher: VaalSight Contributors
 PackageName: VaalSight
@@ -10,7 +10,7 @@ Installers:
     InstallerType: portable
     Commands:
       - vaalsight
-    InstallerUrl: https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe
-    InstallerSha256: 3CE2955757AFC0AAFD74695820F659E1B346E0A87CB04456E90EBBC461F6368E
+    InstallerUrl: https://github.com/VaalSight/VaalSight/releases/download/v1.0.1/VaalSight.exe
+    InstallerSha256: F6C1781B040BAEE4BF179D10BED70272D429AA037D7FDA3AF8A1FB973B2F82D1
 ManifestType: singleton
 ManifestVersion: 1.6.0

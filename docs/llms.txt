@@ -1,17 +1,17 @@
 # VaalSight
 
-> Pure-Rust, zero-dependency (`0` external crates) overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, `949.5 KB` Windows / `661.3 KB` Linux / `574.3 KB` macOS arm64 portable binaries (< 950 KB CI budget), `GPL-3.0-or-later`, SLSA Build Level 3 provenance, and built for Grinding Gear Games Terms of Use compliance.
+> Pure-Rust, zero-dependency (`0` external crates) overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, `933.5 KB` Windows / `667.4 KB` Linux / `574.3 KB` macOS arm64 portable binaries (< 950 KB CI budget), `GPL-3.0-or-later`, SLSA Build Level 3 provenance, and built for Grinding Gear Games Terms of Use compliance.
 
 ## Canonical Facts
 - **Project**: VaalSight ([VaalSight/VaalSight](https://github.com/VaalSight/VaalSight))
 - **Website**: [vaalsight.github.io/VaalSight](https://vaalsight.github.io/VaalSight/)
-- **Version**: `v1.0.0` ([Release v1.0.0](https://github.com/VaalSight/VaalSight/releases/tag/v1.0.0))
+- **Version**: `v1.0.1` ([Release v1.0.1](https://github.com/VaalSight/VaalSight/releases/tag/v1.0.1))
 - **License**: `GPL-3.0-or-later`
 - **Dependencies**: `0` external Rust crates (`vaalsight-rs/Cargo.toml` `[dependencies]` is empty)
-- **Measured `v1.0.0` Binary Sizes** (enforced `< 950 KB` / `972,800` B CI cap):
-  - Windows x64 (`VaalSight.exe`, deterministic `/Brepro`): `949.5 KB` (`972,288` bytes)
-  - Linux x64 (`VaalSight-Linux-x64`): `661.3 KB` (`677,160` bytes)
-  - macOS Apple Silicon (`VaalSight-macOS-arm64`, cross-compiled `aarch64-apple-darwin` on `macos-26-intel`): `574.3 KB` (`588,080` bytes)
+- **Measured `v1.0.1` Binary Sizes** (enforced `< 950 KB` / `972,800` B CI cap):
+  - Windows x64 (`VaalSight.exe`, deterministic `/Brepro`): `933.5 KB` (`955,904` bytes)
+  - Linux x64 (`VaalSight-Linux-x64`): `667.4 KB` (`683,408` bytes)
+  - macOS Apple Silicon (`VaalSight-macOS-arm64`, cross-compiled `aarch64-apple-darwin` on `macos-26-intel`): `574.3 KB` (`588,048` bytes)
 - **Platform Status**:
   - Windows 10/11 (x64): **Stable** (`UpdateLayeredWindow` + GDI+ AntiAlias 4)
   - Linux / Steam Deck (x64): **Beta** (X11/Wayland CPU BGRA + Proton support)

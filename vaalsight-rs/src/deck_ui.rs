@@ -356,7 +356,7 @@ fn paint_deck_surface(
             let hovered = hover_id == id;
             crate::poe2_theme::draw_poe2_trapezoid_tab(g, tx, tab_y, each_tw, tab_h + 1.0, active, hovered);
             let col = if active { 0xFFF4_D896 } else if hovered { C_BRASS } else { C_INK_MUTED };
-            crate::poe2_theme::draw_poe2_text_centered(g, f_tab, col, label, tx + s(6.0), tab_y + 1.0, each_tw - s(12.0), tab_h - 1.0);
+            crate::poe2_theme::draw_poe2_text_centered(g, f_tab, col, label, tx + s(9.0), tab_y + 1.0, each_tw - s(18.0), tab_h - 1.0);
             push_hit(id, tx as i32, tab_y as i32, each_tw as i32, tab_h as i32);
         }
 

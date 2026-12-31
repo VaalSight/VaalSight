@@ -336,13 +336,19 @@ pub fn render_dump_tab_audit_bmp(path: &Path) -> Result<(), String> {
                 win32::GdipCreateFont(fam_num, 12.2, 1, 2, &mut f_foot);
             }
 
+            let mut sfmt: *mut c_void = null_mut();
+            if win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut sfmt) == 0 && !sfmt.is_null() {
+                win32::GdipSetStringFormatTrimming(sfmt, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
+                win32::GdipSetStringFormatLineAlign(sfmt, win32::STRING_ALIGNMENT_CENTER);
+            }
+
             poe2_theme::draw_matte_text_scrim(graphics, 22.0, 16.0, 716.0, 38.0, 255);
             if !f_title.is_null() {
                 let hdr = format!(
                     "VaalSight Dump-Tab Badges (12x12)  ·  Total {:.1} Div ({} Jackpots)",
                     plan.total_estimated_div, plan.jackpot_count
                 );
-                poe2_theme::draw_poe2_text_shadowed(graphics, f_title, poe2_theme::APCA_TITLE_GOLD, &hdr, 34.0, 22.0, 692.0, 30.0, null_mut());
+                poe2_theme::draw_poe2_text_shadowed(graphics, f_title, poe2_theme::APCA_TITLE_GOLD, &hdr, 34.0, 20.0, 692.0, 30.0, sfmt);
             }
 
             // Draw item tiles & forged live price badges
@@ -376,10 +382,10 @@ pub fn render_dump_tab_audit_bmp(path: &Path) -> Result<(), String> {
                         b.tier.argb_text(),
                         &tag,
                         (b.rect.x + 5) as f32,
-                        (b.rect.y + 6) as f32,
-                        (b.rect.w - 8).max(20) as f32,
+                        (b.rect.y + 4) as f32,
+                        (b.rect.w - 10).max(16) as f32,
                         22.0,
-                        null_mut(),
+                        sfmt,
                     );
                 }
             }
@@ -387,8 +393,10 @@ pub fn render_dump_tab_audit_bmp(path: &Path) -> Result<(), String> {
             poe2_theme::draw_matte_text_scrim(graphics, 22.0, 724.0, 716.0, 38.0, 255);
             if !f_foot.is_null() {
                 let foot = format!("Visual-only 1-click ToS · *Merchant 24h+ cadence decay · {}", poe2_theme::GGG_DISCLAIMER_EN);
-                poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, poe2_theme::APCA_MUTED_SAND, &foot, 30.0, 732.0, 700.0, 24.0, null_mut());
+                poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, poe2_theme::APCA_MUTED_SAND, &foot, 30.0, 731.0, 700.0, 24.0, sfmt);
             }
+
+            if !sfmt.is_null() { win32::GdipDeleteStringFormat(sfmt); }
 
             if !f_title.is_null() { win32::GdipDeleteFont(f_title); }
             if !f_badge.is_null() { win32::GdipDeleteFont(f_badge); }

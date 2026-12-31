@@ -717,9 +717,9 @@ unsafe fn paint_hud_card_dib(
                 f_title,
                 title_text_color,
                 &title_str,
-                28.0,
-                2.0 * sf,
-                (width - 56) as f32,
+                30.0,
+                3.0,
+                (width - 60) as f32,
                 header_h,
                 sfmt_single,
             );
@@ -902,10 +902,10 @@ unsafe fn paint_zone_guide_bar_dib(
     } else {
         format!("{}  ·  {}", zb.objective, zb.bonus_tip)
     };
-    let cpl = (((width - 28) as f32) / (6.6 * sf)).max(48.0) as usize;
+    let cpl = (((width - 28) as f32) / (5.4 * sf)).max(56.0) as usize;
     let body_lines = estimate_wrapped_lines(&body_line, cpl).clamp(1, 2);
     let header_h: f32 = 24.0 * sf;
-    let body_h: f32 = (body_lines as f32) * (17.5 * sf) + 6.0 * sf;
+    let body_h: f32 = (body_lines as f32) * (17.5 * sf) + 4.0 * sf;
     let height: i32 = (header_h + body_h + 10.0 * sf) as i32;
 
     let mem_dc = win32::CreateCompatibleDC(screen_dc);
@@ -995,17 +995,19 @@ unsafe fn paint_zone_guide_bar_dib(
             } else {
                 crate::poe2_theme::APCA_BODY_IVORY
             };
-            let meta_w = (210.0 * sf).min((width as f32) * 0.45);
-            let title_w = ((width as f32) - meta_w - 38.0).max(120.0);
+            let inset_x = 30.0f32;
+            let usable_w = ((width as f32) - inset_x * 2.0).max(160.0);
+            let meta_w = (204.0 * sf).min(usable_w * 0.46);
+            let title_w = (usable_w - meta_w - 10.0).max(90.0);
             crate::poe2_theme::draw_poe2_text_shadowed(
                 graphics,
                 f_title,
                 0xFFFF_F2CC,
                 &zb.title,
-                14.0,
-                2.0,
+                inset_x,
+                3.0,
                 title_w,
-                header_h - 2.0,
+                header_h,
                 sfmt_single,
             );
             crate::poe2_theme::draw_poe2_text_shadowed(
@@ -1013,10 +1015,10 @@ unsafe fn paint_zone_guide_bar_dib(
                 f_meta,
                 crate::poe2_theme::APCA_MUTED_SAND,
                 &meta_tag,
-                (width as f32) - meta_w - 14.0,
-                2.0,
+                (width as f32) - inset_x - meta_w,
+                3.0,
                 meta_w,
-                header_h - 2.0,
+                header_h,
                 sfmt_right,
             );
             crate::poe2_theme::draw_poe2_text_shadowed(
@@ -2332,7 +2334,7 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
                     }
 
                     let title_str = if msg.pinned { format!("📌 {}", msg.title) } else { msg.title.to_string() };
-                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_title, title_ink, &title_str, 26.0, 4.0, (width - 52) as f32, 26.0, sfmt);
+                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_title, title_ink, &title_str, 30.0, 3.0, (width - 60) as f32, 30.0, sfmt);
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_meta, crate::poe2_theme::APCA_LABEL_WARM, msg.meta, 16.0, 42.0, (width - 32) as f32, 20.0, sfmt);
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_body, text_main, msg.line2, 16.0, 68.0, (width - 32) as f32, 24.0, sfmt);
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_sub, text_l3, msg.line3, 16.0, 96.0, (width - 32) as f32, 24.0, sfmt);
@@ -2449,7 +2451,7 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
 
                     // 3. Frontier Left-Aligned Scannable Mod Rows (Checkbox + [I/P/S] Origin Pill + Roll Bar + Tier)
                     let mut lfmt: *mut c_void = null_mut();
-                    win32::GdipCreateStringFormat(0, 0, &mut lfmt);
+                    win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut lfmt);
                     if !lfmt.is_null() {
                         win32::GdipSetStringFormatLineAlign(lfmt, win32::STRING_ALIGNMENT_CENTER);
                         win32::GdipSetStringFormatTrimming(lfmt, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
@@ -2512,9 +2514,9 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
                     crate::poe2_theme::draw_matte_text_scrim(graphics, fx + 4.0, fy + 4.0, fw - 8.0, fh - 8.0, 255);
 
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot_h, crate::poe2_theme::APCA_TITLE_GOLD, "VAALSIGHT · TRADE2 INSTANT BUYOUT", fx + 14.0, fy + 10.0, fw - 28.0, 22.0, lfmt);
-                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, crate::poe2_theme::APCA_BODY_IVORY, "MEDIANA: 4,2 DIV · 38 listagens · 34 vendedores", fx + 14.0, fy + 36.0, fw - 28.0, 22.0, lfmt);
-                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, crate::poe2_theme::APCA_UPGRADE_MINT, "VEREDITO: +14,8% EHP UPGRADE · SPIRIT OK", fx + 14.0, fy + 62.0, fw - 28.0, 22.0, lfmt);
-                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot_s, crate::poe2_theme::APCA_MUTED_SAND, "Ctrl+D Filtros · F8 Equipar · Esc Fechar", fx + 14.0, fy + 88.0, fw - 28.0, 20.0, lfmt);
+                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, crate::poe2_theme::APCA_BODY_IVORY, "MEDIAN: 4.2 DIV · 38 listings · 34 sellers", fx + 14.0, fy + 36.0, fw - 28.0, 22.0, lfmt);
+                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot, crate::poe2_theme::APCA_UPGRADE_MINT, "VERDICT: +14.8% EHP UPGRADE · SPIRIT OK", fx + 14.0, fy + 62.0, fw - 28.0, 22.0, lfmt);
+                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, f_foot_s, crate::poe2_theme::APCA_MUTED_SAND, "Ctrl+D Filters · F8 Equip · Esc Close", fx + 14.0, fy + 88.0, fw - 28.0, 20.0, lfmt);
 
                     if !lfmt.is_null() { win32::GdipDeleteStringFormat(lfmt); }
                     win32::GdipDeleteFont(f_title);
@@ -2576,12 +2578,12 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
                     win32::GdipCreateFont(fam_b, 13.2, 1, 2, &mut fb);
                     win32::GdipCreateFont(fam_b, 11.8, 0, 2, &mut fs);
                     let mut sfmt: *mut c_void = null_mut();
-                    win32::GdipCreateStringFormat(0, 0, &mut sfmt);
+                    win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut sfmt);
                     if !sfmt.is_null() {
                         win32::GdipSetStringFormatLineAlign(sfmt, win32::STRING_ALIGNMENT_CENTER);
                         win32::GdipSetStringFormatTrimming(sfmt, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
                     }
-                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, ft, crate::poe2_theme::APCA_UPGRADE_MINT, "[✓] UPGRADE · TORMENT PAW", 24.0, 3.0, (mw - 48) as f32, 24.0, sfmt);
+                    crate::poe2_theme::draw_poe2_text_shadowed(graphics, ft, crate::poe2_theme::APCA_UPGRADE_MINT, "[✓] UPGRADE · TORMENT PAW", 30.0, 3.0, (mw - 60) as f32, 26.0, sfmt);
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, fb, crate::poe2_theme::APCA_BODY_IVORY, "+14.8% EHP · Est. ~4.2 Div (2x T1)", 14.0, 31.0, (mw - 28) as f32, 22.0, sfmt);
                     crate::poe2_theme::draw_poe2_text_shadowed(graphics, fs, crate::poe2_theme::APCA_MUTED_SAND, "Ctrl+D Popover · F8 Equip · Esc Close", 14.0, 53.0, (mw - 28) as f32, 20.0, sfmt);
                     if !sfmt.is_null() { win32::GdipDeleteStringFormat(sfmt); }

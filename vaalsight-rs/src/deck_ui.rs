@@ -124,8 +124,9 @@ fn draw_text(g: *mut c_void, font: *mut c_void, color: u32, text: &str, x: f32, 
     }
     unsafe {
         let mut fmt: *mut c_void = null_mut();
-        if win32::GdipCreateStringFormat(0, 0, &mut fmt) == 0 && !fmt.is_null() {
+        if win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut fmt) == 0 && !fmt.is_null() {
             win32::GdipSetStringFormatTrimming(fmt, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
+            win32::GdipSetStringFormatLineAlign(fmt, win32::STRING_ALIGNMENT_CENTER);
         }
         // Dark ink on bright gold plaque uses subtle light emboss; light ink on obsidian uses PoE 2 1px black drop-shadow
         let lum = ((color >> 16) & 0xFF) + ((color >> 8) & 0xFF) + (color & 0xFF);
@@ -299,8 +300,8 @@ fn paint_deck_surface(
         if !hicon.is_null() {
             let mut gp_bmp: *mut c_void = null_mut();
             if win32::GdipCreateBitmapFromHICON(hicon, &mut gp_bmp) == 0 && !gp_bmp.is_null() {
-                let text_est_w = s(124.0);
-                let total_w = icon_sz as f32 + s(10.0) + text_est_w;
+                let text_est_w = s(148.0);
+                let total_w = icon_sz as f32 + s(8.0) + text_est_w;
                 let ix = (plaque_x + (plaque_w - total_w) * 0.5).round() as i32;
                 let iy = (plaque_y + (plaque_h - icon_sz as f32) * 0.5).round() as i32;
                 win32::GdipDrawImageRectI(g, gp_bmp, ix, iy, icon_sz, icon_sz);
@@ -313,7 +314,7 @@ fn paint_deck_surface(
                     "VAALSIGHT",
                     tx,
                     plaque_y,
-                    text_est_w + s(8.0),
+                    text_est_w,
                     plaque_h,
                 );
             } else {
@@ -487,16 +488,6 @@ fn paint_deck_surface(
             1 => {
                 // ── TAB 1: ITEMS & LIVE TRADE2 FULL LISTINGS ──
                 let mut cy = fy + s(14.0);
-                draw_text(
-                    g,
-                    f_sec,
-                    C_BRASS,
-                    if is_en { "LAST INSPECTED ITEM & TRADE2 LIVE" } else { "ÚLTIMO ITEM & TRADE2 AO VIVO" },
-                    fx + s(20.0),
-                    cy,
-                    s(360.0),
-                    s(22.0),
-                );
                 let mode_idx = TRADE_MODE.load(Ordering::Relaxed) % 3;
                 let mode_lbl = match mode_idx {
                     1 => if is_en { "Mode: Exact" } else { "Modo: Exato" },
@@ -504,30 +495,41 @@ fn paint_deck_surface(
                     _ => if is_en { "Mode: Similar" } else { "Modo: Similar" },
                 };
                 let btn_h1 = s(24.0);
-                let my0 = (cy - s(3.0)) as i32;
-                let bw_cf = s(112.0);
+                let my0 = (cy - s(2.0)) as i32;
+                let bw_cf = s(96.0);
                 let bw_m = s(108.0);
                 let bw_w = s(116.0);
                 let bw_o = s(106.0);
                 let gap1 = s(6.0);
                 let cf_x = (fx + fw - s(20.0) - bw_cf - bw_m - bw_w - bw_o - gap1 * 3.0) as i32;
+                let title_w1 = ((cf_x as f32) - (fx + s(28.0))).max(s(120.0));
+                draw_text(
+                    g,
+                    f_sec,
+                    C_BRASS,
+                    if is_en { "LAST INSPECTED ITEM & TRADE2 LIVE" } else { "ÚLTIMO ITEM & TRADE2 AO VIVO" },
+                    fx + s(20.0),
+                    cy,
+                    title_w1,
+                    s(22.0),
+                );
                 crate::poe2_theme::draw_poe2_forged_button_ex(g, cf_x as f32, my0 as f32, bw_cf, btn_h1, false, hover_id == ID_BTN_CLOUDFLARE_RECOVER, false, false);
-                draw_text(g, f_sub, C_BRASS, if is_en { "CF Auth" } else { "Auth CF" }, cf_x as f32 + s(10.0), my0 as f32 + s(4.0), bw_cf - s(16.0), s(18.0));
+                crate::poe2_theme::draw_poe2_text_centered(g, f_sub, C_BRASS, if is_en { "CF Auth" } else { "Auth CF" }, cf_x as f32 + s(4.0), my0 as f32, bw_cf - s(8.0), btn_h1);
                 push_hit(ID_BTN_CLOUDFLARE_RECOVER, cf_x, my0, bw_cf as i32, btn_h1 as i32);
 
                 let mx0 = cf_x + (bw_cf + gap1) as i32;
                 crate::poe2_theme::draw_poe2_forged_button_ex(g, mx0 as f32, my0 as f32, bw_m, btn_h1, false, hover_id == ID_BTN_TRADE_MODE, false, false);
-                draw_text(g, f_sub, C_BRASS, mode_lbl, mx0 as f32 + s(8.0), my0 as f32 + s(4.0), bw_m - s(12.0), s(18.0));
+                crate::poe2_theme::draw_poe2_text_centered(g, f_sub, C_BRASS, mode_lbl, mx0 as f32 + s(4.0), my0 as f32, bw_m - s(8.0), btn_h1);
                 push_hit(ID_BTN_TRADE_MODE, mx0, my0, bw_m as i32, btn_h1 as i32);
 
                 let wx0 = mx0 + (bw_m + gap1) as i32;
                 crate::poe2_theme::draw_poe2_forged_button_ex(g, wx0 as f32, my0 as f32, bw_w, btn_h1, false, hover_id == ID_BTN_COPY_WHISPER, false, false);
-                draw_text(g, f_sub, C_INK, if is_en { "Copy Whisper" } else { "Copiar Whisper" }, wx0 as f32 + s(8.0), my0 as f32 + s(4.0), bw_w - s(12.0), s(18.0));
+                crate::poe2_theme::draw_poe2_text_centered(g, f_sub, C_INK, if is_en { "Copy Whisper" } else { "Copiar Whisper" }, wx0 as f32 + s(4.0), my0 as f32, bw_w - s(8.0), btn_h1);
                 push_hit(ID_BTN_COPY_WHISPER, wx0, my0, bw_w as i32, btn_h1 as i32);
 
                 let ox0 = wx0 + (bw_w + gap1) as i32;
                 crate::poe2_theme::draw_poe2_forged_button_ex(g, ox0 as f32, my0 as f32, bw_o, btn_h1, true, hover_id == ID_BTN_OPEN_TRADE2, false, false);
-                draw_text(g, f_sub, C_INK, if is_en { "Open Trade2" } else { "Abrir Trade2" }, ox0 as f32 + s(8.0), my0 as f32 + s(4.0), bw_o - s(12.0), s(18.0));
+                crate::poe2_theme::draw_poe2_text_centered(g, f_sub, C_INK, if is_en { "Open Trade2" } else { "Abrir Trade2" }, ox0 as f32 + s(4.0), my0 as f32, bw_o - s(8.0), btn_h1);
                 push_hit(ID_BTN_OPEN_TRADE2, ox0, my0, bw_o as i32, btn_h1 as i32);
                 cy += s(26.0);
 
@@ -1757,6 +1759,14 @@ pub fn render_deck_audit_pngs(out_dir: &Path) -> Result<Vec<String>, String> {
 
         for (fname, lang, tab, w, h, scale) in shots {
             st.lang = lang.to_string();
+            st.last_decision = crate::item_engine::evaluate_item(
+                crate::data::sample_items()[0].1,
+                &st.equipped,
+                None,
+                &st.league,
+                lang,
+                Some(&st.build_profile),
+            );
             let mem_dc = win32::CreateCompatibleDC(screen_dc);
             let bmi = win32::BITMAPINFO {
                 bmiHeader: win32::BITMAPINFOHEADER {

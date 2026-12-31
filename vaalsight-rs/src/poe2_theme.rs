@@ -1290,7 +1290,7 @@ pub unsafe fn draw_poe2_text_centered(
         return;
     }
     let mut sf: *mut c_void = null_mut();
-    if win32::GdipCreateStringFormat(0, 0, &mut sf) == 0 && !sf.is_null() {
+    if win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut sf) == 0 && !sf.is_null() {
         win32::GdipSetStringFormatAlign(sf, win32::STRING_ALIGNMENT_CENTER);
         win32::GdipSetStringFormatLineAlign(sf, win32::STRING_ALIGNMENT_CENTER);
         win32::GdipSetStringFormatTrimming(sf, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
@@ -1420,7 +1420,7 @@ pub unsafe fn draw_poe2_dropdown_box(
 ) {
     draw_poe2_recessed_well(graphics, x, y, w, h, Some(if hovered { 0xFFD4_B062 } else { 0xFF6B_5738 }));
     let mut sf: *mut c_void = null_mut();
-    if win32::GdipCreateStringFormat(0, 0, &mut sf) == 0 && !sf.is_null() {
+    if win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut sf) == 0 && !sf.is_null() {
         win32::GdipSetStringFormatLineAlign(sf, win32::STRING_ALIGNMENT_CENTER);
         win32::GdipSetStringFormatTrimming(sf, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
         draw_poe2_text_shadowed(graphics, font, 0xFFEC_E3D0, text, x + 10.0, y, (w - 32.0).max(16.0), h, sf);

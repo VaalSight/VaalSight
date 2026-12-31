@@ -100,18 +100,8 @@ pub struct MicroCardLayout {
 /// inside the 394px center corridor between PoE 2's pinned Stash Dropdown and Inventory at 1080p.
 pub const MICRO_CARD_MAX_W: i32 = 320;
 
-/// Onda 3 (#6): Detects Salvage Bench (sockets/quality) or Reforging Bench 3-to-1 candidates
-/// so players never vendor Artificer/Quality scraps or stackable Waystones/Runes by accident.
-pub fn detect_salvage_or_reforge_tag(item: &crate::item_engine::ParsedItem) -> Option<&'static str> {
-    let cls = item.item_class.to_ascii_lowercase();
-    if cls.contains("waystone") || cls.contains("rune") || cls.contains("soul core") {
-        return Some("[REFORGE 3:1]");
-    }
-    if item.rune_sockets > 0 || item.quality >= 5 {
-        return Some("[SALVAGE]");
-    }
-    None
-}
+/// Onda 3 (#6): Re-exported from `item_engine` so Salvage / Reforge 3:1 detection works on all OSes.
+pub use crate::item_engine::detect_salvage_or_reforge_tag;
 
 pub fn build_micro_card_layout(dec: &crate::item_engine::ItemDecision, is_en: bool) -> MicroCardLayout {
     build_micro_card_layout_for_mode(dec, is_en, false)
@@ -1005,6 +995,8 @@ unsafe fn paint_zone_guide_bar_dib(
             } else {
                 crate::poe2_theme::APCA_BODY_IVORY
             };
+            let meta_w = (210.0 * sf).min((width as f32) * 0.45);
+            let title_w = ((width as f32) - meta_w - 38.0).max(120.0);
             crate::poe2_theme::draw_poe2_text_shadowed(
                 graphics,
                 f_title,
@@ -1012,7 +1004,7 @@ unsafe fn paint_zone_guide_bar_dib(
                 &zb.title,
                 14.0,
                 2.0,
-                (width - 210) as f32,
+                title_w,
                 header_h - 2.0,
                 sfmt_single,
             );
@@ -1021,9 +1013,9 @@ unsafe fn paint_zone_guide_bar_dib(
                 f_meta,
                 crate::poe2_theme::APCA_MUTED_SAND,
                 &meta_tag,
-                (width - 202) as f32,
+                (width as f32) - meta_w - 14.0,
                 2.0,
-                188.0,
+                meta_w,
                 header_h - 2.0,
                 sfmt_right,
             );
@@ -2166,9 +2158,9 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
             fname: "01_upgrade.bmp",
             title: "[✓] UPGRADE +18.4% · STORMRENDER",
             meta: "Bombard Crossbow  ·  Affixes: P 2/3 · S 2/3  ·  Open: 1P / 1S",
-            line2: "DPS Q20: 468.2 (+72.8)  ·  +84 Life  ·  +41% Ele Res",
-            line3: "Destaques: T1 Phys% + T1 Lightning Flat · Ideal p/ Exalted ou Omen",
-            line4: "Ctrl+D Preço · Ctrl+Alt+D Fixar · F5 Comparar · F8 Equipar · F9 Deck",
+            line2: "Q20 DPS: 468.2 (+72.8)  ·  +84 Life  ·  +41% Ele Res",
+            line3: "Highlights: T1 Phys% + T1 Lightning Flat · Ideal for Exalted or Omen",
+            line4: "Ctrl+D Price · Shift+F2 Pin · F5 Compare · F8 Equip · F9 Deck",
             severity: "upgrade",
             pinned: false,
             hc: false,
@@ -2177,9 +2169,9 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
             fname: "02_disenchant.bmp",
             title: "[✕] DISENCHANT · DAMNATION WARD",
             meta: "Quilted Vest  ·  Affixes: P 0/3 · S 3/3  ·  Open: 3P / 0S",
-            line2: "+12% Ele Res  ·  Abaixo do equipamento atual (-14.2% EHP)",
-            line3: "Sugestão: Desencantar ou vender por Gold (3 prefixos livres)",
-            line4: "Ctrl+D Preço · Ctrl+Alt+D Fixar · F5 Comparar · F8 Equipar · F9 Deck",
+            line2: "+12% Ele Res  ·  Below equipped gear (-14.2% EHP)",
+            line3: "Tip: Disenchant or vendor for Gold (3 open prefixes)",
+            line4: "Ctrl+D Price · Shift+F2 Pin · F5 Compare · F8 Equip · F9 Deck",
             severity: "info",
             pinned: false,
             hc: false,
@@ -2187,10 +2179,10 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
         AuditCard {
             fname: "03_waystone_brick.bmp",
             title: "[✕] BRICK · WAYSTONE TIER 15",
-            meta: "2 mods letais detectados  ·  Risco crítico de morte / brick",
+            meta: "2 lethal mods detected  ·  Critical death / brick risk",
             line2: "No Regeneration  ·  -15% Maximum Player Resistances",
-            line3: "⚠ NÃO ENTRE NESTE MAPA sem trocar build ou flask!",
-            line4: "F11 Regex 250-char · F9 Abrir Scanner de Waystones",
+            line3: "⚠ DO NOT ENTER THIS MAP without swapping build or flasks!",
+            line4: "F11 Safe Regex (250-char) · F9 Open Waystone Scanner",
             severity: "brick",
             pinned: false,
             hc: false,
@@ -2198,10 +2190,10 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
         AuditCard {
             fname: "04_trade2_live.bmp",
             title: "[◆] TRADE2 · STORMRENDER",
-            meta: "Bombard Crossbow  ·  42 anúncios ativos · 2 fixers filtrados",
-            line2: "Mediana: 14.5 Ex (0.12 Div)  ·  Faixa 12–18 Ex [HIGH]",
-            line3: "Alta liquidez · Instant Buyout recomendado (~14 Ex)",
-            line4: "Ctrl+Alt+D Fixar · F9 Ver Anúncios no Deck",
+            meta: "Bombard Crossbow  ·  42 live listings · 2 fixers filtered",
+            line2: "Median: 14.5 Ex (0.12 Div)  ·  Range 12–18 Ex [HIGH]",
+            line3: "High liquidity · Instant Buyout recommended (~14 Ex)",
+            line4: "Shift+F2 Pin · F9 View Live Listings in Deck",
             severity: "upgrade",
             pinned: false,
             hc: false,
@@ -2209,10 +2201,10 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
         AuditCard {
             fname: "05_high_contrast_pinned.bmp",
             title: "[◆] TRADE2 · ASTRAMENTIS",
-            meta: "Stellar Amulet  ·  18 anúncios ativos · 1 fixer filtrado",
-            line2: "Mediana: 16.200 Ex (135.0 Div)  ·  Faixa 15.6k–17.0k Ex [HIGH]",
-            line3: "Item Chase (Unique) · Alta demanda em Trade2",
-            line4: "FIXADO · F7 Fechar · F9 Abrir Deck Completo",
+            meta: "Stellar Amulet  ·  18 live listings · 1 fixer filtered",
+            line2: "Median: 16,200 Ex (135.0 Div)  ·  Range 15.6k–17.0k Ex [HIGH]",
+            line3: "Chase Unique · High demand on Trade2",
+            line4: "PINNED · F7 Hide · F9 Open Full Command Deck",
             severity: "trade",
             pinned: true,
             hc: true,
@@ -2334,7 +2326,7 @@ pub fn run_visual_hud_audit(out_dir: &std::path::Path) -> Result<Vec<String>, St
                     win32::GdipCreateFont(fam, 11.2, 0, 2, &mut f_foot);
 
                     let mut sfmt: *mut c_void = null_mut();
-                    if win32::GdipCreateStringFormat(0, 0, &mut sfmt) == 0 && !sfmt.is_null() {
+                    if win32::GdipCreateStringFormat(win32::STRING_FORMAT_FLAGS_NO_WRAP, 0, &mut sfmt) == 0 && !sfmt.is_null() {
                         win32::GdipSetStringFormatTrimming(sfmt, win32::STRING_TRIMMING_ELLIPSIS_CHARACTER);
                         win32::GdipSetStringFormatLineAlign(sfmt, win32::STRING_ALIGNMENT_CENTER);
                     }
@@ -3033,9 +3025,9 @@ mod tests {
                 (
                     "live_06_zone_bar_campaign.png",
                     crate::state::ZoneGuideBanner {
-                        title: "Ato 1 · Clearfell".into(),
-                        objective: "Mate Beira of the Rotten Pack (Norte)".into(),
-                        bonus_tip: "★ +10% Cold Resistance permanente".into(),
+                        title: "Act 1 · Clearfell".into(),
+                        objective: "Kill Beira of the Rotten Pack (North)".into(),
+                        bonus_tip: "★ Permanent +10% Cold Resistance".into(),
                         penalty: -10,
                     },
                     6u32,
@@ -3045,8 +3037,8 @@ mod tests {
                     "live_07_zone_bar_atlas.png",
                     crate::state::ZoneGuideBanner {
                         title: "Atlas · Savannah (T15)".into(),
-                        objective: "Mapas: 14 · Mortes: 0 · 3m12s/mapa · Lucro: 2.8 Div/h".into(),
-                        bonus_tip: "✓ Waystone seguro · F11 Regex · F9 Sessão".into(),
+                        objective: "Maps: 14 · Deaths: 0 · 3m12s/map · Profit: 2.8 Div/hr".into(),
+                        bonus_tip: "✓ Safe Waystone · F11 Regex · F9 Session".into(),
                         penalty: -60,
                     },
                     92u32,
@@ -3057,7 +3049,7 @@ mod tests {
             for (fname, zb, clvl, alvl) in &zone_bars {
                 for scale_pct in [100u32, 125u32, 135u32] {
                     if let Some((mem_dc, hbm, old_bm, bits, w, h)) =
-                        paint_zone_guide_bar_dib(screen_dc, zb, scale_pct, false, *clvl, *alvl, 1920)
+                        paint_zone_guide_bar_dib(screen_dc, zb, scale_pct, true, *clvl, *alvl, 1920)
                     {
                         let slice = std::slice::from_raw_parts(bits as *const u8, (w * h * 4) as usize);
                         let tag = format!("{}@{}%", fname, scale_pct);

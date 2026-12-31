@@ -3,11 +3,16 @@
 //! Dynamically loads xinput1_4.dll -> xinput1_3.dll -> xinput9_1_0.dll via LoadLibraryW.
 //! Strictly GGG ToS compliant: zero simulated game inputs — drives only VaalSight's HUD.
 
+#[cfg(target_os = "windows")]
 use crate::poe2_theme;
+#[cfg(target_os = "windows")]
 use crate::win32;
+#[cfg(target_os = "windows")]
 use std::ffi::c_void;
 use std::path::Path;
+#[cfg(target_os = "windows")]
 use std::ptr::{null, null_mut};
+#[cfg(target_os = "windows")]
 use std::sync::OnceLock;
 
 pub const XINPUT_GAMEPAD_DPAD_UP: u16 = 0x0001;
@@ -249,6 +254,7 @@ impl GamepadEdgeDetector {
 }
 
 /// Renders a real GDI+ 640x640 Vaal Obsidian/Gold 6-Sector XInput Radial HUD audit image.
+#[cfg(target_os = "windows")]
 pub fn render_gamepad_radial_audit_bmp(path: &Path) -> Result<(), String> {
     let size = 640i32;
     let cx = size as f32 * 0.5;
@@ -459,6 +465,11 @@ pub fn render_gamepad_radial_audit_bmp(path: &Path) -> Result<(), String> {
         }
         res
     }
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn render_gamepad_radial_audit_bmp(_path: &Path) -> Result<(), String> {
+    Ok(())
 }
 
 #[cfg(test)]

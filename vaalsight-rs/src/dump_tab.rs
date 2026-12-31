@@ -4,9 +4,12 @@
 //! Integrates with Merchant cadence repricing (Divine -> Chaos -> Exalt).
 
 use crate::poe2_theme;
+#[cfg(target_os = "windows")]
 use crate::win32;
+#[cfg(target_os = "windows")]
 use std::ffi::c_void;
 use std::path::Path;
+#[cfg(target_os = "windows")]
 use std::ptr::{null, null_mut};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -214,6 +217,7 @@ pub fn build_dump_tab_plan(
 }
 
 /// Renders a real GDI+ visual audit BMP of a 12x12 PoE 2 Dump-Tab with live price badges.
+#[cfg(target_os = "windows")]
 pub fn render_dump_tab_audit_bmp(path: &Path) -> Result<(), String> {
     let width = 760i32;
     let height = 780i32;
@@ -407,6 +411,11 @@ pub fn render_dump_tab_audit_bmp(path: &Path) -> Result<(), String> {
         }
         res
     }
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn render_dump_tab_audit_bmp(_path: &Path) -> Result<(), String> {
+    Ok(())
 }
 
 fn write_bmp_32(path: &Path, width: i32, height: i32, bgra: &[u8]) -> Result<(), String> {

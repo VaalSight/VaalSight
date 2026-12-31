@@ -10,6 +10,7 @@
 //!     sculpted checkboxes, tapered diamond dividers, and 1px PoE 2 hard text drop-shadow
 //!   * 0% GPU/VRAM, 0 external crates, 100% GGG IP/ToS compliant (zero extracted game assets).
 
+#[cfg(target_os = "windows")]
 use crate::win32;
 use std::ffi::c_void;
 use std::ptr::null_mut;
@@ -423,6 +424,7 @@ fn worley_tiled(x: f32, y: f32, cell_px: f32, period: i32, seed: u32) -> f32 {
 }
 
 /// Blits an in-memory BGRA32 procedural buffer onto a GDI+ Graphics surface using premultiplied PARGB.
+#[cfg(target_os = "windows")]
 unsafe fn blit_bgra_surface(
     graphics: *mut c_void,
     buf: &[u8],
@@ -467,6 +469,7 @@ unsafe fn blit_bgra_surface(
 }
 
 /// Tiles a seamless 1:1 cached opaque PARGB32 tile across `(dst_x, dst_y, dst_w, dst_h)` with zero scaling blur.
+#[cfg(target_os = "windows")]
 unsafe fn blit_tiled_bgra(
     graphics: *mut c_void,
     tile: &[u8],
@@ -874,6 +877,7 @@ pub fn synthesize_forged_button_bgra(
 }
 
 /// Draws a full 1:1 chiseled 256x256 basalt/slate stone frame with PoE 2 multi-tier bronze/stone moulding.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_stone_frame(graphics: *mut c_void, x: f32, y: f32, w: f32, h: f32, _seed: u32) {
     let tile = cached_basalt_tile();
     blit_tiled_bgra(graphics, tile, 256, 256, x as i32, y as i32, w as i32, h as i32);
@@ -898,6 +902,7 @@ pub unsafe fn draw_poe2_stone_frame(graphics: *mut c_void, x: f32, y: f32, w: f3
 }
 
 /// Draws a hammered distressed antique gold-leaf header cartouche with notched corners (PoE 2 OPTIONS style).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_gold_plaque(graphics: *mut c_void, x: f32, y: f32, w: f32, h: f32, seed: u32) {
     let tw = (w as i32).clamp(64, 256);
     let th = (h as i32).clamp(18, 64);
@@ -926,6 +931,7 @@ pub unsafe fn draw_poe2_gold_plaque(graphics: *mut c_void, x: f32, y: f32, w: f3
 }
 
 /// Draws inward-stepped notched brass corner ornaments (`┌ ┐ └ ┘` stepped notches + bright corner rivet).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_notched_corners(
     graphics: *mut c_void,
     x: f32,
@@ -998,6 +1004,7 @@ pub unsafe fn draw_poe2_notched_corners(
 
 /// Draws a deep volcanic obsidian panel well with 4-wall inner AO, concentric circular astrolabe relief,
 /// tarnished bronze double-bevel & notched brass inner corners.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_obsidian_well(
     graphics: *mut c_void,
     x: f32,
@@ -1063,6 +1070,7 @@ pub unsafe fn draw_poe2_obsidian_well(
 }
 
 /// Draws a forged dark-bronze or crimson PoE 2 button with directional normal-mapped bevels & corner ticks.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_forged_button(
     graphics: *mut c_void,
     x: f32,
@@ -1076,6 +1084,7 @@ pub unsafe fn draw_poe2_forged_button(
 }
 
 /// Extended forged PoE 2 button supporting hover bronze gleam and 1px physical press depression.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_forged_button_ex(
     graphics: *mut c_void,
     x: f32,
@@ -1141,6 +1150,7 @@ pub unsafe fn draw_poe2_forged_button_ex(
 }
 
 /// Draws a physically recessed obsidian keycap / input / socket well (inverted bevel: dark top-left, lit bottom-right).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_recessed_well(
     graphics: *mut c_void,
     x: f32,
@@ -1171,6 +1181,7 @@ pub unsafe fn draw_poe2_recessed_well(
 }
 
 /// Draws a PoE 2 sculpted obsidian checkbox socket with forged emerald/gold inner jewel when checked.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_checkbox(
     graphics: *mut c_void,
     x: f32,
@@ -1198,6 +1209,7 @@ pub unsafe fn draw_poe2_checkbox(
 
 /// Draws text with PoE 2's canonical integer-snapped 1px (+1, +1) hard black drop-shadow
 /// for razor-sharp legibility over dark obsidian scrims and metallic patina headers.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_text_shadowed(
     graphics: *mut c_void,
     font: *mut c_void,
@@ -1234,6 +1246,7 @@ pub unsafe fn draw_poe2_text_shadowed(
 /// checking the in-memory SIL OFL 1.1 `PrivateFontCollection` (Cinzel + Alegreya SC)
 /// alongside system fonts so Windows 11 never degrades to Georgia/Segoe UI for PoE 2 serif.
 /// Caller owns the returned GpFontFamily* and must release it with GdipDeleteFontFamily.
+#[cfg(target_os = "windows")]
 pub unsafe fn resolve_gdiplus_font_family(chain: &[&str]) -> *mut c_void {
     let pfc = embedded_ofl_font_collection();
     for cand in chain {
@@ -1262,6 +1275,7 @@ pub unsafe fn resolve_gdiplus_font_family(chain: &[&str]) -> *mut c_void {
 }
 
 /// Draws centered text with PoE 2's 1px (0, +1) hard dark drop-shadow.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_text_centered(
     graphics: *mut c_void,
     font: *mut c_void,
@@ -1286,6 +1300,7 @@ pub unsafe fn draw_poe2_text_centered(
 }
 
 /// Draws a PoE 2 beveled trapezoidal stone-slate tab (~15deg angled sides, active fused into well).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_trapezoid_tab(
     graphics: *mut c_void,
     x: f32,
@@ -1354,6 +1369,7 @@ pub unsafe fn draw_poe2_trapezoid_tab(
 }
 
 /// Draws PoE 2's iconic circular crimson enamel close (`X`) button (top-right of panel).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_crimson_close_btn(
     graphics: *mut c_void,
     cx: f32,
@@ -1391,6 +1407,7 @@ pub unsafe fn draw_poe2_crimson_close_btn(
 }
 
 /// Draws a PoE 2 recessed obsidian dropdown combo-box with tarnished brass border & downward gold triangle.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_dropdown_box(
     graphics: *mut c_void,
     x: f32,
@@ -1424,6 +1441,7 @@ pub unsafe fn draw_poe2_dropdown_box(
 }
 
 /// Draws a PoE 2 horizontal slider with recessed track, warm bronze fill & faceted metallic diamond thumb.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_diamond_slider(
     graphics: *mut c_void,
     x: f32,
@@ -1473,6 +1491,7 @@ pub unsafe fn draw_poe2_diamond_slider(
 }
 
 /// Draws a PoE 2 circular double-ring gold checkbox (matching image_a29498).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_circular_checkbox(
     graphics: *mut c_void,
     cx: f32,
@@ -1509,6 +1528,7 @@ pub unsafe fn draw_poe2_circular_checkbox(
 }
 
 /// Draws a PoE 2 right-aligned affix tier pill (`T1` gold, `T2`–`T6` slate-blue).
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_tier_badge(
     graphics: *mut c_void,
     x: f32,
@@ -1545,6 +1565,7 @@ pub unsafe fn draw_poe2_tier_badge(
 ///   * Soft 4px cast drop-shadow from the header plate onto the item body
 ///   * 3-piece sculpted heraldic filigree end-caps (engraved recess + fluted pilasters + faceted jewel)
 ///   * Double-stepped tarnished bronze perimeter + riveted burnished-gold corner flourishes.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_tooltip_chrome(
     graphics: *mut c_void,
     x: f32,
@@ -1714,6 +1735,7 @@ pub unsafe fn draw_poe2_tooltip_chrome(
 }
 
 /// Draws procedural gold L-bracket corner flourishes with 3D shaded corner rivets.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_corner_flourishes(
     graphics: *mut c_void,
     x: f32,
@@ -1755,6 +1777,7 @@ pub unsafe fn draw_poe2_corner_flourishes(
 
 /// Draws a PoE 2-style tapered bronze horizontal divider with smooth alpha fade, engraved groove,
 /// and a 3D faceted central Vaal diamond jewel.
+#[cfg(target_os = "windows")]
 pub unsafe fn draw_poe2_bronze_divider(
     graphics: *mut c_void,
     x: f32,

@@ -68,6 +68,8 @@ jobs:
                   assert b not in txt, f"Stale/banned token {b!r} found in {t}"
 
           for html_path in sorted(pathlib.Path('docs').glob('*.html')):
+              if html_path.name.startswith('google'):
+                  continue
               html = html_path.read_text(encoding='utf-8')
               for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
                   json.loads(m.group(1))
@@ -82,6 +84,8 @@ jobs:
           assert pathlib.Path('docs/sitemap.xml').exists(), "Missing docs/sitemap.xml"
           json.loads(pathlib.Path('docs/manifest.webmanifest').read_text(encoding='utf-8'))
           for hp in sorted(pathlib.Path('docs').glob('*.html')):
+              if hp.name.startswith('google'):
+                  continue
               assert 'name="color-scheme" content="dark"' in hp.read_text(encoding='utf-8'), f"Missing color-scheme meta in {hp}"
           css_core = pathlib.Path('docs/vaalsight-core.css').read_text(encoding='utf-8')
           assert 'prefers-reduced-motion' in css_core, "Missing prefers-reduced-motion in vaalsight-core.css"

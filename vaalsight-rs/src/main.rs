@@ -7,6 +7,7 @@ mod companion;
 mod crypto_ed25519;
 mod data;
 #[cfg(target_os = "windows")]
+#[allow(dead_code)]
 mod deck_ui;
 mod dump_tab;
 mod economy;

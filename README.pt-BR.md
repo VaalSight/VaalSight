@@ -33,6 +33,13 @@ Baixe binários oficiais **apenas** em [**GitHub Releases**](https://github.com/
 | **macOS 13+ (Apple Silicon)** | **Preview** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) | Janela AppKit `NSPanel` e CLI/companion prontos; blit de pixels do overlay em desenvolvimento. Rode: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (ou `--companion --serve 127.0.0.1:47820`). |
 | **Verificação & SBOM** | — | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) | Confira o SHA-256 e a proveniência SLSA Build Level 3: `gh attestation verify <binário> --repo VaalSight/VaalSight`. |
 
+**Instalar via Scoop (Windows):**
+
+```powershell
+scoop bucket add vaalsight https://github.com/VaalSight/VaalSight
+scoop install vaalsight/vaalsight
+```
+
 ## Por que o VaalSight? (Comparativo honesto)
 
 | Métrica | VaalSight v1.0.0 | Overlays Electron comuns | Overlays baseados em Overwolf |

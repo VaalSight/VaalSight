@@ -278,10 +278,11 @@ pub fn https_request(
             if WinHttpQueryDataAvailable(hreq, &mut avail) == 0 || avail == 0 {
                 break;
             }
-            if raw_bytes.len() > 1_048_576 {
+            if raw_bytes.len() >= MAX_HTTP_RESPONSE_BYTES {
                 break;
             }
-            let to_read = avail.min(16384) as usize;
+            let remaining = MAX_HTTP_RESPONSE_BYTES - raw_bytes.len();
+            let to_read = (avail.min(16384) as usize).min(remaining);
             let mut chunk = vec![0u8; to_read];
             let mut read: DWORD = 0;
             if WinHttpReadData(
@@ -354,13 +355,22 @@ pub fn looks_like_html_interstitial(body: &str) -> bool {
         || t.contains("Checking your browser")
 }
 
-/// Formats the HTTP header block for a JSON request cleanly.
+/// Maximum permitted HTTP response body size (1 MiB safety cap).
+pub const MAX_HTTP_RESPONSE_BYTES: usize = 1_048_576;
+
+/// Formats the HTTP header block for a JSON request cleanly, stripping any CRLF/NUL/colon injection attempts.
 pub fn format_request_headers(extra_headers: &[(&str, &str)], has_body: bool) -> String {
     let mut hdr_block = String::from("Accept: application/json\r\n");
     if has_body {
         hdr_block.push_str("Content-Type: application/json\r\n");
     }
     for (k, v) in extra_headers {
+        if k.is_empty()
+            || k.chars().any(|c| c == '\r' || c == '\n' || c == '\0' || c == ':')
+            || v.chars().any(|c| c == '\r' || c == '\n' || c == '\0')
+        {
+            continue;
+        }
         hdr_block.push_str(k);
         hdr_block.push_str(": ");
         hdr_block.push_str(v);
@@ -458,6 +468,11 @@ mod tests {
 
         let post_h = format_request_headers(&[], true);
         assert!(post_h.contains("Content-Type: application/json\r\n"));
+
+        let injected = format_request_headers(&[("X-Evil\r\nInjected", "1"), ("X-Val", "ok\r\nB: 2"), ("X-Safe", "yes")], false);
+        assert!(!injected.contains("Injected"));
+        assert!(!injected.contains("B: 2"));
+        assert!(injected.contains("X-Safe: yes\r\n"));
     }
 
     #[test]

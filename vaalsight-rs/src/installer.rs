@@ -169,16 +169,31 @@ pub fn register_arp(exe_path: &Path, version: &str) {
     }
 }
 
+/// Escapes a string for safe embedding inside a PowerShell single-quoted literal,
+/// neutralizing both ASCII single quotes and Unicode curly quotes that PowerShell treats as string delimiters.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn ps_single_quote_escape(input: &str) -> String {
+    let mut out = String::with_capacity(input.len() + 8);
+    for ch in input.chars() {
+        match ch {
+            '\'' | '\u{2018}' | '\u{2019}' | '\u{201A}' | '\u{201B}' => out.push_str("''"),
+            '\r' | '\n' | '\0' => {}
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 #[cfg(target_os = "windows")]
 fn create_shortcut_lnk(target_exe: &Path, folder_special: &str) {
-    let exe_str = target_exe.to_string_lossy().replace('\'', "''");
+    let exe_str = ps_single_quote_escape(&target_exe.to_string_lossy());
     let dir_str = target_exe
         .parent()
-        .map(|p| p.to_string_lossy().replace('\'', "''"))
+        .map(|p| ps_single_quote_escape(&p.to_string_lossy()))
         .unwrap_or_default();
     let script = format!(
-        "$dir = [Environment]::GetFolderPath('{}'); if ($dir -and (Test-Path $dir)) {{ $w = New-Object -ComObject WScript.Shell; $s = $w.CreateShortcut((Join-Path $dir 'VaalSight.lnk')); $s.TargetPath = '{}'; $s.WorkingDirectory = '{}'; $s.IconLocation = '{},0'; $s.Description = 'VaalSight — Path of Exile 2 Native 0% GPU Overlay'; $s.Save() }}",
-        folder_special, exe_str, dir_str, exe_str
+        "$dir = [Environment]::GetFolderPath('{}'); if ($dir -and (Test-Path -LiteralPath $dir)) {{ $w = New-Object -ComObject WScript.Shell; $s = $w.CreateShortcut((Join-Path $dir 'VaalSight.lnk')); $s.TargetPath = '{}'; $s.WorkingDirectory = '{}'; $s.IconLocation = '{},0'; $s.Description = 'VaalSight — Path of Exile 2 Native 0% GPU Overlay'; $s.Save() }}",
+        ps_single_quote_escape(folder_special), exe_str, dir_str, exe_str
     );
     let _ = Command::new("powershell.exe")
         .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &script])
@@ -187,7 +202,7 @@ fn create_shortcut_lnk(target_exe: &Path, folder_special: &str) {
 
 #[cfg(target_os = "windows")]
 fn set_startup_registry(target_exe: &Path, enable: bool) {
-    let exe_str = target_exe.to_string_lossy().replace('\'', "''");
+    let exe_str = ps_single_quote_escape(&target_exe.to_string_lossy());
     let script = if enable {
         format!(
             "Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'VaalSight' -Value '\"{}\" --minimized'",
@@ -215,13 +230,14 @@ pub fn install_self_to_localappdata(
     let current = std::env::current_exe().map_err(|e| e.to_string())?;
     let target = dir.join("VaalSight.exe");
 
-    // Stop any previous/legacy VaalSight or Python v1 overlay processes (excluding ourselves)
+    // Stop only previous VaalSight.exe instances or legacy Python processes running inside %LOCALAPPDATA%\VaalSight
     let self_pid = std::process::id();
     let kill_script = format!(
-        "Get-Process -Name 'VaalSight' -ErrorAction SilentlyContinue | Where-Object {{ $_.Id -ne {} }} | Stop-Process -Force -ErrorAction SilentlyContinue; Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" -ErrorAction SilentlyContinue | Where-Object {{ $_.CommandLine -match 'poe2-companion|VaalSight|overlay' }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}",
+        "$inst = [regex]::Escape($env:VAALSIGHT_INSTALL_DIR); Get-Process -Name 'VaalSight' -ErrorAction SilentlyContinue | Where-Object {{ $_.Id -ne {} }} | Stop-Process -Force -ErrorAction SilentlyContinue; if ($inst) {{ Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" -ErrorAction SilentlyContinue | Where-Object {{ $_.CommandLine -and ($_.CommandLine -match $inst) }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }} }}",
         self_pid
     );
     let _ = Command::new("powershell.exe")
+        .env("VAALSIGHT_INSTALL_DIR", &dir)
         .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &kill_script])
         .status();
     thread::sleep(Duration::from_millis(250));
@@ -272,14 +288,10 @@ pub fn run_uninstall() {
         .status();
 
     let dir = install_dir();
-    let _ = Command::new("cmd.exe")
-        .args([
-            "/C",
-            &format!(
-                "ping -n 2 127.0.0.1 >nul & rmdir /S /Q \"{}\"",
-                dir.to_string_lossy()
-            ),
-        ])
+    let uninstall_script = "Start-Sleep -Seconds 2; if ($env:VAALSIGHT_UNINSTALL_DIR -and (Test-Path -LiteralPath $env:VAALSIGHT_UNINSTALL_DIR)) { Remove-Item -LiteralPath $env:VAALSIGHT_UNINSTALL_DIR -Recurse -Force -ErrorAction SilentlyContinue }";
+    let _ = Command::new("powershell.exe")
+        .env("VAALSIGHT_UNINSTALL_DIR", &dir)
+        .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", uninstall_script])
         .spawn();
 }
 
@@ -310,5 +322,11 @@ mod tests {
         assert!(is_preserved_user_file("MERCHANT_HISTORY.JSONL"));
         assert!(!is_preserved_user_file("VaalSight.exe"));
         assert!(!is_preserved_user_file("legacy_python.py"));
+    }
+
+    #[test]
+    fn test_ps_single_quote_escape_blocks_unicode_quotes() {
+        assert_eq!(ps_single_quote_escape("C:\\Users\\O'Neil\\App"), "C:\\Users\\O''Neil\\App");
+        assert_eq!(ps_single_quote_escape("bad\u{2019};calc\r\n"), "bad'';calc");
     }
 }

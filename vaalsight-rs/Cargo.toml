@@ -13,6 +13,10 @@ path = "src/main.rs"
 # Zero external crates: 100% auditable, compiles offline in ~3s, < 1 MB single .exe
 [dependencies]
 
+[features]
+default = []
+visual-audit = []
+
 [profile.release]
 opt-level = "z"
 lto = true

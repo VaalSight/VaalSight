@@ -1,0 +1,44 @@
+name: Generate English Visual Audit Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-en-screenshots:
+    name: Render Windows GDI+ Visual Audit (EN)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build VaalSight release binary
+        working-directory: vaalsight-rs
+        run: cargo build --release
+
+      - name: Run --visual-test and convert BMPs to PNGs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path visual_out | Out-Null
+          .\vaalsight-rs\target\release\VaalSight.exe --visual-test visual_out
+          Add-Type -AssemblyName System.Drawing
+          Get-ChildItem -Path visual_out -Filter *.bmp | ForEach-Object {
+            $img = [System.Drawing.Image]::FromFile($_.FullName)
+            $png = [System.IO.Path]::ChangeExtension($_.FullName, ".png")
+            $img.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
+            $img.Dispose()
+            Remove-Item $_.FullName
+          }
+          Get-ChildItem -Path visual_out
+
+      - name: Upload PNG screenshots artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vaalsight-visual-audit-pngs
+          path: visual_out/*.png
+          retention-days: 14

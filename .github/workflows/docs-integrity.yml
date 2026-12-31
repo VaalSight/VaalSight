@@ -1,0 +1,67 @@
+name: VaalSight Docs & Site Anti-Drift Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README*.md'
+      - 'CHANGELOG.md'
+      - 'SECURITY.md'
+      - 'CONTRIBUTING.md'
+      - 'llms.txt'
+      - 'docs/**'
+      - 'assets/badges/**'
+      - '.github/workflows/docs-integrity.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'README*.md'
+      - 'CHANGELOG.md'
+      - 'SECURITY.md'
+      - 'CONTRIBUTING.md'
+      - 'llms.txt'
+      - 'docs/**'
+      - 'assets/badges/**'
+      - '.github/workflows/docs-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  docs-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify llms.txt parity, JS syntax, JSON-LD, and zero stale metrics
+        run: |
+          set -euo pipefail
+          diff -u llms.txt docs/llms.txt
+          node --check docs/vaalsight.js
+          python3 - << 'PYEOF'
+          import json, pathlib, re
+
+          targets = [
+              'README.md', 'README.pt-BR.md', 'CHANGELOG.md', 'SECURITY.md',
+              'CONTRIBUTING.md', 'llms.txt', 'docs/llms.txt',
+              'docs/RELEASE_NOTES_v1.0.0.md', 'docs/SIGNPATH_APPLICATION.md',
+              'docs/index.html', 'docs/ingame.html', 'docs/compare.html',
+              'docs/safety.html', 'docs/download.html', 'docs/vaalsight.js',
+          ]
+          banned = [
+              '538 KB', '336 KB', '0.54 MB', 'PDBALTPATH', 'SLSA v4',
+              'MIT License', 'Alt+Space', 'cadeia de supply-chain',
+              'blit de pixels', 'blit de overlay', '0% (ZERO)', '0 crates (ZERO)',
+          ]
+          for t in targets:
+              txt = pathlib.Path(t).read_text(encoding='utf-8')
+              for b in banned:
+                  assert b not in txt, f"Stale/banned token {b!r} found in {t}"
+
+          for html_path in sorted(pathlib.Path('docs').glob('*.html')):
+              html = html_path.read_text(encoding='utf-8')
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                  json.loads(m.group(1))
+          print("ALL DOCS & SITE ANTI-DRIFT CHECKS PASSED")
+          PYEOF

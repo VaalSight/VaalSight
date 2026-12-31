@@ -1,17 +1,21 @@
 # VaalSight
 
-> Native zero-dependency Rust overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, 538 KB Windows / 336 KB Linux portable binaries (< 950 KB CI budget), GPL-3.0-or-later, and built for Grinding Gear Games Terms of Use compliance.
+> Pure-Rust, zero-dependency (`0` external crates) overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, `949.5 KB` Windows / `661.3 KB` Linux / `574.3 KB` macOS arm64 portable binaries (< 950 KB CI budget), `GPL-3.0-or-later`, SLSA Build Level 3 provenance, and built for Grinding Gear Games Terms of Use compliance.
 
 ## Canonical Facts
-- **Project**: VaalSight (`VaalSight/VaalSight` on GitHub)
-- **Version**: `v1.0.0`
+- **Project**: VaalSight ([VaalSight/VaalSight](https://github.com/VaalSight/VaalSight))
+- **Website**: [vaalsight.github.io/VaalSight](https://vaalsight.github.io/VaalSight/)
+- **Version**: `v1.0.0` ([Release v1.0.0](https://github.com/VaalSight/VaalSight/releases/tag/v1.0.0))
 - **License**: `GPL-3.0-or-later`
 - **Dependencies**: `0` external Rust crates (`vaalsight-rs/Cargo.toml` `[dependencies]` is empty)
-- **Binary Size**: `538 KB` (Windows x64 `VaalSight.exe`, deterministic `/Brepro`), `336 KB` (Linux x64 `VaalSight-Linux-x64`), enforced `< 950 KB` (`972,800` bytes) CI cap
+- **Measured `v1.0.0` Binary Sizes** (enforced `< 950 KB` / `972,800` B CI cap):
+  - Windows x64 (`VaalSight.exe`, deterministic `/Brepro`): `949.5 KB` (`972,288` bytes)
+  - Linux x64 (`VaalSight-Linux-x64`): `661.3 KB` (`677,160` bytes)
+  - macOS Apple Silicon (`VaalSight-macOS-arm64`, cross-compiled `aarch64-apple-darwin` on `macos-26-intel`): `574.3 KB` (`588,080` bytes)
 - **Platform Status**:
   - Windows 10/11 (x64): **Stable** (`UpdateLayeredWindow` + GDI+ AntiAlias 4)
   - Linux / Steam Deck (x64): **Beta** (X11/Wayland CPU BGRA + Proton support)
-  - macOS 13+ (Apple Silicon arm64): **Preview** (AppKit `NSPanel` lifecycle + CLI/companion ready; CPU pixel blit in progress)
+  - macOS 13+ (Apple Silicon arm64): **Preview** (AppKit `NSPanel` lifecycle + CLI/companion ready; native overlay rendering in progress)
 - **GGG ToS Posture**: Zero memory reading (`ReadProcessMemory`), zero DLL injection, zero client file modification, zero embedded browser/Electron/Overwolf, zero `POESESSID`, strict `1 manual keypress = 1 server action` rule, and dynamic `X-Rate-Limit-*` / `Retry-After` compliance.
 - **Disclaimer**: This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
@@ -23,11 +27,17 @@
 - **Additional Hotkeys**: `F4` (`/exit` chat helper), `F5` (Pin-to-Replace), `F6` (Weapon Set I/II), `F8` (equip evaluated item), `F11` (copy regex: `<= 50` chars Vendor/NPC, `<= 250` chars PoE 2 0.5+/1.0+ Stash & Waystones), `Alt+H` (`/hideout` chat helper).
 - **Local Companion Server**: Opt-in `--companion --serve 127.0.0.1:47820` loopback mode for SteamOS Game Mode, consoles, and GeForce NOW.
 
-## Key Repository Files
-- `README.md`: English overview, downloads, platform status matrix, screenshots, and hotkeys.
-- `README.pt-BR.md`: Brazilian Portuguese documentation.
-- `SECURITY.md`: Architecture guarantees, GGG ToS posture, SignPath Foundation code signing policy, privacy policy, and SLSA Build Level 3 / SBOM verification.
-- `CONTRIBUTING.md`: Contributor rules (`0` crates, `0%` GPU/VRAM, `0` warnings, `< 950 KB`, GGG ToS).
-- `CHANGELOG.md`: Keep a Changelog 1.1.0 release history.
-- `packaging/`: Scoop (`scoop/vaalsight.json`), WinGet (`winget/VaalSight.yaml`), Homebrew (`homebrew/vaalsight.rb`), and Linux `.desktop` entry.
-- `.github/workflows/release.yml`: Multi-OS CI tests, **SLSA Build Level 3** provenance (`actions/attest-build-provenance@v4` via reusable workflow), `SHA256SUMS.txt`, and CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`).
+## Documentation & Live Pages
+- [README (English)](https://github.com/VaalSight/VaalSight/blob/main/README.md): Overview, downloads, platform status matrix, screenshots, Scoop install, and hotkeys.
+- [README (Português - Brasil)](https://github.com/VaalSight/VaalSight/blob/main/README.pt-BR.md): Complete Brazilian Portuguese documentation.
+- [Release Notes v1.0.0](https://github.com/VaalSight/VaalSight/blob/main/docs/RELEASE_NOTES_v1.0.0.md): Curated v1.0.0 highlights, asset sizes, limitations, and verification commands.
+- [Security & Code Signing Policy](https://github.com/VaalSight/VaalSight/blob/main/SECURITY.md): GGG ToS boundaries, SignPath Foundation status, privacy policy, and SLSA L3 / SHA-256 verification.
+- [Contributing Guide](https://github.com/VaalSight/VaalSight/blob/main/CONTRIBUTING.md): 6 architectural invariants (`0` crates, `0%` GPU/VRAM, `0` warnings, `< 950 KB`, GGG ToS).
+- [Changelog](https://github.com/VaalSight/VaalSight/blob/main/CHANGELOG.md): Keep a Changelog 1.1.0 release history.
+- [Full LLM Dossier (`llms-full.txt`)](https://vaalsight.github.io/VaalSight/llms-full.txt): Single-request consolidated Markdown reference for AI assistants.
+- [Website — Overview](https://vaalsight.github.io/VaalSight/): Landing page and live proof ledger.
+- [Website — In-Game Simulator](https://vaalsight.github.io/VaalSight/ingame.html): Interactive 1:1 hotkey simulator.
+- [Website — Benchmark Comparison](https://vaalsight.github.io/VaalSight/compare.html): Linear/Log10 binary size and GPU comparison.
+- [Website — Safety & ToS](https://vaalsight.github.io/VaalSight/safety.html): Real `Cargo.toml`, ToS boundary ledger, and SLSA L3 chain.
+- [Website — Download](https://vaalsight.github.io/VaalSight/download.html): Multi-OS downloads, SHA-256/SLSA verification, and SmartScreen notes.
+- [Packaging Manifests](https://github.com/VaalSight/VaalSight/tree/main/packaging): Root Scoop bucket (`bucket/vaalsight.json`), WinGet (`packaging/winget/VaalSight.yaml`), Homebrew (`packaging/homebrew/vaalsight.rb`), and Linux `.desktop` entry.

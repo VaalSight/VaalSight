@@ -16,21 +16,21 @@
 
 # VaalSight
 
-**Pure-Rust, `0%` GPU/VRAM, open-source (`GPL-3.0-or-later`) overlay and Command Deck for Path of Exile 2 (1.0+) — `v1.0.0`.**  
-No Electron · No Chromium/WebView2 · No Overwolf · No `POESESSID` · No memory reading · `538 KB` portable Windows binary (`336 KB` Linux, strict `< 950 KB` CI cap).
+**Price-check drops, spot build upgrades, catch lethal Waystones, and track Campaign/Atlas progress in Path of Exile 2 (1.0+) — without losing a single frame.**  
+Built in pure Rust (`0` external crates, `0%` idle GPU/VRAM, `GPL-3.0-or-later`). No Electron · No Overwolf · No `POESESSID` · No memory reading · `949.5 KB` portable Windows binary (`661.3 KB` Linux, `574.3 KB` macOS arm64, strict `< 950 KB` CI cap).
 
 > *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*
 
 ## Download & Quick Start (`v1.0.0`)
 
-Download official binaries **only** from [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) (includes `SHA256SUMS.txt` and CycloneDX 1.5 SBOM):
+Download official binaries **only** from [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) (every release includes `SHA256SUMS.txt`, a CycloneDX 1.5 SBOM, and SLSA Build Level 3 provenance):
 
 | Platform | Status | Official Binary | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (x64)** | **Stable** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`538 KB`) | Portable: launch with PoE 2 in *Windowed Fullscreen*. Optional Start Menu/Desktop install with uninstaller: `VaalSight.exe --install` (`--uninstall` removes it). |
-| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`336 KB`) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or local companion in Game Mode: `--companion --serve 127.0.0.1:47820`). |
-| **macOS 13+ (Apple Silicon)** | **Preview** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) | AppKit `NSPanel` lifecycle + CLI/companion ready; CPU overlay pixel blit in progress. Run: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (or `--companion --serve 127.0.0.1:47820`). |
-| **Verification & SBOM** | — | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) | Verify SHA-256 and SLSA Build Level 3 provenance: `gh attestation verify <binary> --repo VaalSight/VaalSight`. |
+| **Windows 10 / 11 (x64)** | **Stable** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`949.5 KB`) | Portable: launch with PoE 2 in *Windowed Fullscreen*. Optional Start Menu/Desktop install with uninstaller: `VaalSight.exe --install` (`--uninstall` removes it). |
+| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`661.3 KB`) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or local companion in Game Mode: `--companion --serve 127.0.0.1:47820`). |
+| **macOS 13+ (Apple Silicon)** | **Preview** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) (`574.3 KB`) | AppKit `NSPanel` lifecycle + CLI/companion ready; native overlay rendering in progress. Run: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (or `--companion --serve 127.0.0.1:47820`). |
+| **Verification, SBOM & Data** | — | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) · [**`repoe2-data.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json) ([`.sha256`](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json.sha256)) | Verify SHA-256 and SLSA Build Level 3 provenance: `gh attestation verify <binary> --repo VaalSight/VaalSight`. |
 
 **Install via Scoop (Windows):**
 
@@ -43,13 +43,13 @@ scoop install vaalsight/vaalsight
 
 | Metric | VaalSight v1.0.0 | Typical Electron Overlays | Overwolf-Based Overlays |
 | :--- | :--- | :--- | :--- |
-| **Binary / Install Size** | **`538 KB`** Win / **`336 KB`** Linux (`< 950 KB` cap) | 120–250 MB | 300+ MB + Overwolf runtime |
+| **Binary / Install Size** | **`949.5 KB`** Win · **`661.3 KB`** Linux · **`574.3 KB`** macOS | 120–250 MB | 300+ MB + Overwolf runtime |
 | **Idle GPU / VRAM Usage** | **`0%` GPU · `0 MB` VRAM** (CPU-rendered) | Chromium GPU process (100–400 MB) | GPU hook + ad renderer |
 | **External Dependencies** | **`0` crates** (pure Rust `std`) | Hundreds of npm packages | Closed-source proprietary SDK |
 | **FreeSync / G-Sync (VRR)** | **No GPU hook** (CPU layered window) | Occasional VRR flicker | Frequent VRR / hook conflicts |
 | **Ads / Telemetry / Login** | **None** (`GPL-3.0-or-later`, no `POESESSID`) | Usually none | Ads + telemetry |
 
-**When not to use VaalSight:** If you want embedded video build guides, ad-supported plugin stores, exclusive *Fullscreen* support (Windows overlays require *Windowed Fullscreen* or *Windowed*), or a finished macOS graphical overlay today (macOS pixel blit is still in Preview), another tool may fit better.
+**When not to use VaalSight:** If you want embedded video build guides, ad-supported plugin stores, exclusive *Fullscreen* support (Windows overlays require *Windowed Fullscreen* or *Windowed*), or a finished macOS graphical overlay today (macOS native overlay rendering is still in Preview), another tool may fit better.
 
 ## Visual Preview
 
@@ -94,17 +94,18 @@ scoop install vaalsight/vaalsight
 
 ## Security, SmartScreen & GGG ToS Posture
 
-- **Built for GGG Terms of Use Compliance**: Zero memory reading, zero DLL injection, zero client file modification, zero `POESESSID` or OAuth tokens, and strict `1 manual keypress = 1 server action` behavior. (Grinding Gear Games does not officially endorse third-party tools.)
-- **Windows SmartScreen on v1.0.0**: While our free open-source signing certificate via SignPath Foundation is being finalized, Windows SmartScreen may warn on first run. Every official binary is built publicly on GitHub Actions with **SLSA Build Level 3** provenance, deterministic MSVC flags (`/Brepro`), `SHA256SUMS.txt`, and a CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`). Note that SLSA attestation verifies build origin and integrity; it does not by itself prove software is bug-free.
+- **Built for GGG Terms of Use Compliance**: Zero memory reading, zero DLL injection, zero client file modification, zero `POESESSID` or OAuth tokens, and strict `1 manual keypress = 1 server action` behavior. (Grinding Gear Games does not officially pre-approve or endorse individual third-party tools.)
+- **Windows SmartScreen on v1.0.0**: `v1.0.0` is currently unsigned while our free open-source certificate application with SignPath Foundation is pending approval, so Windows Defender SmartScreen may warn on first launch. Every official binary is built publicly on GitHub Actions with **SLSA Build Level 3** provenance, deterministic MSVC flags (`/Brepro`), `SHA256SUMS.txt`, and a CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`). SLSA attestation proves build origin and integrity; it does not by itself prove software is bug-free.
 - **Verify or Build From Source**:
   ```powershell
+  # Verify SLSA Build Level 3 provenance (GitHub CLI):
   gh attestation verify VaalSight.exe --repo VaalSight/VaalSight
-  gh attestation verify VaalSight-Linux-x64 --repo VaalSight/VaalSight
-  gh attestation verify VaalSight-macOS-arm64 --repo VaalSight/VaalSight
+  # Or verify SHA-256 directly without GitHub CLI:
+  Get-FileHash .\VaalSight.exe -Algorithm SHA256
   # Or compile offline from auditable 0-crate Rust source:
   cd vaalsight-rs && cargo build --release --locked
   ```
-- **Code Signing Policy**: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.* Full security & privacy details in [`SECURITY.md`](SECURITY.md).
+- **Code Signing Policy (Application Pending)**: *Once approved, free code signing will be provided by SignPath.io, certificate by SignPath Foundation.* Full security & privacy details in [`SECURITY.md`](SECURITY.md).
 
 ## Bugs, Ideas & Community
 

@@ -9,15 +9,15 @@
 
 ## Architectural Guarantees & GGG ToS Posture
 - **Zero external crates (`[dependencies]` empty)**: the entire Rust codebase is auditable from source (`GPL-3.0-or-later`).
-- **Zero memory reading or game client modification**: built for Grinding Gear Games Terms of Use compliance (sections 7b, 7c, 7i) — no `ReadProcessMemory`, no DLL injection, no packet capture, and no click automation (`tos_automated_clicks = 0`).
+- **Zero memory reading or game client modification**: built for Grinding Gear Games Terms of Use compliance (sections 7b, 7c, 7i) — no `ReadProcessMemory`, no DLL injection, no packet capture, and no click automation (`tos_automated_clicks = 0`). Grinding Gear Games does not officially pre-approve or endorse individual third-party tools.
 - **1 keypress = 1 action**: chat helpers (`Alt+H` `/hideout`, `F4` `/exit`) and on-demand price checks run strictly on manual player input while Path of Exile 2 (`POEWindowClass`) is focused.
 - **No `POESESSID` and no embedded browser**: the overlay never requests session cookies and embeds no Electron, Chromium, or WebView2 (`0%` idle GPU/VRAM).
 - **Local-only Companion Server by default**: `--companion --serve` defaults to loopback (`127.0.0.1:47820`) so it is not exposed to your LAN unless you explicitly bind another interface.
 - **Cryptographic Verification (RFC 8032 Ed25519 + SHA-256 + Anti-Rollback/Anti-Freeze)**: hot-updatable data packs (`data/repoe2-data.json`) and self-updater flows enforce strict canonical Ed25519 signatures, constant-time SHA-256 checks, monotonic `sequence_number` rollback protection, and mandatory non-zero signed expiry timestamps.
-- **Reproducible Builds, SBOM & SLSA Build Level 3 Provenance**: `.github/workflows/release.yml` and `.github/workflows/slsa-build-reusable.yml` build with `SOURCE_DATE_EPOCH`, `--remap-path-prefix`, `/Brepro /OPT:REF /OPT:ICF /DEBUG:NONE /EMITVOLATILEMETADATA:NO` (Windows), unified `SHA256SUMS.txt`, CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`), and `actions/attest-build-provenance@v4`. Note that SLSA provenance establishes build origin and integrity; it does not by itself guarantee software is vulnerability-free.
+- **Reproducible Builds, SBOM & SLSA Build Level 3 Provenance**: `.github/workflows/release.yml` and `.github/workflows/slsa-build-reusable.yml` build in isolated parallel runners (`windows-latest`, `ubuntu-latest`, and `macos-26-intel` cross-compiling `aarch64-apple-darwin`) with `SOURCE_DATE_EPOCH`, `--remap-path-prefix`, `/Brepro /OPT:REF /OPT:ICF /DEBUG:NONE /EMITVOLATILEMETADATA:NO` (Windows), unified `SHA256SUMS.txt`, CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`), and `actions/attest-build-provenance@v4`. Note that SLSA provenance establishes build origin and integrity; it does not by itself guarantee software is vulnerability-free.
 
 ## Code Signing Policy (SignPath Foundation & Apple Notarization)
-- **Windows Authenticode (SignPath Foundation)**: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.*
+- **Windows Authenticode (SignPath Foundation — Application Pending)**: `v1.0.0` is currently unsigned while our open-source certificate application is being reviewed. *Once approved, free code signing will be provided by SignPath.io, certificate by SignPath Foundation.*
   - **Team roles**: Maintainers / Authors, Reviewers, and Approvers are managed with MFA enforced on GitHub and SignPath; every signed release is built exclusively from public source on GitHub Actions CI with manual release approval.
   - **macOS Developer ID**: Optional `codesign` + `notarytool` pipeline is built into `.github/workflows/slsa-build-reusable.yml` and activates automatically when Apple Developer ID secrets are configured.
 - **Privacy Policy**: *This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.* Optional live economy/price lookups (GGG CDN `web.poecdn.com`, `api.poe2scout.com`, `poe.ninja`, and `/api/trade2/`) transmit only the queried item/league data with no telemetry, analytics, or account credentials, and VaalSight operates 100% offline using its local RePoE2 database when offline mode is selected.
@@ -26,9 +26,15 @@
 Download official binaries **only** from the [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) page (never from third-party mirrors or password-protected archives) and verify both `SHA256SUMS.txt` and GitHub SLSA Build Level 3 provenance before running:
 
 ```powershell
+# 1. Verify SLSA Build Level 3 provenance (GitHub CLI):
 gh attestation verify VaalSight.exe --repo VaalSight/VaalSight
 gh attestation verify VaalSight-Linux-x64 --repo VaalSight/VaalSight
 gh attestation verify VaalSight-macOS-arm64 --repo VaalSight/VaalSight
+
+# 2. Verify SHA-256 checksums without GitHub CLI (Windows PowerShell):
+Get-FileHash .\VaalSight.exe -Algorithm SHA256
+# Or on Linux / macOS:
+sha256sum -c SHA256SUMS.txt --ignore-missing
 ```
 
 ## Reporting a Vulnerability

@@ -778,3 +778,5 @@
   }
   .feedback-item:last-child { border-bottom: 0; }
 }
+
+.ruler-note { margin-top: 0.85rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); }

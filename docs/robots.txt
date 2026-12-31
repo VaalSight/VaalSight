@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://vaalsight.github.io/VaalSight/sitemap.xml
+# LLM-friendly documentation endpoints:
+# https://vaalsight.github.io/VaalSight/llms.txt
+# https://vaalsight.github.io/VaalSight/llms-full.txt

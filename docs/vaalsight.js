@@ -71,7 +71,12 @@
   const drawer = document.getElementById('nav-drawer');
   const menuBtn = document.getElementById('menu-trigger');
   if (drawer && menuBtn) {
-    menuBtn.addEventListener('click', () => drawer.showModal());
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.addEventListener('click', () => {
+      drawer.showModal();
+      menuBtn.setAttribute('aria-expanded', 'true');
+    });
+    drawer.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => drawer.close()));
   }
 
@@ -242,11 +247,14 @@
     });
   });
 
-  // 10. Auto-open <details> on #hash
+  // 10. Auto-open <details> on #hash (safe against malformed selector characters)
   function openHashDetails() {
-    if (!location.hash) return;
-    const el = document.querySelector(location.hash);
-    if (el && el.tagName === 'DETAILS') el.open = true;
+    if (!location.hash || location.hash.length < 2) return;
+    try {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = document.getElementById(id);
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    } catch (_) {}
   }
   window.addEventListener('hashchange', openHashDetails);
   openHashDetails();

@@ -20,7 +20,7 @@
   --gold-fill-hover: #ebc166;
   --gold-text: #e6b85c;
   --gold-text-hover: #f0c975;
-  --crimson: #d95757;
+  --crimson: #e26b6b;
   --ok-text: #7cd4a0;
   --focus-ring: #f5c451;
 
@@ -651,4 +651,14 @@ dialog.nav-drawer::backdrop {
   .nav-primary, .header-cta { display: none; }
   .menu-trigger { display: inline-flex; }
   .header-inner { padding: 0 18px; }
+}
+
+/* Wave 2: Render performance & clean audit printout */
+.section { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+
+@media print {
+  .site-header, .site-footer, .drawer, .lightbox, .tool-btn, .lang-toggle, .skip-link { display: none !important; }
+  body { background: #ffffff !important; color: #111111 !important; }
+  a { color: #111111 !important; text-decoration: underline !important; }
+  .section { content-visibility: visible !important; break-inside: avoid; }
 }

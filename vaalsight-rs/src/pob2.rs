@@ -382,7 +382,11 @@ fn extract_xml_attr(tag: &str, attr: &str) -> Option<String> {
 fn parse_pob2_stat_value(xml: &str, stat_name: &str) -> Option<f64> {
     let needle = format!("stat=\"{}\"", stat_name);
     let idx = xml.find(&needle)?;
-    let window = &xml[idx..(idx + 120).min(xml.len())];
+    let mut end = (idx + 120).min(xml.len());
+    while end < xml.len() && !xml.is_char_boundary(end) {
+        end += 1;
+    }
+    let window = &xml[idx..end];
     extract_xml_attr(window, "value").and_then(|v| v.parse::<f64>().ok())
 }
 
@@ -1683,5 +1687,21 @@ pub fn check_weapon_set_spirit_break(
         failing_sets,
         breaks_persistent_buffs,
         warning,
+    }
+}
+
+#[cfg(test)]
+mod utf8_boundary_tests {
+    use super::*;
+
+    #[test]
+    fn test_parse_pob2_stat_value_utf8_multibyte_boundary_safe() {
+        // Place multi-byte UTF-8 characters right across byte offset idx + 120 so naive byte slicing would panic.
+        let padding = "áéíóú".repeat(15); // 150 bytes of 2-byte UTF-8 chars
+        let xml = format!(
+            "<PlayerStat stat=\"Life\" value=\"4250\" note=\"{}\" />",
+            padding
+        );
+        assert_eq!(parse_pob2_stat_value(&xml, "Life"), Some(4250.0));
     }
 }

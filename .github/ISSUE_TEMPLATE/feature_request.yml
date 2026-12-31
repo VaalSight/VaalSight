@@ -1,43 +1,43 @@
 name: "Feature Request / Sugestão de Melhoria"
-description: "Sugira uma nova função, ajuste de UI/UX, suporte a build ou melhoria para PoE 2."
+description: "Suggest a new feature, UI/UX tweak, build preset, or PoE 2 improvement."
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Tem uma ideia para deixar o **VaalSight** ainda melhor no Path of Exile 2? Lembre-se de que mantemos **0% GPU/VRAM**, **0 crates externas** e **100% conformidade com os Termos de Uso da GGG** (sem automação/macros multi-ação e sem leitura de memória).
+        Have an idea to make **VaalSight** better for Path of Exile 2? (English or PT-BR welcome.) Keep in mind our core constraints: **0% idle GPU/VRAM**, **0 external crates**, and **strict GGG ToS compliance** (no memory reading or multi-action automation).
   - type: dropdown
     id: area
     attributes:
-      label: "Área da melhoria / Category"
+      label: "Category / Área da melhoria"
       options:
-        - "HUD / Overlay In-Game (Ctrl+C, F2, Barra de Ato/Atlas)"
+        - "In-Game HUD / Overlay (Ctrl+C, F2/Ctrl+D, Campaign/Atlas Bar)"
         - "Command Deck (F9)"
-        - "Trade 2 / Economia / Anti-Scam"
-        - "Parser de Itens / Craftabilidade / BuildPlanner"
-        - "Multi-OS (macOS / Linux / Steam Deck / Controle)"
-        - "Acessibilidade / Idioma (PT-BR / EN-US)"
+        - "Trade 2 / Economy / Anti-Scam"
+        - "Item Parser / Craft Oracle / BuildPlanner"
+        - "Multi-OS (Linux / Steam Deck / macOS / Controller)"
+        - "Accessibility / Localization (EN-US / PT-BR)"
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: "Qual problema do jogador isso resolve?"
-      description: "Explique a situação durante a gameplay em que essa melhoria faria diferença."
+      label: "What player problem does this solve? / Qual problema resolve?"
+      description: "Explain the gameplay situation where this improvement would help."
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: "Solução proposta / Proposed UX"
-      description: "Descreva como você imagina o comportamento ou visual ideal."
+      label: "Proposed UX / Solução proposta"
+      description: "Describe the ideal behavior, hotkey, or layout."
     validations:
       required: true
   - type: checkboxes
     id: tos
     attributes:
-      label: "Conformidade GGG ToS"
+      label: "GGG ToS Compliance"
       options:
-        - label: "A sugestão não envolve leitura de memória, injeção no cliente nem automação de múltiplas ações por clique."
+        - label: "This proposal does not involve memory reading, client injection, or multi-action click automation."
           required: true

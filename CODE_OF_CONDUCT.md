@@ -34,7 +34,7 @@ This Code of Conduct applies within all community spaces (GitHub Issues, Pull Re
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers via GitHub Security Advisories or private contact channels listed in `SECURITY.md`. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported directly to the repository maintainer (`@Drescch`) via the contact details on [github.com/Drescch](https://github.com/Drescch) or by using GitHub's built-in **Report content** feature on any Issue, Pull Request, or Discussion comment. Please do **not** use GitHub Security Advisories for conduct reports (Security Advisories is reserved for software security vulnerabilities per [`SECURITY.md`](SECURITY.md)). All conduct complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

@@ -12,7 +12,7 @@ You are assisting maintainers of **VaalSight**, a native pure-Rust overlay and c
    - Strictly enforce `1 manual keypress = 1 server action` (no automation, no flask/skill macros, no clipboard polling loops).
    - Respect Trade API rate-limit headers (`X-Rate-Limit-*`, `Retry-After`) and include a descriptive `User-Agent`.
    - Never ask for or store `POESESSID`.
-6. **PoE 2 In-Game Limits**: Any Waystone or Vendor search regex added to `vaalsight-rs/src/poe2.rs` MUST be `<= 50` characters.
+6. **PoE 2 In-Game Limits**: In `vaalsight-rs/src/poe2.rs`, Vendor/NPC search regexes MUST be `<= 50` characters, and PoE 2 0.5+/1.0+ Stash/Waystone search regexes MUST be `<= 250` characters (`MAX_STASH_REGEX_LEN`).
 
 ## When Reviewing PRs or Triaging Issues
 - Be concise, constructive, and specific (cite exact file paths and line numbers).

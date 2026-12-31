@@ -1,18 +1,23 @@
-# Changelog — VaalSight
+# Changelog
 
-## v1.0.0 (2026-12-30) — First Public Release
-- **Core Overlay & PoE 2 1.0.1 Engine (`0% GPU/VRAM`, `0` crates externas, `949,5 KB`)**:
-  - Renderização GDI+ AntiAlias 4 com texturas procedurais Dark Fantasy PoE 2, posicionamento sem colisão (`16:9` a `32:9`), `Alt` peek-through e zero roubo de foco (`WS_EX_NOACTIVATE`).
-  - Barra persistente de guia de zona (`F7`) no centro-inferior com modo **Campanha (Atos 1–6 + recompensas permanentes)** e modo **Atlas/Endgame (Mapas, Mortes, Waystone e Personal Best Delta ao vivo)** via `Client.txt`.
-  - Auto-detecção e hot-reload de `BuildPlanner/*.build` do PoE 2 1.0 (Windows + OneDrive, macOS e Linux/Proton), suporte completo a **2 anéis** (`ring_1` e `ring_2`) persistidos em `equipped_gear.json` e selo de craftabilidade (`⚒ CRAFT` / `🔒 CORRUPTED`) em campanha e endgame.
-  - Suporte PoE 2 1.0.1 completo: `Exceptional`, `Sanctified`, `Double Corrupted`, `Mutated`, divisão `Parry` vs `Raise Shield` e alvo real do *Omen of Whittling*.
-- **Command Deck Nativo (6 Abas) & Economia Trade2**:
-  - Dropdowns Win32 reais na aba `HOME` + ícone oficial VaalSight; abas `INÍCIO`, `TRADE 2`, `SESSÃO`, `REGEX`, `ATOS 1–6` e `SETUP` validadas em `100%–200%` DPI com contraste WCAG AAA (`9.2:1–10.0:1`) e `0 px` clipping.
-  - Trade2 ao vivo (`F2`/`Ctrl+D`) com anti-price-fixer, quick-sell, guarda anti-stale de clipboard (`GetClipboardSequenceNumber` + teto 16 KB), fallback `poe2scout` + estimador offline de raros e alerta anti-scam Divine/Exalted na Merchant Tab.
-- **Multi-OS & Companion LAN**:
-  - `backend_macos.rs`: janela nativa AppKit `NSPanel` + CoreText/CGImage CPU BGRA, `NSPasteboard` changeCount, Keychain e `curl -i` com extração de headers `X-Rate-Limit-*`/`Retry-After`.
-  - `backend_linux.rs`: overlay X11 (`libX11.so.6` via `dlopen`) + detecção Hyprland/Sway/KDE/Gamescope, sanitizador Wine 11/Proton 2694490, `libsecret` e `curl -i` com rate-limit headers.
-  - `companion.rs`: servidor LAN opt-in (`--companion --serve`) com QR Code puro em Rust e SSE (`/api/events`) para PS5, Xbox Series X|S, SteamOS Game Mode e GeForce NOW.
-- **Segurança, QA Autônomo & Distribuição**:
-  - Verificador **Ed25519 (RFC 8032)** + SHA-256 + anti-rollback/anti-freeze (`expires_unix_ts`), build reproduzível (`/Brepro`), workflow SLSA Level 3, manifests Scoop, WinGet, Homebrew Cask e Linux `.desktop`.
-  - Suíte autônoma de QA pixel/contraste/DPI/ultrawide dentro de `#[cfg(test)]` (`186+` testes passando, `--self-test` e `--visual-test` 19/19 BMPs).
+All notable changes to **VaalSight** are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-31
+
+### Added
+- **Pure-Rust Core Overlay & PoE 2 1.0.1 Engine (`0` external crates, `0%` idle GPU/VRAM, `538 KB` Windows / `336 KB` Linux)**:
+  - CPU-rasterized GDI+ AntiAlias 4 rendering on Windows (`UpdateLayeredWindow`, `WS_EX_NOACTIVATE`), collision-free tooltip placement (`16:9` to `32:9`, `100%–200%` DPI), and instant `Alt` peek-through.
+  - Persistent Campaign & Atlas bar (`F7`) driven by read-only `Client.txt` tailing (Acts 1–6 permanent rewards, resistance penalties, Atlas maps/deaths, and Personal Best map deltas).
+  - Auto-detection and hot-reload of PoE 2 1.0 `BuildPlanner/*.build` profiles, dual-ring gear persistence (`equipped_gear.json`), and PoE 2 1.0.1 mechanics (`Exceptional`, `Sanctified`, `Double Corrupted`, `Mutated`, `Parry` vs. `Raise Shield`, and *Omen of Whittling* target prediction).
+- **Native 6-Tab Command Deck (`F9`) & Trade2 Economy**:
+  - Tabs for Home, Trade 2, Session, Regex (`<= 50` chars Vendor/NPC and `<= 250` chars Stash/Waystone), Acts 1–6, and Setup with WCAG AAA contrast and Okabe–Ito colorblind mode.
+  - Live Trade2 price check (`F2` / `Ctrl+D`, pin via `Shift+F2` / `Ctrl+Alt+D`) with anti-price-fixer filtering, `X-Rate-Limit-*` / `Retry-After` governance, `poe2scout` / `poe.ninja` + offline estimator fallback, and Merchant Tab Divine/Exalted anti-scam alerts.
+- **Multi-OS Backends & Local Companion Server**:
+  - Linux / Steam Deck (`VaalSight-Linux-x64`, **Beta**): X11/Wayland CPU BGRA overlay, Hyprland/Sway/KDE/Gamescope detection, Wine/Proton `Client.txt` path support, and `libsecret` integration.
+  - macOS Apple Silicon (`VaalSight-macOS-arm64`, **Preview**): AppKit `NSPanel` window lifecycle, `NSPasteboard`, Keychain via `/usr/bin/security -i`, and `curl` rate-limit header parsing (CPU pixel blit in progress).
+  - Opt-in companion web UI (`--companion --serve 127.0.0.1:47820`) with pure-Rust QR code and SSE (`/api/events`) for SteamOS Game Mode, consoles, and GeForce NOW.
+- **Supply-Chain Security & Distribution**:
+  - RFC 8032 canonical Ed25519 + constant-time SHA-256 + anti-rollback/anti-freeze (`expires > 0`) verification for signed updates and data packs.
+  - Deterministic MSVC builds (`/Brepro /OPT:REF /OPT:ICF /DEBUG:NONE /EMITVOLATILEMETADATA:NO`), **SLSA Build Level 3** provenance via reusable workflows, unified `SHA256SUMS.txt`, CycloneDX 1.5 SBOM, and Scoop/WinGet/Homebrew/Linux `.desktop` manifests.

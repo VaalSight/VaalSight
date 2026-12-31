@@ -1,24 +1,26 @@
-# Contribuindo com o VaalSight / Contributing
+# Contributing to VaalSight
 
-Obrigado pelo interesse em contribuir com o **VaalSight**!
+Thanks for contributing to **VaalSight**! Issues and Pull Requests are welcome in **English** or **Portuguese (PT-BR)**.
 
-## Regras Invioláveis de Arquitetura
-Todo Pull Request deve preservar estes 5 pilares:
-1. **Zero crates externas**: `[dependencies]` em `vaalsight-rs/Cargo.toml` deve permanecer vazio.
-2. **0% GPU/VRAM**: renderização estritamente em CPU (`UpdateLayeredWindow` + GDI+ no Windows, `NSPanel`/CPU BGRA no macOS, X11/Wayland CPU BGRA no Linux) — sem Electron, Chromium ou WebView2.
-3. **100% conformidade com os Termos de Uso da GGG**:
-   - Zero leitura/escrita de memória (`ReadProcessMemory`, `WriteProcessMemory`), zero injeção de DLL, zero hooks globais de automação.
-   - Regra estrita **1 tecla manual = 1 ação no servidor** com `POEWindowClass` em foco.
-   - Respeito obrigatório aos cabeçalhos `X-Rate-Limit-*` e `Retry-After`.
-4. **Binário Windows `< 950 KB` (`< 972.800` bytes)** e **`0` warnings** com `RUSTFLAGS="-D warnings"`.
-5. **Testes autônomos passando**: `cargo test --locked` + `--self-test` + `--visual-test`.
+## Core Architectural Rules
+Every Pull Request must preserve these 6 invariants:
+1. **Zero external crates**: `[dependencies]` in `vaalsight-rs/Cargo.toml` must remain empty.
+2. **0% idle GPU/VRAM**: all overlay rendering stays on CPU (`UpdateLayeredWindow` + GDI+ on Windows, X11/Wayland CPU BGRA on Linux, AppKit `NSPanel` on macOS) — no Electron, Chromium, or WebView2.
+3. **GGG Terms of Use compliance**:
+   - No memory reading/writing (`ReadProcessMemory`, `WriteProcessMemory`), no DLL injection, and no global automation hooks.
+   - Strict **1 manual keypress = 1 server action** while `POEWindowClass` is focused.
+   - Respect `X-Rate-Limit-*` and `Retry-After` headers on all economy/trade requests.
+4. **Binary size & zero warnings**: release binary must stay **`< 950 KB`** (`< 972,800` bytes) with **`0` warnings** under `RUSTFLAGS="-D warnings"`.
+5. **PoE 2 regex limits**: Vendor/NPC regex presets in `vaalsight-rs/src/poe2.rs` must stay `<= 50` characters; PoE 2 0.5+/1.0+ Stash & Waystone regex presets must stay `<= 250` characters (`MAX_STASH_REGEX_LEN`).
+6. **Passing tests**: `cargo test --locked`, `--self-test`, and `--companion` smoke checks must pass.
 
-## Como validar localmente
+## Local Validation
 ```bash
 cd vaalsight-rs
 RUSTFLAGS="-D warnings" cargo test --locked
-RUSTFLAGS="-D warnings -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/PDBALTPATH:VaalSight.pdb" cargo build --release --locked
+# Windows deterministic release build:
+RUSTFLAGS="-D warnings -Clink-arg=/Brepro -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF -Clink-arg=/DEBUG:NONE -Clink-arg=/EMITVOLATILEMETADATA:NO" cargo build --release --locked
 ```
 
-## Licença
-Ao enviar um Pull Request, você concorda que sua contribuição será licenciada sob **GNU GPL-3.0-or-later**.
+## License
+By submitting a Pull Request, you agree that your contribution is licensed under **GNU GPL-3.0-or-later**.

@@ -1,61 +1,61 @@
 name: "Bug Report / Reportar Bug"
-description: "Reporte um bug no overlay, Command Deck, captura de item, Client.txt ou suporte multi-OS."
+description: "Report a bug in the overlay, Command Deck, item parser, Client.txt, or multi-OS support."
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por ajudar a melhorar o **VaalSight**! Preencha os campos abaixo para reproduzirmos o problema rapidamente.
+        Thanks for helping improve **VaalSight**! Fill in the fields below so we can reproduce the issue quickly (English or PT-BR welcome).
   - type: dropdown
     id: os
     attributes:
-      label: "Sistema Operacional / OS"
+      label: "Operating System / Sistema Operacional"
       options:
         - "Windows 11 (x64)"
         - "Windows 10 (x64)"
-        - "macOS 13+ (Apple Silicon / Metal)"
         - "Linux (Wayland / Hyprland / Sway / KDE)"
         - "Linux (X11)"
         - "Steam Deck / SteamOS (Proton 2694490)"
-        - "Companion LAN (PS5 / Xbox / GeForce NOW)"
+        - "macOS 13+ (Apple Silicon — Preview)"
+        - "Companion Mode (127.0.0.1:47820 / LAN / Console / GeForce NOW)"
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: "Versão do VaalSight e do PoE 2"
-      placeholder: "Ex: VaalSight v1.0.0 · PoE 2 1.0.1 · Steam · 2560x1440 125% DPI"
+      label: "VaalSight & PoE 2 Version / Versão"
+      placeholder: "e.g. VaalSight v1.0.0 · PoE 2 1.0.1 · Steam · 2560x1440 125% DPI"
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: "O que aconteceu? / What happened?"
-      description: "Descreva o comportamento observado e o que você esperava que acontecesse."
+      label: "What happened? / O que aconteceu?"
+      description: "Describe the observed behavior and what you expected instead."
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: "Passos para reproduzir / Steps to reproduce"
+      label: "Steps to reproduce / Passos para reproduzir"
       placeholder: |
-        1. Passe o mouse sobre o item no PoE 2
-        2. Aperte Ctrl+C / F2 / F9
-        3. Observe o erro...
+        1. Hover an item in PoE 2
+        2. Press Ctrl+C / F2 / Ctrl+D / F9
+        3. Observe the issue...
     validations:
       required: true
   - type: textarea
     id: item_text
     attributes:
-      label: "Texto do item (Ctrl+C) ou trecho de log (opcional)"
-      description: "Se for bug de parser/preço/craftabilidade, cole o texto copiado do item (sem dados pessoais)."
+      label: "Copied item text (Ctrl+C) or log snippet (optional)"
+      description: "For parser, price-check, or craftability bugs, paste the raw copied item text (no personal data)."
       render: text
   - type: checkboxes
     id: checks
     attributes:
-      label: "Verificações rápidas"
+      label: "Quick checks / Verificações rápidas"
       options:
-        - label: "Confirmo que o Path of Exile 2 está em Modo Janela sem Bordas (Windowed Fullscreen)."
-        - label: "Não incluí tokens, POESESSID ou credenciais privadas neste relato."
+        - label: "I confirmed Path of Exile 2 is running in Windowed Fullscreen or Windowed mode."
+        - label: "I did not include tokens, POESESSID, or private credentials in this report."
           required: true

@@ -2,6 +2,8 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In-Game Simulator — VaalSight v1.0.0</title>
 <meta name="description" content="Interactive simulator with real hotkeys (Ctrl+C, Ctrl+D/F2, F9, and F7) for VaalSight's 4 Path of Exile 2 overlay modes: Craft, Waystone Brick, Trade 2, and Atlas.">
@@ -57,7 +59,7 @@
   ]
 }
 </script>
-<link rel="icon" href="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png">
+<link rel="icon" type="image/svg+xml" href="assets/vaalsight-mark.svg">
 <link rel="expect" href="#main-hero" blocking="render">
 <script>
 (function(){try{var p=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('vs-lang'),n=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en',l=(p==='pt'||p==='en')?p:(s==='pt'||s==='en'?s:n);if(p==='pt'||p==='en')localStorage.setItem('vs-lang',l);document.documentElement.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';}catch(e){document.documentElement.dataset.lang='pt';}})();
@@ -81,7 +83,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html" data-prerender aria-label="VaalSight — Home">
-      <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png" width="24" height="24" alt="" decoding="async">
+      <img src="assets/vaalsight-mark.svg" width="24" height="24" alt="" decoding="async">
       <span>VAALSIGHT</span>
     </a>
 
@@ -258,30 +260,32 @@
 </section>
 
 
-<section class="card-block" aria-label="Referência completa de atalhos" style="margin-top:2rem;">
-  <details class="verify-details">
-    <summary class="verify-summary">
-      <span data-l="pt">Ver referência completa de atalhos (13 atalhos + controle)</span>
-      <span data-l="en">View full hotkey reference (13 hotkeys + controller)</span>
+<div class="verify-wrap" style="margin-top:2rem;">
+  <details id="hotkeys" class="disclosure">
+    <summary>
+      <span><span data-l="pt">Referência completa de atalhos (13 atalhos + controle)</span><span data-l="en">Full hotkey reference (13 hotkeys + controller)</span></span>
+      <span class="chev" aria-hidden="true">›</span>
     </summary>
-    <div class="key-ledger" style="margin-top:1rem;">
-      <div class="key-row"><span><span data-l="pt">Avaliar item (cópia de texto do PoE 2)</span><span data-l="en">Evaluate hovered item (PoE 2 clipboard copy)</span></span><span><kbd>Ctrl</kbd>+<kbd>C</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Checagem de preço no Trade 2</span><span data-l="en">Trade 2 live price check</span></span><span><kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Abrir busca avançada no Trade 2 (navegador)</span><span data-l="en">Open advanced Trade 2 search in browser</span></span><span><kbd>Shift</kbd>+<kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Transparência temporária (segurar)</span><span data-l="en">Temporary peek-through (hold)</span></span><span><kbd>Alt</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Sair rápido para tela de personagem (/exit)</span><span data-l="en">Quick logout to character select (/exit)</span></span><span><kbd>F4</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Ir para o Hideout (/hideout)</span><span data-l="en">Travel to Hideout (/hideout)</span></span><span><kbd>F5</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Responder último sussurro / troca</span><span data-l="en">Reply to last whisper / trade</span></span><span><kbd>F6</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Alternar HUD e barra de zona</span><span data-l="en">Toggle HUD &amp; zone bar</span></span><span><kbd>F7</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Checar Waystone / mapa selecionado</span><span data-l="en">Inspect hovered Waystone / map</span></span><span><kbd>F8</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Abrir Command Deck (filtros, regex, atlas)</span><span data-l="en">Open Command Deck (filters, regex, Atlas)</span></span><span><kbd>F9</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Alternar checklist de campanha / Atlas</span><span data-l="en">Toggle campaign / Atlas checklist</span></span><span><kbd>F10</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Alternar painel de builds / notas</span><span data-l="en">Toggle build notes / cheatsheet</span></span><span><kbd>F11</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Ocultar ou restaurar todos os overlays</span><span data-l="en">Hide or restore all overlays</span></span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></div>
-      <div class="key-row"><span><span data-l="pt">Atalho de controle (Gamepad)</span><span data-l="en">Gamepad combo</span></span><span><kbd>LB</kbd>+<kbd>RB</kbd> / <kbd>LB</kbd>+<kbd>Y</kbd></span></div>
+    <div class="disclosure-body">
+      <div class="key-ledger">
+        <div class="key-row"><span><span data-l="pt">Avaliar item sob o cursor (cópia passiva do clipboard)</span><span data-l="en">Analyze hovered item (passive clipboard listener)</span></span><span><kbd>Ctrl</kbd>+<kbd>C</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Price check ao vivo no Trade 2</span><span data-l="en">Live Trade 2 price check at cursor</span></span><span><kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Fixar (pin) o card de preço ao vivo na tela</span><span data-l="en">Pin the live price card on screen</span></span><span><kbd>Shift</kbd>+<kbd>F2</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Transparência temporária (segurar)</span><span data-l="en">Temporary peek-through (hold)</span></span><span><kbd>Alt</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Enviar /exit no chat quando PoE 2 estiver em foco (1 tecla = 1 ação)</span><span data-l="en">Send /exit chat helper when PoE 2 is focused (1 key = 1 action)</span></span><span><kbd>F4</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Pin-to-Replace: fixar item atual para comparar com o próximo Ctrl+C</span><span data-l="en">Pin-to-Replace: pin last evaluated item to compare against next Ctrl+C</span></span><span><kbd>F5</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Alternar Weapon Set I ↔ Weapon Set II</span><span data-l="en">Switch Weapon Set I ↔ Weapon Set II</span></span><span><kbd>F6</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Alternar HUD e barra persistente de Campanha / Atlas</span><span data-l="en">Toggle HUD &amp; persistent Campaign / Atlas bar</span></span><span><kbd>F7</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Equipar último item avaliado (salva em equipped_gear.json, 2 anéis)</span><span data-l="en">Equip last evaluated item (saved to equipped_gear.json, 2-ring aware)</span></span><span><kbd>F8</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Abrir ou focar o Command Deck nativo (6 abas)</span><span data-l="en">Open or focus native Command Deck (6 tabs)</span></span><span><kbd>F9</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Trocar idioma ao vivo (EN-US ↔ PT-BR)</span><span data-l="en">Live language switch (EN-US ↔ PT-BR)</span></span><span><kbd>F10</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Copiar regex ativa (≤50 chars Vendor/NPC; ≤250 chars Stash &amp; Waystones)</span><span data-l="en">Copy active regex preset (≤50 chars Vendor/NPC; ≤250 chars Stash &amp; Waystones)</span></span><span><kbd>F11</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Enviar /hideout no chat quando PoE 2 estiver em foco (1 tecla = 1 ação)</span><span data-l="en">Send /hideout chat helper when PoE 2 is focused (1 key = 1 action)</span></span><span><kbd>Alt</kbd>+<kbd>H</kbd></span></div>
+        <div class="key-row"><span><span data-l="pt">Controle (XInput): abrir HUD Radial / executar Price Check</span><span data-l="en">Controller (XInput): open Radial HUD / run Price Check</span></span><span><kbd>LB</kbd>+<kbd>RB</kbd> / <kbd>LB</kbd>+<kbd>Y</kbd></span></div>
+      </div>
     </div>
   </details>
-</section>
+</div>
 
 <div class="page-next">
   <div>

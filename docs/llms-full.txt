@@ -54,7 +54,7 @@
 
 <p align="center">
   <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.1" /></a>
-  <a href="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml"><img src="assets/badges/ci.svg" alt="Multi-OS CI" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml"><img src="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml/badge.svg" alt="Multi-OS CI" /></a>
   <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/size.svg" alt="Binary under 950 KB" /></a>
   <a href="vaalsight-rs/Cargo.toml"><img src="assets/badges/crates.svg" alt="0 External Crates" /></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="GPL-3.0-or-later" /></a>
@@ -263,3 +263,10 @@ Please report **security vulnerabilities** privately via [**GitHub Security Advi
 
 ## Legal Notice
 *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*
+
+## Defense-in-Depth Hardening (v1.0.x Security Baseline)
+- **Fail-Closed Hot-Data Verification (`hot_data.rs`)**: whenever a detached `.sig.json` exists alongside `repoe2-data.json`, VaalSight enforces RFC 8032 Ed25519 verification with real wall-clock (`SystemTime::now()`) anti-freeze expiration and refuses to fall back to SHA-256-only if `VAALSIGHT_ED25519_PUBKEY` is unset.
+- **Constant-Time Ed25519 Verification (`crypto_ed25519.rs`)**: strict canonical scalar bounds (`s < L`), small-order torsion rejection, and constant-time 32-byte point equality (`ct_eq_32`).
+- **Companion Server Isolation (`companion.rs`)**: loopback-only by default (`127.0.0.1:47820`), `Host` validation against DNS rebinding, `Origin`/`Sec-Fetch-Site` CSRF rejection on `POST`, bounded 64 KB `Content-Length` reads, 16-worker concurrency cap (anti-Slowloris), `Content-Security-Policy`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and newline-stripped SSE event framing.
+- **Windows Native Safety (`xinput.rs`, `installer.rs`, `updater.rs`, `winhttp.rs`)**: `LoadLibraryExW(..., LOAD_LIBRARY_SEARCH_SYSTEM32)` blocks DLL hijacking; `--uninstall` uses PowerShell `-LiteralPath` via environment variable with zero `cmd.exe` shell interpolation; self-update rejects shared CDN hosts and stages atomically via `OpenOptions::create_new(true)`; HTTP headers reject CRLF/NUL injection and cap responses at 1 MiB.
+- **CI/CD Supply Chain (`.github/workflows/`, `.github/dependabot.yml`)**: 100% of third-party GitHub Actions pinned to immutable 40-character commit SHAs, explicit `timeout-minutes` on every job, post-signing SLSA Build Level 3 provenance attestation on `VaalSight.exe` + `SHA256SUMS.txt`, and weekly Dependabot SHA refresh PRs.

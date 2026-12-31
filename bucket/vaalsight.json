@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "description": "Pure-Rust, zero-dependency overlay and Command Deck for Path of Exile 2 (0% idle GPU/VRAM).",
+  "homepage": "https://github.com/VaalSight/VaalSight",
+  "license": "GPL-3.0-or-later",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe",
+      "hash": "3ce2955757afc0aafd74695820f659e1b346e0a87cb04456e90ebbc461f6368e"
+    }
+  },
+  "bin": "VaalSight.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/VaalSight/VaalSight/releases/download/v$version/VaalSight.exe",
+        "hash": {
+          "url": "https://github.com/VaalSight/VaalSight/releases/download/v$version/SHA256SUMS.txt"
+        }
+      }
+    }
+  }
+}

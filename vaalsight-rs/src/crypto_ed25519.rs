@@ -391,13 +391,22 @@ fn scalar_lt_l(s: &[u8; 32]) -> bool {
     false
 }
 
+#[inline]
+fn ct_eq_32(a: &[u8; 32], b: &[u8; 32]) -> bool {
+    let mut diff = 0u8;
+    for i in 0..32 {
+        diff |= a[i] ^ b[i];
+    }
+    diff == 0
+}
+
 fn is_small_order(p: &Point) -> bool {
     let p2 = point_add(p, p);
     let p4 = point_add(&p2, &p2);
     let p8 = point_add(&p4, &p4);
     let mut id = [0u8; 32];
     id[0] = 1;
-    point_pack(&p8) == id
+    ct_eq_32(&point_pack(&p8), &id)
 }
 
 pub fn verify_ed25519(pubkey: &[u8; 32], msg: &[u8], sig: &[u8; 64]) -> bool {
@@ -428,7 +437,7 @@ pub fn verify_ed25519(pubkey: &[u8; 32], msg: &[u8], sig: &[u8; 64]) -> bool {
     let sb = point_scalarmult(&point_base(), &s_bytes);
     let h_neg_a = point_scalarmult(&neg_a, &h_scalar);
     let r_check = point_pack(&point_add(&sb, &h_neg_a));
-    r_check == r_bytes
+    ct_eq_32(&r_check, &r_bytes)
 }
 
 pub fn decode_hex(hex: &str) -> Option<Vec<u8>> {

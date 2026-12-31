@@ -420,7 +420,8 @@ pub fn discover_hot_pack_paths() -> Vec<(PathBuf, PathBuf)> {
 }
 
 /// Lazily loads and caches the verified external hot-data pack (if present and valid).
-/// If a detached `.sig.json` + `VAALSIGHT_ED25519_PUBKEY` is configured, Ed25519 + anti-rollback is enforced.
+/// If a detached `.sig.json` exists, verification fails closed: `VAALSIGHT_ED25519_PUBKEY`
+/// MUST be configured and Ed25519 + anti-rollback + signed expiration MUST pass.
 pub fn active_hot_pack() -> Option<&'static HotDataPack> {
     ACTIVE_HOT_PACK
         .get_or_init(|| {
@@ -433,18 +434,31 @@ pub fn active_hot_pack() -> Option<&'static HotDataPack> {
                     arr.copy_from_slice(&v);
                     arr
                 });
+            let now_unix_ts = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
             for (jp, sp) in discover_hot_pack_paths() {
                 if jp.exists() && sp.exists() {
                     let sig_path = PathBuf::from(format!("{}.sig.json", jp.display()));
                     if sig_path.exists() {
-                        if let Some(pk) = env_pk {
-                            let bytes = std::fs::read(&jp).ok()?;
-                            let sig_txt = std::fs::read_to_string(&sig_path).ok()?;
-                            if let Ok(pack) = HotDataPack::verify_detached_sig_json(&bytes, &sig_txt, &pk, 1) {
-                                return Some(pack);
-                            }
+                        // Fail closed when a detached signature file is present: never fall back to SHA-256-only.
+                        let Some(pk) = env_pk else {
                             continue;
+                        };
+                        let (Ok(bytes), Ok(sig_txt)) = (std::fs::read(&jp), std::fs::read_to_string(&sig_path)) else {
+                            continue;
+                        };
+                        if let Ok(pack) = HotDataPack::verify_detached_sig_json_with_expiry(
+                            &bytes,
+                            &sig_txt,
+                            &pk,
+                            1,
+                            now_unix_ts,
+                        ) {
+                            return Some(pack);
                         }
+                        continue;
                     }
                     if let Ok(pack) = HotDataPack::load_verified(&jp, &sp) {
                         return Some(pack);

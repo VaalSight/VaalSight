@@ -15,6 +15,7 @@ mod hot_data;
 mod hud;
 #[cfg(not(target_os = "windows"))]
 mod hud {
+    #[allow(dead_code)]
     pub fn detect_salvage_or_reforge_tag(item: &crate::item_engine::ParsedItem) -> Option<&'static str> {
         let cls = item.item_class.to_ascii_lowercase();
         if cls.contains("waystone") || cls.contains("rune") || cls.contains("soul core") {

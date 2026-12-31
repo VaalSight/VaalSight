@@ -198,7 +198,15 @@ pub fn linux_https_request(
     body: Option<&str>,
 ) -> Result<crate::winhttp::HttpResponse, String> {
     use std::process::Command;
-    if host.is_empty() || host.starts_with('-') || host.chars().any(|c| c.is_control() || c.is_whitespace()) || path.chars().any(|c| c.is_control() || c.is_whitespace()) {
+    if !matches!(method, "GET" | "POST" | "HEAD") {
+        return Err("Unsupported HTTP method".into());
+    }
+    if host.is_empty()
+        || host.starts_with('-')
+        || !path.starts_with('/')
+        || host.chars().any(|c| c.is_control() || c.is_whitespace() || c == '/')
+        || path.chars().any(|c| c.is_control() || c.is_whitespace())
+    {
         return Err("Invalid host or path characters".into());
     }
     let url = format!("https://{}{}", host, path);
@@ -206,6 +214,10 @@ pub fn linux_https_request(
     cmd.args([
         "-sS",
         "-i",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
         "--tlsv1.3",
         "--max-time",
         "8",

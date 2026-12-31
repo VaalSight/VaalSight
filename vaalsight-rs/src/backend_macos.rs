@@ -143,6 +143,10 @@ pub fn macos_https_request(
     cmd.args([
         "-sS",
         "-i",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
         "--tlsv1.3",
         "--max-time",
         "8",

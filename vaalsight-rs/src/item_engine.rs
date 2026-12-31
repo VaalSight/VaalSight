@@ -10,6 +10,19 @@ use crate::poe2;
 use std::collections::HashMap;
 use std::time::Instant;
 
+/// Onda 3 (#6): Detects Salvage Bench (sockets/quality) or Reforging Bench 3-to-1 candidates
+/// so players never vendor Artificer/Quality scraps or stackable Waystones/Runes by accident.
+pub fn detect_salvage_or_reforge_tag(item: &ParsedItem) -> Option<&'static str> {
+    let cls = item.item_class.to_ascii_lowercase();
+    if cls.contains("waystone") || cls.contains("rune") || cls.contains("soul core") {
+        return Some("[REFORGE 3:1]");
+    }
+    if item.rune_sockets > 0 || item.quality >= 5 {
+        return Some("[SALVAGE]");
+    }
+    None
+}
+
 #[derive(Debug, Clone)]
 pub struct ParsedItem {
     pub name: String,
@@ -377,7 +390,7 @@ impl ItemDecision {
             format!("{}{}", pob_tag, self.reason)
         };
 
-        let bench_tag = crate::hud::detect_salvage_or_reforge_tag(&self.item);
+        let bench_tag = detect_salvage_or_reforge_tag(&self.item);
         let craft_seal = craftability_badge(&self.item, self.affix_breakdown.as_ref(), lang == "en");
         let l3_raw = match stage {
             ProgressionStage::EarlyCampaign => {

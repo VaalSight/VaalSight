@@ -285,6 +285,7 @@ pub fn run_uninstall() {
 
 /// Returns true if a filename inside the install directory is user data that must be
 /// preserved during clean reinstalls or legacy cleanup.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 pub fn is_preserved_user_file(file_name: &str) -> bool {
     let low = file_name.trim().to_ascii_lowercase();
     low == "config.json" || low == "merchant_history.jsonl"

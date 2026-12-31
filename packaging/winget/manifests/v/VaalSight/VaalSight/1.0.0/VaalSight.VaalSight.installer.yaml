@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+
+PackageIdentifier: VaalSight.VaalSight
+PackageVersion: 1.0.0
+InstallerType: portable
+Commands:
+  - vaalsight
+ReleaseDate: 2026-12-31
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/VaalSight/VaalSight/releases/download/v1.0.0/VaalSight.exe
+    InstallerSha256: 3CE2955757AFC0AAFD74695820F659E1B346E0A87CB04456E90EBBC461F6368E
+ManifestType: installer
+ManifestVersion: 1.9.0

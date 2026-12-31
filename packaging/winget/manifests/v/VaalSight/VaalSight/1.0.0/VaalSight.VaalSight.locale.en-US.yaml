@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+
+PackageIdentifier: VaalSight.VaalSight
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: VaalSight
+PublisherUrl: https://github.com/VaalSight
+PublisherSupportUrl: https://github.com/VaalSight/VaalSight/issues
+PackageName: VaalSight
+PackageUrl: https://vaalsight.github.io/VaalSight/
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/VaalSight/VaalSight/blob/main/LICENSE
+ShortDescription: Pure-Rust, zero-dependency overlay and Command Deck for Path of Exile 2 (0% idle GPU/VRAM).
+Description: Lightweight pure-Rust native overlay and Command Deck for Path of Exile 2 with item evaluation, live Trade 2 price checks, Waystone brick warnings, and read-only Client.txt campaign/Atlas tracking. Strict 1 key = 1 action, zero Chromium/Electron/Overwolf, and zero memory reading.
+Tags:
+  - path-of-exile-2
+  - poe2
+  - overlay
+  - gaming
+  - rust
+ReleaseNotesUrl: https://github.com/VaalSight/VaalSight/releases/tag/v1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

@@ -1,10 +1,10 @@
 cask "vaalsight" do
   version "1.0.0"
-  sha256 :no_check # Replace with VaalSight-macOS-arm64 SHA-256 after first tagged GitHub Release
+  sha256 "e89fb8ec3b899d5a8360b81043206477c38b6d764a0311af4ba100183095e17e"
 
   url "https://github.com/VaalSight/VaalSight/releases/download/v#{version}/VaalSight-macOS-arm64"
   name "VaalSight"
-  desc "Native zero-dependency Rust overlay for Path of Exile 2 (0% GPU/VRAM, 100% GGG ToS)"
+  desc "Pure-Rust, zero-dependency overlay for Path of Exile 2 (0% idle GPU/VRAM)"
   homepage "https://github.com/VaalSight/VaalSight"
 
   depends_on macos: ">= :ventura"

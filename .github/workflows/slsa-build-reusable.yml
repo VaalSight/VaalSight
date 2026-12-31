@@ -68,7 +68,11 @@ jobs:
         shell: bash
         run: |
           cp "${{ inputs.binary_path }}" "${{ inputs.artifact_name }}"
-          sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          else
+            shasum -a 256 "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          fi
       - name: Optional macOS Developer ID codesign & notarization
         if: inputs.os == 'macos-latest'
         shell: bash
@@ -95,7 +99,11 @@ jobs:
           zip -q "${{ inputs.artifact_name }}.zip" "${{ inputs.artifact_name }}"
           xcrun notarytool submit "${{ inputs.artifact_name }}.zip" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
           rm -f "${{ inputs.artifact_name }}.zip" "$RUNNER_TEMP/cert.p12"
-          sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          else
+            shasum -a 256 "${{ inputs.artifact_name }}" > "${{ inputs.artifact_name }}.sha256"
+          fi
       - name: Generate isolated SLSA Build Level 3 provenance attestation
         uses: actions/attest-build-provenance@v4
         with:

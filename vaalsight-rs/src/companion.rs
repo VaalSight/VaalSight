@@ -44,8 +44,12 @@ pub fn publish_companion_event(event_type: &str, data_json: &str) -> u64 {
 }
 
 pub fn format_sse_event(id: u64, event_type: &str, data_json: &str) -> String {
+    let clean_ev: String = event_type
+        .chars()
+        .filter(|&c| c != '\n' && c != '\r' && c != '\0')
+        .collect();
     let clean = data_json.replace('\n', " ").replace('\r', "");
-    format!("id: {}\nevent: {}\ndata: {}\n\n", id, event_type, clean)
+    format!("id: {}\nevent: {}\ndata: {}\n\n", id, clean_ev, clean)
 }
 
 // ── Pure-Rust QR Code Encoder (Version 3-L, 29x29, up to 53 UTF-8 bytes) ──
@@ -380,6 +384,11 @@ pub fn route_companion_http(
             "text/html; charset=utf-8",
             build_companion_mobile_html(league, version),
         ),
+        ("GET", "/api/health") => (
+            "200 OK",
+            "application/json; charset=utf-8",
+            r#"{"ok":true,"app":"VaalSight","read_only":true}"#.to_string(),
+        ),
         ("GET", "/api/status") => (
             "200 OK",
             "application/json; charset=utf-8",
@@ -511,21 +520,166 @@ fn serve_sse_stream(mut stream: TcpStream, status_json: String, _guard: SseSlotG
     }
 }
 
+const MAX_COMPANION_HEADER_BYTES: usize = 8 * 1024;
+const MAX_COMPANION_BODY_BYTES: usize = 64 * 1024;
+const MAX_HTTP_WORKERS: usize = 16;
+static ACTIVE_HTTP_WORKERS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+struct HttpWorkerGuard;
+impl Drop for HttpWorkerGuard {
+    fn drop(&mut self) {
+        ACTIVE_HTTP_WORKERS.fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+    }
+}
+
+fn try_acquire_http_worker() -> Option<HttpWorkerGuard> {
+    let prev = ACTIVE_HTTP_WORKERS.fetch_add(1, std::sync::atomic::Ordering::AcqRel);
+    if prev >= MAX_HTTP_WORKERS {
+        ACTIVE_HTTP_WORKERS.fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+        None
+    } else {
+        Some(HttpWorkerGuard)
+    }
+}
+
+/// Validates HTTP `Host` header against loopback or RFC1918 private LAN addresses to prevent DNS rebinding.
+fn is_allowed_host_header(host: &str) -> bool {
+    let h = host.trim().to_ascii_lowercase();
+    if h.is_empty() {
+        return false;
+    }
+    let bare = if let Some(rest) = h.strip_prefix('[') {
+        match rest.split_once(']') {
+            Some((v6, _)) => v6,
+            None => return false,
+        }
+    } else {
+        h.split(':').next().unwrap_or("")
+    };
+    if bare == "localhost" || bare == "127.0.0.1" || bare == "::1" {
+        return true;
+    }
+    let octets: Vec<u8> = bare.split('.').filter_map(|p| p.parse::<u8>().ok()).collect();
+    if octets.len() == 4 {
+        return octets[0] == 10
+            || (octets[0] == 192 && octets[1] == 168)
+            || (octets[0] == 172 && (16..=31).contains(&octets[1]));
+    }
+    false
+}
+
+/// Validates `Origin` and `Sec-Fetch-Site` on state-mutating POST requests to block cross-site CSRF.
+fn is_allowed_post_origin(origin: Option<&str>, sec_fetch_site: Option<&str>) -> bool {
+    if let Some(site) = sec_fetch_site {
+        if site.trim().eq_ignore_ascii_case("cross-site") {
+            return false;
+        }
+    }
+    if let Some(orig) = origin {
+        let trimmed = orig.trim();
+        let after_scheme = trimmed
+            .strip_prefix("http://")
+            .or_else(|| trimmed.strip_prefix("https://"))
+            .unwrap_or("");
+        let host_port = after_scheme.split('/').next().unwrap_or("");
+        return is_allowed_host_header(host_port);
+    }
+    true
+}
+
+fn read_http_request(stream: &mut TcpStream) -> Result<String, &'static str> {
+    let mut raw: Vec<u8> = Vec::with_capacity(4096);
+    let mut chunk = [0u8; 4096];
+    let mut header_end: Option<usize> = None;
+    let mut content_len: usize = 0;
+
+    loop {
+        match stream.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(n) => {
+                raw.extend_from_slice(&chunk[..n]);
+                if header_end.is_none() {
+                    if let Some(pos) = raw.windows(4).position(|w| w == b"\r\n\r\n") {
+                        let hend = pos + 4;
+                        header_end = Some(hend);
+                        let hdr_str = String::from_utf8_lossy(&raw[..hend]);
+                        for line in hdr_str.lines().skip(1) {
+                            if let Some((k, v)) = line.split_once(':') {
+                                if k.trim().eq_ignore_ascii_case("content-length") {
+                                    content_len = v.trim().parse::<usize>().unwrap_or(0);
+                                }
+                            }
+                        }
+                        if content_len > MAX_COMPANION_BODY_BYTES {
+                            return Err("413 Payload Too Large");
+                        }
+                    } else if raw.len() > MAX_COMPANION_HEADER_BYTES {
+                        return Err("431 Request Header Fields Too Large");
+                    }
+                }
+                if let Some(hend) = header_end {
+                    if raw.len() >= hend + content_len {
+                        raw.truncate(hend + content_len);
+                        break;
+                    }
+                }
+            }
+            Err(_) => break,
+        }
+    }
+    if raw.is_empty() {
+        return Err("400 Bad Request");
+    }
+    Ok(String::from_utf8_lossy(&raw).into_owned())
+}
+
 fn handle_stream(mut stream: TcpStream, bind_url: &str, league: &str, version: &str, os_label: &str, div_in_ex: f64) {
     let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(3)));
     let _ = stream.set_write_timeout(Some(std::time::Duration::from_secs(3)));
-    let mut buf = [0u8; 16384];
-    let n = match stream.read(&mut buf) {
-        Ok(n) if n > 0 => n,
-        _ => return,
+    let req = match read_http_request(&mut stream) {
+        Ok(r) => r,
+        Err(status) => {
+            let resp = format!("HTTP/1.1 {}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n", status);
+            let _ = stream.write_all(resp.as_bytes());
+            return;
+        }
     };
-    let req = String::from_utf8_lossy(&buf[..n]);
-    let mut lines = req.lines();
+    let (head, body) = req.split_once("\r\n\r\n").unwrap_or((req.as_str(), ""));
+    let mut lines = head.lines();
     let first = lines.next().unwrap_or("GET / HTTP/1.1");
     let mut parts = first.split_whitespace();
     let method = parts.next().unwrap_or("GET");
     let path = parts.next().unwrap_or("/").split('?').next().unwrap_or("/");
-    let body = req.split_once("\r\n\r\n").map(|(_, b)| b).unwrap_or("");
+
+    let mut host_hdr: Option<&str> = None;
+    let mut origin_hdr: Option<&str> = None;
+    let mut fetch_site_hdr: Option<&str> = None;
+    for line in lines {
+        if let Some((k, v)) = line.split_once(':') {
+            let kt = k.trim();
+            let vt = v.trim();
+            if kt.eq_ignore_ascii_case("host") {
+                host_hdr = Some(vt);
+            } else if kt.eq_ignore_ascii_case("origin") {
+                origin_hdr = Some(vt);
+            } else if kt.eq_ignore_ascii_case("sec-fetch-site") {
+                fetch_site_hdr = Some(vt);
+            }
+        }
+    }
+
+    if let Some(h) = host_hdr {
+        if !is_allowed_host_header(h) {
+            let resp = "HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+            let _ = stream.write_all(resp.as_bytes());
+            return;
+        }
+    }
+    if method == "POST" && !is_allowed_post_origin(origin_hdr, fetch_site_hdr) {
+        let resp = "HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+        let _ = stream.write_all(resp.as_bytes());
+        return;
+    }
 
     if method == "GET" && path == "/api/events" {
         if let Some(guard) = try_acquire_sse_slot() {
@@ -551,17 +705,24 @@ fn handle_stream(mut stream: TcpStream, bind_url: &str, league: &str, version: &
 
     let (status, ctype, resp_body) =
         route_companion_http(method, path, body, league, version, os_label, div_in_ex);
+    let csp = if ctype.starts_with("text/html") {
+        "Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'\r\n"
+    } else {
+        ""
+    };
     let resp = format!(
-        "HTTP/1.1 {}\r\nContent-Type: {}\r\nX-Content-Type-Options: nosniff\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+        "HTTP/1.1 {}\r\nContent-Type: {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n{}Content-Length: {}\r\nConnection: close\r\n\r\n{}",
         status,
         ctype,
+        csp,
         resp_body.len(),
         resp_body
     );
     let _ = stream.write_all(resp.as_bytes());
 }
 
-/// Runs a persistent pure-Rust LAN HTTP + SSE server for Console (PS5/Xbox) and GeForce NOW players.
+/// Runs a persistent pure-Rust HTTP + SSE server for Console (PS5/Xbox) and GeForce NOW players.
+/// Defaults to loopback (`127.0.0.1:47820`); pass `0.0.0.0:47820` explicitly for LAN pairing.
 pub fn run_companion_lan_server(bind_addr: &str, version: &str, os_label: &str) -> Result<(), String> {
     let st = AppState::new(0);
     let listener = TcpListener::bind(bind_addr).map_err(|e| format!("LAN bind {} failed: {}", bind_addr, e))?;
@@ -569,8 +730,21 @@ pub fn run_companion_lan_server(bind_addr: &str, version: &str, os_label: &str) 
     println!("VAALSIGHT_COMPANION_LAN_READY {}", url);
     println!("{}", render_qr_ascii(&url));
     for incoming in listener.incoming() {
-        if let Ok(stream) = incoming {
-            handle_stream(stream, &url, &st.league, version, os_label, st.economy.div_in_ex);
+        if let Ok(mut stream) = incoming {
+            if let Some(_worker_guard) = try_acquire_http_worker() {
+                let u = url.clone();
+                let lg = st.league.clone();
+                let ver = version.to_string();
+                let osl = os_label.to_string();
+                let div = st.economy.div_in_ex;
+                std::thread::spawn(move || {
+                    let _guard = _worker_guard;
+                    handle_stream(stream, &u, &lg, &ver, &osl, div);
+                });
+            } else {
+                let busy = "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+                let _ = stream.write_all(busy.as_bytes());
+            }
         }
     }
     Ok(())
@@ -652,5 +826,33 @@ mod tests {
         let frame = format_sse_event(id, "item", "{\"ok\":true}");
         assert!(frame.starts_with(&format!("id: {}\nevent: item\ndata: ", id)));
         assert!(frame.ends_with("\n\n"));
+    }
+
+    #[test]
+    fn test_companion_host_and_origin_guards_block_dns_rebinding_and_csrf() {
+        assert!(is_allowed_host_header("127.0.0.1:47820"));
+        assert!(is_allowed_host_header("localhost:47820"));
+        assert!(is_allowed_host_header("[::1]:47820"));
+        assert!(is_allowed_host_header("192.168.1.42:47820"));
+        assert!(is_allowed_host_header("10.0.0.5:47820"));
+        assert!(is_allowed_host_header("172.16.0.10:47820"));
+        assert!(!is_allowed_host_header("evil.example:47820"));
+        assert!(!is_allowed_host_header("rebind.attacker.net"));
+        assert!(!is_allowed_host_header("172.32.0.1:47820"));
+
+        assert!(is_allowed_post_origin(Some("http://127.0.0.1:47820"), Some("same-origin")));
+        assert!(is_allowed_post_origin(None, None));
+        assert!(!is_allowed_post_origin(Some("https://evil.example"), Some("same-origin")));
+        assert!(!is_allowed_post_origin(Some("http://127.0.0.1:47820"), Some("cross-site")));
+    }
+
+    #[test]
+    fn test_sse_event_type_strips_newlines_and_health_endpoint() {
+        let frame = format_sse_event(7, "item\r\ndata: spoofed", "{\"ok\":true}");
+        assert!(!frame.contains("event: item\n"));
+        assert!(frame.starts_with("id: 7\nevent: itemdata: spoofed\ndata: "));
+        let (st, _, body) = route_companion_http("GET", "/api/health", "", "Standard", "1.0.0", "linux", 120.0);
+        assert_eq!(st, "200 OK");
+        assert!(body.contains("\"read_only\":true"));
     }
 }

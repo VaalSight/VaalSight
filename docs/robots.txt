@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaalsight.github.io/VaalSight/sitemap.xml

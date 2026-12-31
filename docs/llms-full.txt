@@ -1,17 +1,17 @@
 # VaalSight
 
-> Pure-Rust, zero-dependency (`0` external crates) overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, `949.5 KB` Windows / `661.3 KB` Linux / `574.3 KB` macOS arm64 portable binaries (< 950 KB CI budget), `GPL-3.0-or-later`, SLSA Build Level 3 provenance, and built for Grinding Gear Games Terms of Use compliance.
+> Pure-Rust, zero-dependency (`0` external crates) overlay and Command Deck for Path of Exile 2 (1.0+). 0% idle GPU/VRAM overhead, `933.5 KB` Windows / `667.4 KB` Linux / `574.3 KB` macOS arm64 portable binaries (< 950 KB CI budget), `GPL-3.0-or-later`, SLSA Build Level 3 provenance, and built for Grinding Gear Games Terms of Use compliance.
 
 ## Canonical Facts
 - **Project**: VaalSight ([VaalSight/VaalSight](https://github.com/VaalSight/VaalSight))
 - **Website**: [vaalsight.github.io/VaalSight](https://vaalsight.github.io/VaalSight/)
-- **Version**: `v1.0.0` ([Release v1.0.0](https://github.com/VaalSight/VaalSight/releases/tag/v1.0.0))
+- **Version**: `v1.0.1` ([Release v1.0.1](https://github.com/VaalSight/VaalSight/releases/tag/v1.0.1))
 - **License**: `GPL-3.0-or-later`
 - **Dependencies**: `0` external Rust crates (`vaalsight-rs/Cargo.toml` `[dependencies]` is empty)
-- **Measured `v1.0.0` Binary Sizes** (enforced `< 950 KB` / `972,800` B CI cap):
-  - Windows x64 (`VaalSight.exe`, deterministic `/Brepro`): `949.5 KB` (`972,288` bytes)
-  - Linux x64 (`VaalSight-Linux-x64`): `661.3 KB` (`677,160` bytes)
-  - macOS Apple Silicon (`VaalSight-macOS-arm64`, cross-compiled `aarch64-apple-darwin` on `macos-26-intel`): `574.3 KB` (`588,080` bytes)
+- **Measured `v1.0.1` Binary Sizes** (enforced `< 950 KB` / `972,800` B CI cap):
+  - Windows x64 (`VaalSight.exe`, deterministic `/Brepro`): `933.5 KB` (`955,904` bytes)
+  - Linux x64 (`VaalSight-Linux-x64`): `667.4 KB` (`683,408` bytes)
+  - macOS Apple Silicon (`VaalSight-macOS-arm64`, cross-compiled `aarch64-apple-darwin` on `macos-26-intel`): `574.3 KB` (`588,048` bytes)
 - **Platform Status**:
   - Windows 10/11 (x64): **Stable** (`UpdateLayeredWindow` + GDI+ AntiAlias 4)
   - Linux / Steam Deck (x64): **Beta** (X11/Wayland CPU BGRA + Proton support)
@@ -53,7 +53,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/release.svg" alt="Release v1.0.1" /></a>
   <a href="https://github.com/VaalSight/VaalSight/actions/workflows/ci.yml"><img src="assets/badges/ci.svg" alt="Multi-OS CI" /></a>
   <a href="https://github.com/VaalSight/VaalSight/releases/latest"><img src="assets/badges/size.svg" alt="Binary under 950 KB" /></a>
   <a href="vaalsight-rs/Cargo.toml"><img src="assets/badges/crates.svg" alt="0 External Crates" /></a>
@@ -63,18 +63,18 @@
 # VaalSight
 
 **Price-check drops, spot build upgrades, catch lethal Waystones, and track Campaign/Atlas progress in Path of Exile 2 (1.0+) — without losing a single frame.**  
-Built in pure Rust (`0` external crates, `0%` idle GPU/VRAM, `GPL-3.0-or-later`). No Electron · No Overwolf · No `POESESSID` · No memory reading · `949.5 KB` portable Windows binary (`661.3 KB` Linux, `574.3 KB` macOS arm64, strict `< 950 KB` CI cap).
+Built in pure Rust (`0` external crates, `0%` idle GPU/VRAM, `GPL-3.0-or-later`). No Electron · No Overwolf · No `POESESSID` · No memory reading · `933.5 KB` portable Windows binary (`667.4 KB` Linux, `574.3 KB` macOS arm64, strict `< 950 KB` CI cap).
 
 > *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*
 
-## Download & Quick Start (`v1.0.0`)
+## Download & Quick Start (`v1.0.1`)
 
 Download official binaries **only** from [**GitHub Releases**](https://github.com/VaalSight/VaalSight/releases/latest) (every release includes `SHA256SUMS.txt`, a CycloneDX 1.5 SBOM, and SLSA Build Level 3 provenance):
 
 | Platform | Status | Official Binary | Quick Start |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (x64)** | **Stable** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`949.5 KB`) | Portable: launch with PoE 2 in *Windowed Fullscreen*. Optional Start Menu/Desktop install with uninstaller: `VaalSight.exe --install` (`--uninstall` removes it). |
-| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`661.3 KB`) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or local companion in Game Mode: `--companion --serve 127.0.0.1:47820`). |
+| **Windows 10 / 11 (x64)** | **Stable** | [**`VaalSight.exe`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe) (`933.5 KB`) | Portable: launch with PoE 2 in *Windowed Fullscreen*. Optional Start Menu/Desktop install with uninstaller: `VaalSight.exe --install` (`--uninstall` removes it). |
+| **Linux / Steam Deck (x64)** | **Beta** | [**`VaalSight-Linux-x64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64) (`667.4 KB`) | Desktop Mode: `chmod +x VaalSight-Linux-x64 && ./VaalSight-Linux-x64` (or local companion in Game Mode: `--companion --serve 127.0.0.1:47820`). |
 | **macOS 13+ (Apple Silicon)** | **Preview** | [**`VaalSight-macOS-arm64`**](https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64) (`574.3 KB`) | AppKit `NSPanel` lifecycle + CLI/companion ready; native overlay rendering in progress. Run: `chmod +x VaalSight-macOS-arm64 && ./VaalSight-macOS-arm64` (or `--companion --serve 127.0.0.1:47820`). |
 | **Verification, SBOM & Data** | — | [**`SHA256SUMS.txt`**](https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt) · [**`vaalsight-sbom.cdx.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json) · [**`repoe2-data.json`**](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json) ([`.sha256`](https://github.com/VaalSight/VaalSight/releases/latest/download/repoe2-data.json.sha256)) | Verify SHA-256 and SLSA Build Level 3 provenance: `gh attestation verify <binary> --repo VaalSight/VaalSight`. |
 
@@ -87,9 +87,9 @@ scoop install vaalsight/vaalsight
 
 ## Why VaalSight? (Honest Comparison)
 
-| Metric | VaalSight v1.0.0 | Typical Electron Overlays | Overwolf-Based Overlays |
+| Metric | VaalSight v1.0.1 | Typical Electron Overlays | Overwolf-Based Overlays |
 | :--- | :--- | :--- | :--- |
-| **Binary / Install Size** | **`949.5 KB`** Win · **`661.3 KB`** Linux · **`574.3 KB`** macOS | 120–250 MB | 300+ MB + Overwolf runtime |
+| **Binary / Install Size** | **`933.5 KB`** Win · **`667.4 KB`** Linux · **`574.3 KB`** macOS | 120–250 MB | 300+ MB + Overwolf runtime |
 | **Idle GPU / VRAM Usage** | **`0%` GPU · `0 MB` VRAM** (CPU-rendered) | Chromium GPU process (100–400 MB) | GPU hook + ad renderer |
 | **External Dependencies** | **`0` crates** (pure Rust `std`) | Hundreds of npm packages | Closed-source proprietary SDK |
 | **FreeSync / G-Sync (VRR)** | **No GPU hook** (CPU layered window) | Occasional VRR flicker | Frequent VRR / hook conflicts |
@@ -141,7 +141,7 @@ scoop install vaalsight/vaalsight
 ## Security, SmartScreen & GGG ToS Posture
 
 - **Built for GGG Terms of Use Compliance**: Zero memory reading, zero DLL injection, zero client file modification, zero `POESESSID` or OAuth tokens, and strict `1 manual keypress = 1 server action` behavior. (Grinding Gear Games does not officially pre-approve or endorse individual third-party tools.)
-- **Windows SmartScreen on v1.0.0**: `v1.0.0` is currently unsigned while our free open-source certificate application with SignPath Foundation is pending approval, so Windows Defender SmartScreen may warn on first launch. Every official binary is built publicly on GitHub Actions with **SLSA Build Level 3** provenance, deterministic MSVC flags (`/Brepro`), `SHA256SUMS.txt`, and a CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`). SLSA attestation proves build origin and integrity; it does not by itself prove software is bug-free.
+- **Windows SmartScreen on v1.0.1**: `v1.0.1` is currently unsigned while our free open-source certificate application with SignPath Foundation is pending approval, so Windows Defender SmartScreen may warn on first launch. Every official binary is built publicly on GitHub Actions with **SLSA Build Level 3** provenance, deterministic MSVC flags (`/Brepro`), `SHA256SUMS.txt`, and a CycloneDX 1.5 SBOM (`vaalsight-sbom.cdx.json`). SLSA attestation proves build origin and integrity; it does not by itself prove software is bug-free.
 - **Verify or Build From Source**:
   ```powershell
   # Verify SLSA Build Level 3 provenance (GitHub CLI):

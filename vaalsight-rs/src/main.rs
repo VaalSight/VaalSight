@@ -549,7 +549,7 @@ fn main() {
             let addr = args
                 .get(serve_pos + 1)
                 .map(|s| s.as_str())
-                .unwrap_or(companion::DEFAULT_COMPANION_LAN_ADDR);
+                .unwrap_or(companion::DEFAULT_COMPANION_ADDR);
             if let Err(e) = companion::run_companion_lan_server(addr, env!("CARGO_PKG_VERSION"), caps.os.as_str()) {
                 eprintln!("VAALSIGHT_COMPANION_ERROR: {}", e);
                 std::process::exit(1);
@@ -575,51 +575,60 @@ fn main() {
     }
 
     if let Some(pos) = args.iter().position(|a| a == "--visual-test") {
-        let dir = args
-            .get(pos + 1)
-            .map(std::path::PathBuf::from)
-            .unwrap_or_else(|| std::env::temp_dir().join("vaalsight_visual_audit"));
-        #[cfg(target_os = "windows")]
-        let mut files = match hud::run_visual_hud_audit(&dir) {
-            Ok(mut f) => {
-                match deck_ui::render_deck_audit_pngs(&dir) {
-                    Ok(mut deck_files) => f.append(&mut deck_files),
-                    Err(e) => {
-                        eprintln!("DECK_VISUAL_TEST_FAIL: {}", e);
-                        std::process::exit(1);
+        #[cfg(feature = "visual-audit")]
+        {
+            let dir = args
+                .get(pos + 1)
+                .map(std::path::PathBuf::from)
+                .unwrap_or_else(|| std::env::temp_dir().join("vaalsight_visual_audit"));
+            #[cfg(target_os = "windows")]
+            let mut files = match hud::run_visual_hud_audit(&dir) {
+                Ok(mut f) => {
+                    match deck_ui::render_deck_audit_pngs(&dir) {
+                        Ok(mut deck_files) => f.append(&mut deck_files),
+                        Err(e) => {
+                            eprintln!("DECK_VISUAL_TEST_FAIL: {}", e);
+                            std::process::exit(1);
+                        }
                     }
+                    f
                 }
-                f
-            }
-            Err(e) => {
-                eprintln!("VISUAL_TEST_FAIL: {}", e);
+                Err(e) => {
+                    eprintln!("VISUAL_TEST_FAIL: {}", e);
+                    std::process::exit(1);
+                }
+            };
+            #[cfg(not(target_os = "windows"))]
+            let mut files: Vec<String> = {
+                let _ = std::fs::create_dir_all(&dir);
+                Vec::new()
+            };
+
+            let dump_bmp = dir.join("17_dump_tab_badges.bmp");
+            if let Err(e) = dump_tab::render_dump_tab_audit_bmp(&dump_bmp) {
+                eprintln!("DUMP_TAB_VISUAL_TEST_FAIL: {}", e);
                 std::process::exit(1);
             }
-        };
-        #[cfg(not(target_os = "windows"))]
-        let mut files: Vec<String> = {
-            let _ = std::fs::create_dir_all(&dir);
-            Vec::new()
-        };
+            files.push(dump_bmp.to_string_lossy().into_owned());
 
-        let dump_bmp = dir.join("17_dump_tab_badges.bmp");
-        if let Err(e) = dump_tab::render_dump_tab_audit_bmp(&dump_bmp) {
-            eprintln!("DUMP_TAB_VISUAL_TEST_FAIL: {}", e);
-            std::process::exit(1);
-        }
-        files.push(dump_bmp.to_string_lossy().into_owned());
+            let radial_bmp = dir.join("18_gamepad_radial_hud.bmp");
+            if let Err(e) = xinput::render_gamepad_radial_audit_bmp(&radial_bmp) {
+                eprintln!("RADIAL_VISUAL_TEST_FAIL: {}", e);
+                std::process::exit(1);
+            }
+            files.push(radial_bmp.to_string_lossy().into_owned());
 
-        let radial_bmp = dir.join("18_gamepad_radial_hud.bmp");
-        if let Err(e) = xinput::render_gamepad_radial_audit_bmp(&radial_bmp) {
-            eprintln!("RADIAL_VISUAL_TEST_FAIL: {}", e);
-            std::process::exit(1);
+            for f in files {
+                println!("RENDERED: {}", f);
+            }
+            std::process::exit(0);
         }
-        files.push(radial_bmp.to_string_lossy().into_owned());
-
-        for f in files {
-            println!("RENDERED: {}", f);
+        #[cfg(not(feature = "visual-audit"))]
+        {
+            let _ = pos;
+            eprintln!("--visual-test requires building with --features visual-audit");
+            std::process::exit(2);
         }
-        std::process::exit(0);
     }
 
     let _single_guard = match installer::acquire_single_instance() {

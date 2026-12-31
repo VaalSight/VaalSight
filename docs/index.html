@@ -1,241 +1,200 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VaalSight — 0% GPU/VRAM Native Rust Overlay for Path of Exile 2</title>
-  <meta name="description" content="Zero-dependency, <950 KB, 0% GPU/VRAM native Rust overlay & command deck for Path of Exile 2 (1.0+). 100% GGG ToS compliant, open-source GPL-3.0, Windows · Linux · macOS." />
-  <meta property="og:title" content="VaalSight — 0% GPU/VRAM Native Rust Overlay for Path of Exile 2" />
-  <meta property="og:description" content="No Electron. No Overwolf. No FPS drop. Single <950 KB native Rust binary with Trade2 price check, craft oracle, Waystone BRICK radar, and Statlas Zero-OCR." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vaalsight.github.io/VaalSight/" />
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png" />
-  <style>
-    :root {
-      --bg: #0c0a08;
-      --surface: #14110e;
-      --surface-2: #1b1713;
-      --border: #3d3120;
-      --gold: #d4b062;
-      --gold-bright: #f2d58f;
-      --crimson: #b52b2f;
-      --mint: #6be5b1;
-      --text: #ece3d0;
-      --muted: #a69a86;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 50% 0%, #1d1610 0%, var(--bg) 55%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: var(--gold-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(12, 10, 8, 0.88);
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-bright); font-size: 1.05rem; }
-    .brand img { width: 32px; height: 32px; border-radius: 6px; }
-    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; align-items: center; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--gold-bright); text-decoration: none; }
-    .hero { text-align: center; padding: 68px 0 48px; }
-    .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
-    .pill {
-      border: 1px solid var(--border); background: var(--surface);
-      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      color: var(--gold-bright); letter-spacing: 0.04em; line-height: 1.15; margin-bottom: 16px;
-    }
-    .lead { max-width: 700px; margin: 0 auto 30px; color: var(--muted); font-size: 1.08rem; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 6px; font-weight: 600; font-size: 0.96rem;
-      border: 1px solid var(--gold); transition: transform 0.12s ease, background 0.12s ease;
-    }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; }
-    .btn-primary { background: linear-gradient(180deg, #8b6a32 0%, #5c431c 100%); color: #fff6dc; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .sub-cta { font-size: 0.85rem; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 40px 0; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
-    }
-    .card h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; font-family: Georgia, serif; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    section { padding: 36px 0; border-top: 1px solid #241d15; }
-    h2 {
-      font-family: Georgia, serif; color: var(--gold-bright); font-size: 1.55rem;
-      margin-bottom: 16px; letter-spacing: 0.02em;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--surface); border: 1px solid var(--border); }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #261f16; font-size: 0.92rem; }
-    th { color: var(--gold); background: var(--surface-2); font-weight: 600; }
-    td.good { color: var(--mint); font-weight: 600; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
-    .faq-item h4 { color: var(--gold); margin-bottom: 6px; font-size: 0.98rem; }
-    .faq-item p { color: var(--muted); font-size: 0.92rem; }
-    code { background: #1e1913; border: 1px solid #33291b; padding: 2px 6px; border-radius: 4px; font-size: 0.86rem; color: var(--gold-bright); }
-    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 0.85rem; }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      th, td { padding: 9px 10px; font-size: 0.85rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaalSight v1.0.0 — Overlay Nativo em Rust para Path of Exile 2</title>
+<meta name="description" content="Overlay nativo e Command Deck em Rust puro para Path of Exile 2: <950 KB, 0% GPU, 0 crates e 100% ToS.">
+<link rel="canonical" href="https://vaalsight.github.io/VaalSight/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaalsight.github.io/VaalSight/">
+<meta property="og:title" content="VaalSight v1.0.0 — Overlay Nativo em Rust para Path of Exile 2">
+<meta property="og:description" content="Overlay nativo e Command Deck em Rust puro para Path of Exile 2: <950 KB, 0% GPU, 0 crates e 100% ToS.">
+<meta property="og:image" content="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png">
+<link rel="icon" href="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png">
+<link rel="expect" href="#main-hero" blocking="render">
+<script>
+(function(){try{var p=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('vs-lang'),n=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en',l=(p==='pt'||p==='en')?p:(s==='pt'||s==='en'?s:n);if(p==='pt'||p==='en')localStorage.setItem('vs-lang',l);document.documentElement.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';}catch(e){document.documentElement.dataset.lang='pt';}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vaalsight-core.css">
+<link rel="stylesheet" href="vaalsight-pages.css">
+<script type="speculationrules">
+{
+  "prefetch": [{"urls": ["index.html", "ingame.html", "compare.html", "safety.html", "download.html"], "eagerness": "eager"}],
+  "prerender": [{"where": {"and": [{"selector_matches": "a[data-prerender]"}, {"not": {"href_matches": "*.exe"}}]}, "eagerness": "moderate"}]
+}
+</script>
 </head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">
-        <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png" alt="VaalSight Logo" />
-        VAALSIGHT
+<body data-title-pt="VaalSight v1.0.0 — Overlay Nativo em Rust para Path of Exile 2" data-title-en="VaalSight v1.0.0 — Native Rust Overlay for Path of Exile 2">
+<a class="skip-link" href="#main"><span data-l="pt">Pular para o conteúdo principal</span><span data-l="en">Skip to main content</span></a>
+<div id="live-polite" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" data-prerender aria-label="VaalSight — Home">
+      <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png" width="24" height="24" alt="" decoding="async">
+      <span>VAALSIGHT</span>
+    </a>
+
+    <nav class="nav-primary" aria-label="Principal">
+      <a class="nav-link" href="index.html" data-prerender aria-current="page"><span data-l="pt">Palco</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-set-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#compare">Compare</a>
-        <a href="#trust">Trust &amp; ToS</a>
-        <a href="https://github.com/VaalSight/VaalSight">GitHub</a>
-        <a href="https://github.com/VaalSight/VaalSight/releases/latest">Download v1.0.0</a>
-      </nav>
+      <a class="btn btn-primary header-cta" href="download.html" data-prerender>
+        <span data-l="pt">Baixar v1.0.0</span><span data-l="en">Download v1.0.0</span>
+      </a>
+      <button type="button" id="menu-trigger" class="menu-trigger" aria-label="Abrir menu / Open menu" aria-controls="nav-drawer">☰</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="wrap">
-    <section class="hero" style="border-top:none;">
-      <div class="pill-row">
-        <span class="pill">0% GPU / VRAM</span>
-        <span class="pill">&lt; 950 KB Single Binary</span>
-        <span class="pill">0 External Crates</span>
-        <span class="pill">100% GGG ToS Compliant</span>
-        <span class="pill">GPL-3.0 Open Source</span>
-      </div>
-      <h1>Path of Exile 2 Overlay.<br />Zero Electron. Zero Stutter.</h1>
-      <p class="lead">
-        VaalSight is a pure-Rust, CPU-rasterized overlay and Command Deck built for Path of Exile 2 (1.0+).
-        Instant Trade2 price checks, Waystone BRICK alerts, crafting odds, and campaign/Atlas tracking — without touching your GPU, VRAM, or game memory.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe">Download Windows (.exe · &lt;950 KB)</a>
-        <a class="btn btn-secondary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64">Linux / Steam Deck</a>
-        <a class="btn btn-secondary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64">macOS (Apple Silicon)</a>
-      </div>
-      <p class="sub-cta">
-        Portable executable — no installer required · Verify with <code>SHA256SUMS.txt</code> &amp; SLSA L3 provenance ·
-        <a href="https://github.com/VaalSight/VaalSight/blob/main/README.pt-BR.md">Versão em Português (PT-BR)</a>
-      </p>
-    </section>
-
-    <section id="features">
-      <h2>Built for Real Mapping &amp; Crafting</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>0% GPU / FreeSync &amp; G-Sync Safe</h3>
-          <p>100% CPU-rasterized native Win32/GDI+ layered windows (AppKit on macOS, X11/Wayland on Linux). Zero Chromium, zero WebView2, zero DirectX hooks — no frame-pacing stutter.</p>
-        </div>
-        <div class="card">
-          <h3>Trade2 Live + Anti-Price-Fixer</h3>
-          <p>Press <code>Ctrl+D</code> or <code>F2</code> for live Trade2 listings with stale price-fixer filtering, rate-limit governance, <code>poe.ninja</code> / <code>poe2scout</code> fallback, and Merchant Divine/Exalted anti-scam alerts.</p>
-        </div>
-        <div class="card">
-          <h3>Waystone BRICK Radar &amp; Regex</h3>
-          <p>Instant build-aware lethal mod alerts on <code>Ctrl+C</code> and 1-click 50/250-char stash regex presets via <code>F11</code> so you never enter a bricked T15/T16 Waystone.</p>
-        </div>
-        <div class="card">
-          <h3>PoE 2 1.0 Craft Oracle</h3>
-          <p>Fracturing Orb eligibility, Omen of Whittling target prediction, Sanctify vs. Vaal odds, Weapon Set I/II Spirit budget guard, and Pre-Craft DPS/value delta.</p>
-        </div>
-        <div class="card">
-          <h3>Statlas Zero-OCR &amp; Acts 1–6</h3>
-          <p>Reads <code>Client.txt</code> automatically for live Act 1–6 zone guides, permanent passive/Spirit/resistance reward checklists, Atlas Personal Best deltas, and net Div/hr telemetry.</p>
-        </div>
-        <div class="card">
-          <h3>Steam Deck, Controller &amp; Colorblind</h3>
-          <p>Native XInput radial HUD (<code>LB+RB</code>), Okabe–Ito colorblind palette with geometric rarity tags, live EN/PT-BR toggle (<code>F10</code>), and Alt peek-through.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare">
-      <h2>How VaalSight Compares</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>VaalSight v1.0.0</th>
-            <th>Typical Electron Overlays</th>
-            <th>Overwolf-Based Overlays</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Binary / Install Size</td>
-            <td class="good">&lt; 950 KB (1 portable .exe)</td>
-            <td>120–250 MB</td>
-            <td>300+ MB + Overwolf runtime</td>
-          </tr>
-          <tr>
-            <td>GPU / VRAM Overhead</td>
-            <td class="good">0% GPU · 0 MB VRAM</td>
-            <td>Chromium GPU process (100–400 MB)</td>
-            <td>GPU hook + ad renderer</td>
-          </tr>
-          <tr>
-            <td>External Dependencies</td>
-            <td class="good">0 crates (pure Rust std)</td>
-            <td>1,000+ npm packages</td>
-            <td>Closed-source proprietary SDK</td>
-          </tr>
-          <tr>
-            <td>FreeSync / G-Sync Stutter</td>
-            <td class="good">Immune (CPU layered window)</td>
-            <td>Occasional VRR flicker</td>
-            <td>Frequent VRR / hook conflicts</td>
-          </tr>
-          <tr>
-            <td>Ads / Telemetry / Account Login</td>
-            <td class="good">Zero (no POESESSID, no ads)</td>
-            <td>Usually none</td>
-            <td>Ads + telemetry</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="trust">
-      <h2>Trust, SmartScreen &amp; GGG ToS Compliance</h2>
-      <div class="faq-item">
-        <h4>Is VaalSight safe with Grinding Gear Games' Terms of Service?</h4>
-        <p>Yes. VaalSight never reads or writes PoE 2 process memory, never injects DLLs, never automates clicks or macros (strictly 1 keypress = 1 action), and never asks for your <code>POESESSID</code>. It only reads clipboard text when you press <code>Ctrl+C</code> and tails <code>Client.txt</code>.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Why does Windows SmartScreen show a warning on first launch?</h4>
-        <p>Because VaalSight v1.0.0 is a brand-new open-source release while our free open-source code signing certificate via SignPath Foundation is being finalized. Every binary is compiled transparently on GitHub Actions with SLSA Build Level 3 provenance, reproducible builds (<code>/Brepro</code>), <code>SHA256SUMS.txt</code>, and a CycloneDX SBOM. You can verify any download with <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code> or build it yourself with <code>cargo build --release</code> in ~15 seconds.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Zero external crates — really?</h4>
-        <p>Yes. Check <code>vaalsight-rs/Cargo.toml</code>: the <code>[dependencies]</code> table is completely empty. Every HTTP/TLS call, JSON parser, Ed25519 verifier, and GDI+ renderer is auditable Rust source code in one repository.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>VaalSight v1.0.0 · GNU GPL-3.0-or-later · <a href="https://github.com/VaalSight/VaalSight">GitHub Repository</a> · <a href="https://github.com/VaalSight/VaalSight/discussions">Discussions</a> · <a href="https://github.com/VaalSight/VaalSight/blob/main/SECURITY.md">Security Policy</a></p>
-      <p style="margin-top:6px;">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+<dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Menu de navegação">
+  <div class="drawer-head">
+    <span class="font-display">VAALSIGHT</span>
+    <button type="button" class="icon-close" autofocus aria-label="Fechar menu" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile">
+    <a href="index.html" data-prerender aria-current="page"><span data-l="pt">Palco</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
+  </nav>
+</dialog>
+<main id="main" tabindex="-1">
+<div class="home-spotlight">
+<section id="main-hero" class="masthead">
+  <div>
+    <span class="eyebrow">PATH OF EXILE 2 · PURE RUST</span>
+    <h1>
+      <span data-l="pt">Leia cada drop sem custar 1% da sua GPU.</span>
+      <span data-l="en">Read every drop without costing 1% of your GPU.</span>
+    </h1>
+  </div>
+  <div class="masthead-right">
+    <p class="masthead-lead">
+      <span data-l="pt">Overlay nativo e Command Deck em Rust puro. Menos de 950 KB, zero Chromium, zero crates externas e 100% dentro dos Termos da GGG.</span>
+      <span data-l="en">Pure-Rust native overlay and Command Deck. Under 950 KB, zero Chromium, zero external crates, and 100% compliant with GGG ToS.</span>
+    </p>
+    <div class="masthead-actions">
+      <a class="btn btn-primary" href="download.html" data-prerender>
+        <span data-l="pt">Baixar v1.0.0 grátis</span><span data-l="en">Download v1.0.0 free</span>
+      </a>
+      <a class="btn-link" href="ingame.html" data-prerender>
+        <span data-l="pt">Testar em jogo →</span><span data-l="en">Try in-game →</span>
+      </a>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section aria-label="Captura real do Command Deck">
+  <div class="vaal-frame flagship-stage">
+    <div class="stage-bar">
+      <span class="stage-meta"><span class="status-dot" aria-hidden="true"></span>COMMAND DECK · deck_home.png · 0% GPU IDLE</span>
+      <div class="stage-actions-bar">
+        <button type="button" id="peek-toggle" class="tool-btn" aria-pressed="false">
+          <kbd>Alt</kbd> <span data-l="pt">Transparência</span><span data-l="en">Peek-through</span>
+        </button>
+        <button type="button" class="tool-btn" data-inspect-src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png" data-inspect-title="VaalSight Command Deck (1:1)" data-inspect-alt="Captura real em resolução nativa do VaalSight Command Deck">
+          1:1 <span data-l="pt">Inspecionar</span><span data-l="en">Inspect</span>
+        </button>
+      </div>
+    </div>
+    <div id="hero-stage-frame" class="flagship-viewport">
+      <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png" width="1280" height="720" alt="VaalSight Command Deck rodando sobre Path of Exile 2" fetchpriority="high">
+      <div class="peek-badge" aria-hidden="true"><span data-l="pt">ALT ATIVO — VISÃO LIVRE DO MAPA</span><span data-l="en">ALT HELD — CLEAR MAP VIEW</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-ledger" aria-label="Métricas de engenharia">
+  <div class="proof-item is-lead">
+    <span class="proof-val">&lt; 950 KB</span>
+    <span class="proof-lbl"><span data-l="pt">Binário Windows único</span><span data-l="en">Single Windows binary</span></span>
+  </div>
+  <div class="proof-item is-lead">
+    <span class="proof-val">0% GPU</span>
+    <span class="proof-lbl"><span data-l="pt">Zero VRAM em espera</span><span data-l="en">Zero idle VRAM</span></span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-val">0 crates</span>
+    <span class="proof-lbl"><span data-l="pt">Cargo.toml sem dependências</span><span data-l="en">Empty Cargo.toml deps</span></span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-val">SLSA L3</span>
+    <span class="proof-lbl"><span data-l="pt">Build auditável · 100% ToS</span><span data-l="en">Verifiable build · 100% ToS</span></span>
+  </div>
+</section>
+
+<div class="vaal-rule" aria-hidden="true"></div>
+
+<section class="editorial-split" aria-label="Destaques do produto">
+  <div class="ed-col">
+    <div>
+      <h2><span data-l="pt">Evite perder portais por mods de Waystone que passam batido</span><span data-l="en">Stop bricking portals to missed Waystone modifiers</span></h2>
+      <p><span data-l="pt">Aperte um atalho sobre o item ou Waystone: o HUD aparece em menos de 16 ms, sem Alt-Tab e sem cobrir seu personagem.</span><span data-l="en">Hit one hotkey over an item or Waystone: the HUD snaps in under 16 ms, no Alt-Tab and zero screen clutter.</span></p>
+    </div>
+    <div class="ed-brick-stage">
+      <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/hud_waystone_brick.png" width="640" height="190" loading="lazy" alt="Alerta de Waystone letal do VaalSight">
+    </div>
+    <a class="btn-link" href="ingame.html" data-prerender>
+      <span data-l="pt">Testar os 4 cenários no simulador →</span><span data-l="en">Test all 4 modes in the simulator →</span>
+    </a>
+  </div>
+
+  <div class="ed-col">
+    <div>
+      <h2><span data-l="pt">Nenhuma instância oculta de navegador drenando seu frame-time</span><span data-l="en">No hidden browser engine draining your frame-time</span></h2>
+      <p><span data-l="pt">Enquanto overlays comuns carregam um Chromium inteiro em segundo plano, o VaalSight compila direto para chamadas nativas do sistema operacional.</span><span data-l="en">While typical overlays ship an entire Chromium runtime behind your game, VaalSight compiles straight to native OS calls.</span></p>
+    </div>
+    <div class="ed-stat-hero">
+      <span class="ed-stat-num">200×</span>
+      <span class="ed-stat-sub"><span data-l="pt">menor que overlays em Electron<br>320× menor que suítes Overwolf</span><span data-l="en">smaller than Electron overlays<br>320× smaller than Overwolf suites</span></span>
+    </div>
+    <a class="btn-link" href="compare.html" data-prerender>
+      <span data-l="pt">Ver régua de escala Linear / Log₁₀ →</span><span data-l="en">Open Linear / Log₁₀ scale ruler →</span>
+    </a>
+  </div>
+</section>
+
+<div class="page-next">
+  <div>
+    <div class="page-next-label"><span data-l="pt">Próximo passo</span><span data-l="en">Next step</span></div>
+    <div class="page-next-title"><span data-l="pt">Experimente o disparo real de Ctrl+D nos 4 cenários em jogo</span><span data-l="en">Try live Ctrl+D triggers across all 4 in-game scenarios</span></div>
+  </div>
+  <div class="page-next-actions">
+    <a class="btn btn-ghost" href="ingame.html" data-prerender><span data-l="pt">Ir para Em Jogo →</span><span data-l="en">Go to In-Game →</span></a>
+    <a class="btn btn-primary" href="download.html" data-prerender><span data-l="pt">Baixar v1.0.0</span><span data-l="en">Download v1.0.0</span></a>
+  </div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="mono">VaalSight v1.0.0 · Pure Rust · MIT · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a>
+      <a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a>
+      <a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a href="download.html" data-prerender>Download</a>
+      <a class="footer-bug" href="https://github.com/VaalSight/VaalSight/issues/new/choose" target="_blank" rel="noopener"><span data-l="pt">Reportar bug (30s) ↗</span><span data-l="en">Report a bug (30s) ↗</span></a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+  <div class="lightbox-bar">
+    <h2 id="lightbox-title">1:1 Inspect</h2>
+    <button type="button" class="icon-close" autofocus aria-label="Fechar visualização" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <div class="lightbox-body">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</dialog>
+<script src="vaalsight.js" defer></script>
 </body>
 </html>

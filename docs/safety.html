@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segurança & ToS — VaalSight v1.0.0</title>
+<meta name="description" content="1 Tecla = 1 Ação, Cargo.toml auditável com 0 crates, zero POESESSID e pipeline SLSA Build Level 3.">
+<link rel="canonical" href="https://vaalsight.github.io/VaalSight/safety.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaalsight.github.io/VaalSight/safety.html">
+<meta property="og:title" content="Segurança & ToS — VaalSight v1.0.0">
+<meta property="og:description" content="1 Tecla = 1 Ação, Cargo.toml auditável com 0 crates, zero POESESSID e pipeline SLSA Build Level 3.">
+<meta property="og:image" content="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/screenshots/deck_home.png">
+<link rel="icon" href="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png">
+<link rel="expect" href="#main-hero" blocking="render">
+<script>
+(function(){try{var p=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('vs-lang'),n=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en',l=(p==='pt'||p==='en')?p:(s==='pt'||s==='en'?s:n);if(p==='pt'||p==='en')localStorage.setItem('vs-lang',l);document.documentElement.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';}catch(e){document.documentElement.dataset.lang='pt';}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vaalsight-core.css">
+<link rel="stylesheet" href="vaalsight-pages.css">
+<script type="speculationrules">
+{
+  "prefetch": [{"urls": ["index.html", "ingame.html", "compare.html", "safety.html", "download.html"], "eagerness": "eager"}],
+  "prerender": [{"where": {"and": [{"selector_matches": "a[data-prerender]"}, {"not": {"href_matches": "*.exe"}}]}, "eagerness": "moderate"}]
+}
+</script>
+</head>
+<body data-title-pt="Segurança & ToS — VaalSight v1.0.0" data-title-en="Safety & GGG ToS — VaalSight v1.0.0">
+<a class="skip-link" href="#main"><span data-l="pt">Pular para o conteúdo principal</span><span data-l="en">Skip to main content</span></a>
+<div id="live-polite" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" data-prerender aria-label="VaalSight — Home">
+      <img src="https://raw.githubusercontent.com/VaalSight/VaalSight/main/assets/vaalsight.png" width="24" height="24" alt="" decoding="async">
+      <span>VAALSIGHT</span>
+    </a>
+
+    <nav class="nav-primary" aria-label="Principal">
+      <a class="nav-link" href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-set-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary header-cta" href="download.html" data-prerender>
+        <span data-l="pt">Baixar v1.0.0</span><span data-l="en">Download v1.0.0</span>
+      </a>
+      <button type="button" id="menu-trigger" class="menu-trigger" aria-label="Abrir menu / Open menu" aria-controls="nav-drawer">☰</button>
+    </div>
+  </div>
+</header>
+
+<dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Menu de navegação">
+  <div class="drawer-head">
+    <span class="font-display">VAALSIGHT</span>
+    <button type="button" class="icon-close" autofocus aria-label="Fechar menu" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile">
+    <a href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
+  </nav>
+</dialog>
+<main id="main" tabindex="-1">
+<section id="main-hero" class="trust-hero">
+  <div>
+    <span class="eyebrow"><span data-l="pt">SEGURANÇA &amp; TERMOS DA GGG</span><span data-l="en">SAFETY &amp; GGG TOS</span></span>
+    <h1><span data-l="pt">1 Tecla = 1 Ação. Zero POESESSID.</span><span data-l="en">1 Key = 1 Action. Zero POESESSID.</span></h1>
+    <p><span data-l="pt">Construído para você auditar cada linha em vez de confiar em promessas: zero injeção de memória, zero dependências de terceiros e build verificável no GitHub Actions.</span><span data-l="en">Built so you can inspect every line instead of trusting marketing: zero memory injection, zero third-party crates, and verifiable GitHub Actions builds.</span></p>
+  </div>
+  <div class="vaal-frame seal-block" aria-label="Selos de arquitetura">
+    <div class="seal-row"><span class="seal-k">PROVENANCE</span><span class="seal-v">SLSA Build Level 3</span></div>
+    <div class="seal-row"><span class="seal-k">CRATES.IO</span><span class="seal-v">0 dependencies</span></div>
+    <div class="seal-row"><span class="seal-k">AUTH COOKIE</span><span class="seal-v">Never requested</span></div>
+    <div class="seal-row"><span class="seal-k">MEMORY ACCESS</span><span class="seal-v">None (Read-only log)</span></div>
+  </div>
+</section>
+
+<section class="code-proof" aria-label="Prova real de zero dependências">
+  <div>
+    <h2><span data-l="pt">Nenhuma crate externa escondida na cadeia de supply-chain.</span><span data-l="en">Zero hidden third-party crates in the supply chain.</span></h2>
+    <p><span data-l="pt">Todo o overlay é compilado apenas com a biblioteca padrão do Rust e chamadas diretas de sistema operacional — zero risco de pacote npm/crate comprometido.</span><span data-l="en">The entire overlay compiles using only the Rust standard library and direct OS calls — zero risk of a compromised third-party package.</span></p>
+    <a class="btn-link" href="https://github.com/VaalSight/VaalSight/blob/main/vaalsight-rs/Cargo.toml" target="_blank" rel="noopener">
+      <span data-l="pt">Abrir Cargo.toml no GitHub ↗</span><span data-l="en">Inspect Cargo.toml on GitHub ↗</span>
+    </a>
+  </div>
+  <div class="toml-block">
+    <div class="toml-head">
+      <span>vaalsight-rs/Cargo.toml</span>
+      <span style="color:var(--ok-text)">0 crates · 0 warnings</span>
+    </div>
+    <ol class="toml-lines">
+      <li><span class="ln">01</span><span><span class="toml-sec">[package]</span></span></li>
+      <li><span class="ln">02</span><span><span class="toml-key">name</span> = <span class="toml-val">"vaalsight"</span></span></li>
+      <li><span class="ln">03</span><span><span class="toml-key">version</span> = <span class="toml-val">"1.0.0"</span></span></li>
+      <li><span class="ln">04</span><span><span class="toml-key">edition</span> = <span class="toml-val">"2021"</span></span></li>
+      <li><span class="ln">05</span><span></span></li>
+      <li><span class="ln">06</span><span><span class="toml-sec">[dependencies]</span></span></li>
+      <li><span class="ln">07</span><span><span class="toml-cmt"># Zero external crates. Pure Rust std + native OS FFI.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="boundary-ledger" aria-label="Limites arquiteturais">
+  <div class="boundary-col col-does">
+    <h2><span data-l="pt">O que o VaalSight faz</span><span data-l="en">What VaalSight does</span></h2>
+    <ul class="boundary-list">
+      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Lê o texto do item copiado para o clipboard quando você aciona o atalho.</span><span data-l="en">Reads copied item text from the clipboard when you press a hotkey.</span></span></li>
+      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Observa apenas o arquivo local <code>Client.txt</code> para detectar mudança de zona.</span><span data-l="en">Watches only your local <code>Client.txt</code> file to detect zone changes.</span></span></li>
+      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Desenha janelas nativas por cima do jogo em modo Borderless Windowed.</span><span data-l="en">Draws native overlay windows above the game in Borderless Windowed mode.</span></span></li>
+      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Publica código-fonte MIT, <code>SHA256SUMS.txt</code> e SBOM CycloneDX a cada release.</span><span data-l="en">Publishes MIT source code, <code>SHA256SUMS.txt</code>, and CycloneDX SBOM per release.</span></span></li>
+    </ul>
+  </div>
+  <div class="boundary-col col-never">
+    <h2><span data-l="pt">O que NUNCA faz</span><span data-l="en">What it NEVER does</span></h2>
+    <ul class="boundary-list">
+      <li><span class="glyph-no" aria-hidden="true">/</span><span><span data-l="pt">Nunca injeta DLL, lê memória do processo ou altera arquivos do Path of Exile 2.</span><span data-l="en">Never injects DLLs, reads process memory, or modifies Path of Exile 2 files.</span></span></li>
+      <li><span class="glyph-no" aria-hidden="true">/</span><span><span data-l="pt">Nunca envia múltiplos cliques ou automações (regra estrita de 1 tecla = 1 ação).</span><span data-l="en">Never sends multi-action macros or automation (strict 1 key = 1 action).</span></span></li>
+      <li><span class="glyph-no" aria-hidden="true">/</span><span><span data-l="pt">Nunca pede login da conta, token OAuth nem cookie <code>POESESSID</code>.</span><span data-l="en">Never asks for account logins, OAuth tokens, or your <code>POESESSID</code> cookie.</span></span></li>
+      <li><span class="glyph-no" aria-hidden="true">/</span><span><span data-l="pt">Nunca roda telemetria oculta, anúncios ou processo residente após fechar.</span><span data-l="en">Never runs hidden telemetry, ads, or background daemons after exit.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slsa-section" aria-label="Cadeia de compilação SLSA Level 3">
+  <h2><span data-l="pt">Pipeline verificável de compilação (SLSA Build Level 3)</span><span data-l="en">Verifiable build pipeline (SLSA Build Level 3)</span></h2>
+  <div class="slsa-rail">
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">01 · SOURCE</span><strong>Rust 0-crate</strong><span><span data-l="pt">Código aberto auditável no GitHub</span><span data-l="en">Auditable open source on GitHub</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">02 · CI BUILD</span><strong>GitHub Actions</strong><span><span data-l="pt">Compilação isolada em runner limpo</span><span data-l="en">Isolated build on clean runner</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">03 · ATTEST</span><strong>SLSA Provenance</strong><span><span data-l="pt">Assinatura criptográfica da origem</span><span data-l="en">Cryptographic origin attestation</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">04 · VERIFY</span><strong>SHA-256 + SBOM</strong><span><span data-l="pt">Hash público conferível no seu PC</span><span data-l="en">Public hash verifiable locally</span></span></div>
+  </div>
+</section>
+
+<details id="smartscreen" class="disclosure">
+  <summary>
+    <span><span data-l="pt">Sobre o aviso do Windows SmartScreen na v1.0.0</span><span data-l="en">About the Windows SmartScreen prompt on v1.0.0</span></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </summary>
+  <div class="disclosure-body">
+    <p><span data-l="pt">Por ser uma versão 1.0.0 independente e open-source sem certificado pago de assinatura de código, o Windows Defender SmartScreen pode exibir <em>"O Windows protegeu o computador"</em> até acumular reputação de downloads. Se o hash bater com o <code>SHA256SUMS.txt</code> oficial da release, clique em <strong>Mais informações → Executar assim mesmo</strong>. Se o hash não bater, não execute e reporte nas Issues.</span><span data-l="en">Because v1.0.0 is an independent open-source release without a paid code-signing certificate, Windows SmartScreen may show <em>"Windows protected your PC"</em> until download reputation builds. Once the hash matches the official <code>SHA256SUMS.txt</code>, click <strong>More info → Run anyway</strong>. If the hash ever mismatches, stop and report it immediately.</span></p>
+  </div>
+</details>
+
+<div class="page-next">
+  <div>
+    <div class="page-next-label"><span data-l="pt">Próximo passo</span><span data-l="en">Next step</span></div>
+    <div class="page-next-title"><span data-l="pt">Baixe a v1.0.0 e confira o SHA-256 na sua máquina</span><span data-l="en">Download v1.0.0 and verify SHA-256 on your machine</span></div>
+  </div>
+  <div class="page-next-actions">
+    <a class="btn btn-primary" href="download.html" data-prerender><span data-l="pt">Ir para Download →</span><span data-l="en">Go to Download →</span></a>
+    <a class="btn btn-ghost" href="https://github.com/VaalSight/VaalSight/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md ↗</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="mono">VaalSight v1.0.0 · Pure Rust · MIT · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a>
+      <a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a>
+      <a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a href="download.html" data-prerender>Download</a>
+      <a class="footer-bug" href="https://github.com/VaalSight/VaalSight/issues/new/choose" target="_blank" rel="noopener"><span data-l="pt">Reportar bug (30s) ↗</span><span data-l="en">Report a bug (30s) ↗</span></a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+  <div class="lightbox-bar">
+    <h2 id="lightbox-title">1:1 Inspect</h2>
+    <button type="button" class="icon-close" autofocus aria-label="Fechar visualização" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <div class="lightbox-body">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</dialog>
+<script src="vaalsight.js" defer></script>
+</body>
+</html>

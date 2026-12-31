@@ -40,7 +40,7 @@
     </a>
 
     <nav class="nav-primary" aria-label="Principal">
-      <a class="nav-link" href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a class="nav-link" href="index.html" data-prerender><span data-l="pt">Visão geral</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
     </nav>
 
     <div class="header-right">
@@ -62,7 +62,7 @@
     <button type="button" class="icon-close" autofocus aria-label="Fechar menu" onclick="this.closest('dialog').close()">×</button>
   </div>
   <nav class="drawer-nav" aria-label="Mobile">
-    <a href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
+    <a href="index.html" data-prerender><span data-l="pt">Visão geral</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender aria-current="page"><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
   </nav>
 </dialog>
 <main id="main" tabindex="-1">
@@ -98,9 +98,13 @@
       <li><span class="ln">02</span><span><span class="toml-key">name</span> = <span class="toml-val">"vaalsight"</span></span></li>
       <li><span class="ln">03</span><span><span class="toml-key">version</span> = <span class="toml-val">"1.0.0"</span></span></li>
       <li><span class="ln">04</span><span><span class="toml-key">edition</span> = <span class="toml-val">"2021"</span></span></li>
-      <li><span class="ln">05</span><span></span></li>
-      <li><span class="ln">06</span><span><span class="toml-sec">[dependencies]</span></span></li>
-      <li><span class="ln">07</span><span><span class="toml-cmt"># Zero external crates. Pure Rust std + native OS FFI.</span></span></li>
+      <li><span class="ln">05</span><span><span class="toml-key">license</span> = <span class="toml-val">"GPL-3.0-or-later"</span></span></li>
+      <li><span class="ln">06</span><span></span></li>
+      <li><span class="ln">07</span><span><span class="toml-sec">[[bin]]</span></span></li>
+      <li><span class="ln">08</span><span><span class="toml-key">name</span> = <span class="toml-val">"VaalSight"</span></span></li>
+      <li><span class="ln">09</span><span></span></li>
+      <li><span class="ln">10</span><span><span class="toml-sec">[dependencies]</span></span></li>
+      <li><span class="ln">11</span><span><span class="toml-cmt"># Zero external crates: 100% auditable, compiles offline in ~3s.</span></span></li>
     </ol>
   </div>
 </section>
@@ -112,7 +116,7 @@
       <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Lê o texto do item copiado para o clipboard quando você aciona o atalho.</span><span data-l="en">Reads copied item text from the clipboard when you press a hotkey.</span></span></li>
       <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Observa apenas o arquivo local <code>Client.txt</code> para detectar mudança de zona.</span><span data-l="en">Watches only your local <code>Client.txt</code> file to detect zone changes.</span></span></li>
       <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Desenha janelas nativas por cima do jogo em modo Borderless Windowed.</span><span data-l="en">Draws native overlay windows above the game in Borderless Windowed mode.</span></span></li>
-      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Publica código-fonte MIT, <code>SHA256SUMS.txt</code> e SBOM CycloneDX a cada release.</span><span data-l="en">Publishes MIT source code, <code>SHA256SUMS.txt</code>, and CycloneDX SBOM per release.</span></span></li>
+      <li><span class="glyph-ok" aria-hidden="true">✓</span><span><span data-l="pt">Publica código-fonte <code>GPL-3.0-or-later</code>, <code>SHA256SUMS.txt</code>, atestação SLSA Build Level 3 e SBOM CycloneDX a cada release.</span><span data-l="en">Publishes <code>GPL-3.0-or-later</code> source code, <code>SHA256SUMS.txt</code>, SLSA Build Level 3 provenance, and CycloneDX SBOM per release.</span></span></li>
     </ul>
   </div>
   <div class="boundary-col col-never">
@@ -131,7 +135,7 @@
   <div class="slsa-rail">
     <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">01 · SOURCE</span><strong>Rust 0-crate</strong><span><span data-l="pt">Código aberto auditável no GitHub</span><span data-l="en">Auditable open source on GitHub</span></span></div>
     <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">02 · CI BUILD</span><strong>GitHub Actions</strong><span><span data-l="pt">Compilação isolada em runner limpo</span><span data-l="en">Isolated build on clean runner</span></span></div>
-    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">03 · ATTEST</span><strong>SLSA Provenance</strong><span><span data-l="pt">Assinatura criptográfica da origem</span><span data-l="en">Cryptographic origin attestation</span></span></div>
+    <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">03 · ATTEST</span><strong>SLSA Provenance</strong><span><span data-l="pt">Prova origem do build no GitHub Actions</span><span data-l="en">Proves GitHub Actions build origin</span></span></div>
     <div class="slsa-node"><span class="slsa-diamond" aria-hidden="true"></span><span class="slsa-num">04 · VERIFY</span><strong>SHA-256 + SBOM</strong><span><span data-l="pt">Hash público conferível no seu PC</span><span data-l="en">Public hash verifiable locally</span></span></div>
   </div>
 </section>
@@ -142,7 +146,7 @@
     <span class="chev" aria-hidden="true">›</span>
   </summary>
   <div class="disclosure-body">
-    <p><span data-l="pt">Por ser uma versão 1.0.0 independente e open-source sem certificado pago de assinatura de código, o Windows Defender SmartScreen pode exibir <em>"O Windows protegeu o computador"</em> até acumular reputação de downloads. Se o hash bater com o <code>SHA256SUMS.txt</code> oficial da release, clique em <strong>Mais informações → Executar assim mesmo</strong>. Se o hash não bater, não execute e reporte nas Issues.</span><span data-l="en">Because v1.0.0 is an independent open-source release without a paid code-signing certificate, Windows SmartScreen may show <em>"Windows protected your PC"</em> until download reputation builds. Once the hash matches the official <code>SHA256SUMS.txt</code>, click <strong>More info → Run anyway</strong>. If the hash ever mismatches, stop and report it immediately.</span></p>
+    <p><span data-l="pt">Enquanto o certificado gratuito de assinatura de código via SignPath Foundation é finalizado, o Windows Defender SmartScreen pode exibir <em>"O Windows protegeu o computador"</em> até o binário acumular reputação. Baixe <strong>apenas</strong> em GitHub Releases de <code>VaalSight/VaalSight</code>, valide o hash em <code>SHA256SUMS.txt</code> e rode <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code> (a atestação comprova origem e integridade do build, não ausência garantida de bugs). Se tudo bater, clique em <strong>Mais informações → Executar assim mesmo</strong>.</span><span data-l="en">While our free SignPath Foundation code-signing certificate is being finalized, Windows Defender SmartScreen may show <em>"Windows protected your PC"</em> until download reputation builds. Download <strong>only</strong> from <code>VaalSight/VaalSight</code> GitHub Releases, check <code>SHA256SUMS.txt</code>, and run <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code> (attestation proves build origin and integrity, not absence of bugs). Once verified, click <strong>More info → Run anyway</strong>.</span></p>
   </div>
 </details>
 
@@ -159,7 +163,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <span class="mono">VaalSight v1.0.0 · Pure Rust · MIT · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
+    <span class="mono">VaalSight v1.0.0 · Pure Rust · GPL-3.0-or-later · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
     <nav class="footer-links" aria-label="Rodapé">
       <a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a>
       <a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a>

@@ -83,7 +83,7 @@
     });
   }
 
-  // 4. Alt Peek-Through on Palco
+  // 4. Alt Peek-Through on Overview
   const peekBtn = document.getElementById('peek-toggle');
   const heroFrame = document.getElementById('hero-stage-frame');
   if (peekBtn && heroFrame) {
@@ -97,7 +97,7 @@
     window.addEventListener('blur', () => setPeek(false));
   }
 
-  // 5. Real Interactive Hover + Keyboard (Ctrl+D / F2 / Esc) HUD Simulator on ingame.html
+  // 5. Real Interactive Hover + Keyboard (Ctrl+D / F2 / F9 / F7 / Esc) HUD Simulator on ingame.html
   function setSimHud(hudId, visible) {
     const hud = document.getElementById(hudId);
     if (!hud) return;
@@ -106,7 +106,7 @@
     if (btn) btn.setAttribute('aria-pressed', String(visible));
     const tel = hud.closest('.sim-viewport')?.querySelector('.sim-telemetry');
     if (tel) {
-      tel.textContent = visible ? '0.4 ms · 0% GPU · OVERLAY ACTIVE' : 'IDLE · 0% GPU · READY';
+      tel.textContent = visible ? 'SIMULATED · 0% GPU · OVERLAY ACTIVE' : 'IDLE · 0% GPU · READY';
     }
   }
 
@@ -134,10 +134,13 @@
     if (!visiblePanel) return;
     const hud = visiblePanel.querySelector('.sim-hud-wrap');
     if (!hud) return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') || (e.key === 'F2' && (visiblePanel.id === 'panel-craft' || visiblePanel.id === 'panel-brick'))) {
       e.preventDefault();
       setSimHud(hud.id, hud.classList.contains('is-hidden'));
-    } else if (e.key === 'F2' && visiblePanel.id === 'panel-atlas') {
+    } else if (e.key === 'F9' && visiblePanel.id === 'panel-trade') {
+      e.preventDefault();
+      setSimHud(hud.id, hud.classList.contains('is-hidden'));
+    } else if (e.key === 'F7' && visiblePanel.id === 'panel-atlas') {
       e.preventDefault();
       setSimHud(hud.id, hud.classList.contains('is-hidden'));
     } else if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {

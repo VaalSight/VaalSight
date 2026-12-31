@@ -40,7 +40,7 @@
     </a>
 
     <nav class="nav-primary" aria-label="Principal">
-      <a class="nav-link" href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
+      <a class="nav-link" href="index.html" data-prerender><span data-l="pt">Visão geral</span><span data-l="en">Overview</span></a><a class="nav-link" href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a><a class="nav-link" href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a><a class="nav-link" href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span></a>
     </nav>
 
     <div class="header-right">
@@ -62,7 +62,7 @@
     <button type="button" class="icon-close" autofocus aria-label="Fechar menu" onclick="this.closest('dialog').close()">×</button>
   </div>
   <nav class="drawer-nav" aria-label="Mobile">
-    <a href="index.html" data-prerender><span data-l="pt">Palco</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender aria-current="page"><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
+    <a href="index.html" data-prerender><span data-l="pt">Visão geral</span><span data-l="en">Overview</span><span class="mono" aria-hidden="true">→</span></a><a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span><span class="mono" aria-hidden="true">→</span></a><a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span><span class="mono" aria-hidden="true">→</span></a><a href="safety.html" data-prerender><span data-l="pt">Segurança</span><span data-l="en">Safety</span><span class="mono" aria-hidden="true">→</span></a><a href="download.html" data-prerender aria-current="page"><span data-l="pt">Download</span><span data-l="en">Download</span><span class="mono" aria-hidden="true">→</span></a>
   </nav>
 </dialog>
 <main id="main" tabindex="-1">
@@ -71,7 +71,7 @@
     <span class="eyebrow">RELEASE v1.0.0</span>
     <h1><span data-l="pt">Baixe em 2 segundos. Rode sem instalador.</span><span data-l="en">Download in 2 seconds. Run with zero installer.</span></h1>
   </div>
-  <span class="util-meta">&lt; 950 KB · Pure Rust · MIT · SLSA L3</span>
+  <span class="util-meta">538 KB Win · 336 KB Linux · Pure Rust · GPL-3.0-or-later · SLSA L3</span>
 </header>
 
 <section class="vaal-frame dl-stage" aria-label="Download do executável">
@@ -86,7 +86,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight.exe">
         <span data-l="pt">Baixar VaalSight.exe</span><span data-l="en">Download VaalSight.exe</span>
       </a>
-      <span class="dl-facts">x64 · &lt; 950 KB · <span data-l="pt">Executável portátil único</span><span data-l="en">Single portable executable</span></span>
+      <span class="dl-facts">x64 · 538 KB · <span data-l="pt">Estável · Executável portátil único</span><span data-l="en">Stable · Single portable executable</span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-win">certutil -hashfile VaalSight.exe SHA256</code>
@@ -102,7 +102,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-Linux-x64">
         <span data-l="pt">Baixar VaalSight-Linux-x64</span><span data-l="en">Download VaalSight-Linux-x64</span>
       </a>
-      <span class="dl-facts">x64 · Steam Deck / Proton</span>
+      <span class="dl-facts">x64 · 336 KB · <span data-l="pt">Beta · X11 / Wayland / Steam Deck Proton</span><span data-l="en">Beta · X11 / Wayland / Steam Deck Proton</span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-linux">chmod +x VaalSight-Linux-x64 &amp;&amp; sha256sum VaalSight-Linux-x64</code>
@@ -118,7 +118,7 @@
       <a class="btn btn-primary" href="https://github.com/VaalSight/VaalSight/releases/latest/download/VaalSight-macOS-arm64">
         <span data-l="pt">Baixar VaalSight-macOS-arm64</span><span data-l="en">Download VaalSight-macOS-arm64</span>
       </a>
-      <span class="dl-facts">Apple Silicon (arm64)</span>
+      <span class="dl-facts">Apple Silicon (arm64) · <span data-l="pt">Preview (NSPanel + CLI/Companion; blit de overlay em andamento)</span><span data-l="en">Preview (NSPanel + CLI/Companion; overlay pixel blit in progress)</span></span>
     </div>
     <div class="cmd-box">
       <code id="cmd-mac">chmod +x VaalSight-macOS-arm64 &amp;&amp; shasum -a 256 VaalSight-macOS-arm64</code>
@@ -142,8 +142,8 @@
     </div>
     <div class="step-30">
       <span class="step-30-num">03 · <span data-l="pt">TESTAR</span><span data-l="en">TEST</span></span>
-      <strong><span data-l="pt">Aperte Ctrl+D num item</span><span data-l="en">Press Ctrl+D on an item</span></strong>
-      <span><span data-l="pt">Ou Alt+Space para abrir o Command Deck.</span><span data-l="en">Or Alt+Space to open the Command Deck.</span></span>
+      <strong><span data-l="pt">Use Ctrl+C ou F2 / Ctrl+D num item</span><span data-l="en">Press Ctrl+C or F2 / Ctrl+D on an item</span></strong>
+      <span><span data-l="pt">Aperte F9 para o Command Deck ou F7 para alternar o HUD.</span><span data-l="en">Press F9 for the Command Deck or F7 to toggle the HUD.</span></span>
     </div>
   </div>
 </section>
@@ -155,7 +155,7 @@
       <span class="chev" aria-hidden="true">›</span>
     </summary>
     <div class="disclosure-body">
-      <p><span data-l="pt">Compare o hash do binário baixado com os arquivos assinados da release oficial:</span><span data-l="en">Compare your local hash against the signed release files:</span></p>
+      <p><span data-l="pt">Baixe <strong>somente</strong> de GitHub Releases oficiais (<code>VaalSight/VaalSight</code>). Compare o SHA-256 e verifique a proveniência SLSA Build Level 3 com <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code>:</span><span data-l="en">Download <strong>only</strong> from official <code>VaalSight/VaalSight</code> GitHub Releases. Compare the SHA-256 hash and verify SLSA Build Level 3 provenance with <code>gh attestation verify VaalSight.exe --repo VaalSight/VaalSight</code>:</span></p>
       <p style="margin-top:10px;" class="mono">
         <a href="https://github.com/VaalSight/VaalSight/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a> ·
         <a href="https://github.com/VaalSight/VaalSight/releases/latest/download/vaalsight-sbom.cdx.json" target="_blank" rel="noopener">vaalsight-sbom.cdx.json ↗</a> ·
@@ -169,7 +169,7 @@
       <span class="chev" aria-hidden="true">›</span>
     </summary>
     <div class="disclosure-body">
-      <p><span data-l="pt">Na v1.0.0 independente, o Windows pode exibir aviso de editor desconhecido. Confira o SHA-256 acima e clique em <strong>Mais informações → Executar assim mesmo</strong>.</span><span data-l="en">On an independent v1.0.0 release, Windows may show an unknown publisher prompt. Verify the SHA-256 above and click <strong>More info → Run anyway</strong>.</span></p>
+      <p><span data-l="pt">Na versão portátil v1.0.0, enquanto o certificado gratuito via SignPath Foundation é finalizado, o Windows pode exibir aviso de editor desconhecido. Valide o SHA-256 e a atestação SLSA L3 acima antes de clicar em <strong>Mais informações → Executar assim mesmo</strong>.</span><span data-l="en">In the portable v1.0.0 release, while our free SignPath Foundation code-signing certificate is being finalized, Windows may show an unknown publisher prompt. Verify the SHA-256 hash and SLSA L3 attestation above before clicking <strong>More info → Run anyway</strong>.</span></p>
     </div>
   </details>
 </div>
@@ -192,16 +192,16 @@
       <span class="fb-desc"><span data-l="pt">Novos alertas de Waystone, filtros de Trade2 ou atalhos no Steam Deck.</span><span data-l="en">New Waystone alerts, Trade2 filters, or Steam Deck shortcuts.</span></span>
     </a>
     <a class="feedback-item" href="https://github.com/VaalSight/VaalSight" target="_blank" rel="noopener">
-      <span class="fb-tag">SRC · MIT 0-CRATE</span>
+      <span class="fb-tag">SRC · GPL-3.0 · 0-CRATE</span>
       <strong><span><span data-l="pt">Auditar o código-fonte</span><span data-l="en">Audit the source code</span></span><span aria-hidden="true">↗</span></strong>
-      <span class="fb-desc"><span data-l="pt">Repositório MIT em Rust puro — verifique antes de rodar ou abra um PR.</span><span data-l="en">Pure-Rust MIT repo — inspect every line or open a PR.</span></span>
+      <span class="fb-desc"><span data-l="pt">Repositório GPL-3.0-or-later em Rust puro — audite antes de rodar ou abra um PR.</span><span data-l="en">Pure-Rust GPL-3.0-or-later repo — inspect every line or open a PR.</span></span>
     </a>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <span class="mono">VaalSight v1.0.0 · Pure Rust · MIT · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
+    <span class="mono">VaalSight v1.0.0 · Pure Rust · GPL-3.0-or-later · <span data-l="pt">Não afiliado à GGG</span><span data-l="en">Not affiliated with GGG</span></span>
     <nav class="footer-links" aria-label="Rodapé">
       <a href="ingame.html" data-prerender><span data-l="pt">Em Jogo</span><span data-l="en">In-Game</span></a>
       <a href="compare.html" data-prerender><span data-l="pt">Comparativo</span><span data-l="en">Compare</span></a>

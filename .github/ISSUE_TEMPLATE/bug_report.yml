@@ -1,61 +1,34 @@
-name: "Bug Report / Reportar Bug"
-description: "Report a bug in the overlay, Command Deck, item parser, Client.txt, or multi-OS support."
-title: "[Bug]: "
-labels: ["bug", "triage"]
+name: Bug Report
+description: Report a bug, crash, or visual glitch in VaalSight
+labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for helping improve **VaalSight**! Fill in the fields below so we can reproduce the issue quickly (English or PT-BR welcome).
   - type: dropdown
     id: os
     attributes:
-      label: "Operating System / Sistema Operacional"
+      label: Operating System
       options:
-        - "Windows 11 (x64)"
-        - "Windows 10 (x64)"
-        - "Linux (Wayland / Hyprland / Sway / KDE)"
-        - "Linux (X11)"
-        - "Steam Deck / SteamOS (Proton 2694490)"
-        - "macOS 13+ (Apple Silicon — Preview)"
-        - "Companion Mode (127.0.0.1:47820 / LAN / Console / GeForce NOW)"
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Linux / Steam Deck (x64)
+        - macOS Apple Silicon (arm64)
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: "VaalSight & PoE 2 Version / Versão"
-      placeholder: "e.g. VaalSight v1.0.0 · PoE 2 1.0.1 · Steam · 2560x1440 125% DPI"
-    validations:
-      required: true
-  - type: textarea
-    id: description
-    attributes:
-      label: "What happened? / O que aconteceu?"
-      description: "Describe the observed behavior and what you expected instead."
+      label: VaalSight Version
+      placeholder: "v1.0.0"
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: "Steps to reproduce / Passos para reproduzir"
-      placeholder: |
-        1. Hover an item in PoE 2
-        2. Press Ctrl+C / F2 / Ctrl+D / F9
-        3. Observe the issue...
+      label: Steps to Reproduce
+      description: Include monitor resolution, DPI scaling, PoE 2 window mode, and exact steps.
     validations:
       required: true
   - type: textarea
-    id: item_text
+    id: selftest
     attributes:
-      label: "Copied item text (Ctrl+C) or log snippet (optional)"
-      description: "For parser, price-check, or craftability bugs, paste the raw copied item text (no personal data)."
-      render: text
-  - type: checkboxes
-    id: checks
-    attributes:
-      label: "Quick checks / Verificações rápidas"
-      options:
-        - label: "I confirmed Path of Exile 2 is running in Windowed Fullscreen or Windowed mode."
-        - label: "I did not include tokens, POESESSID, or private credentials in this report."
-          required: true
+      label: Output of VaalSight --self-test (if applicable)
+      render: shell

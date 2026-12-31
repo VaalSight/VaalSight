@@ -13,6 +13,19 @@ mod economy;
 mod hot_data;
 #[cfg(target_os = "windows")]
 mod hud;
+#[cfg(not(target_os = "windows"))]
+mod hud {
+    pub fn detect_salvage_or_reforge_tag(item: &crate::item_engine::ParsedItem) -> Option<&'static str> {
+        let cls = item.item_class.to_ascii_lowercase();
+        if cls.contains("waystone") || cls.contains("rune") || cls.contains("soul core") {
+            return Some("[REFORGE 3:1]");
+        }
+        if item.rune_sockets > 0 || item.quality >= 5 {
+            return Some("[SALVAGE]");
+        }
+        None
+    }
+}
 mod i18n;
 mod installer;
 mod item_engine;
@@ -25,6 +38,12 @@ mod state;
 mod updater;
 #[cfg(target_os = "windows")]
 mod win32;
+#[cfg(not(target_os = "windows"))]
+#[allow(dead_code)]
+mod win32 {
+    pub struct OwnedDc(pub *mut std::ffi::c_void);
+    pub struct OwnedGdiObj(pub *mut std::ffi::c_void);
+}
 mod winhttp;
 mod xinput;
 
